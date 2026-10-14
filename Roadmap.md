@@ -25,7 +25,8 @@ wowlab grows in **waves**. A wave is one milestone of small tickets with checkab
 Picked on 2026-09-29 (db2lake, a talent planner, an alt-dashboard) and trimmed on 2026-10-14, when the owner decided wowlab should be usable by other players. Players already have good talent planners, so that work is deferred and can be picked again later.
 
 - **On `main`:** asking for a game table that does not exist in your build now says so plainly, instead of a bare HTTP error (`wowlab db2 …`, see [Game Data](Game-Data)).
-- **In progress:** a char list command, listing every character the lab-addon recorded; a daily job that checks this wiki against the code and keeps it current.
+- **On `main`:** `wowlab char list`, every character the lab-addon recorded ([Lab-Addon and Characters](Lab-Addon-and-Characters#every-character-at-once)).
+- **In progress:** a daily job that checks this wiki against the code and keeps it current.
 - **Deferred:** SQL over the game tables (db2lake), the talent planner, and the alt-dashboard.
 
 ## Now: Wave 4, the first public release
