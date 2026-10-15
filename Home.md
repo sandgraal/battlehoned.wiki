@@ -15,11 +15,12 @@ It is a Python library and a command-line program. It was built against a real i
 |---|---|---|
 | Find out what a file in my install is, who writes it and whether it is safe to edit | `wowlab explain` · `wowlab tree --explain` | [Command Reference](Command-Reference#inspect) |
 | Check my install, flavors, versions and whether the game is running | `wowlab doctor` | [Getting Started](Getting-Started) |
+| Report a bug without my character, account or home folder names | `wowlab doctor --redact` | [Getting Started](Getting-Started#reporting-a-bug) |
 | Save my whole setup, compare two saves, and put one back | `wowlab snap …` · `wowlab undo` | [Snapshots and Undo](Snapshots-and-Undo) |
 | Switch between named UI setups (raid, clean, gamepad…) | `wowlab profile …` | [Profiles](Profiles) |
 | Read addon settings, CVars, keybinds and macros as plain text | `wowlab sv dump` · `cvar` · `binds` · `macros` · `addons` | [SavedVariables and Merging](SavedVariables-and-Merging) |
 | Copy one addon's settings between characters without clobbering the rest | `wowlab sv merge` | [SavedVariables and Merging](SavedVariables-and-Merging) |
-| See what my character looks like to the addon: gear, talents, currencies, professions | `wowlab addon install lab`, then `wowlab char show` | [Lab-Addon and Characters](Lab-Addon-and-Characters) |
+| See what my character looks like to the addon: gear, talents, currencies, professions, spellbook, action bars, key bindings | `wowlab addon install lab`, then `wowlab char show` | [Lab-Addon and Characters](Lab-Addon-and-Characters) |
 | Browse every race's customization options and keep a library of looks | `wowlab looks …` | [Customization Looks](Customization-Looks) |
 | Look up any game table for my exact build | `wowlab db2 …` | [Game Data](Game-Data) |
 | Read or follow the combat log | `wowlab log tail --follow` | [Combat Log](Combat-Log) |
@@ -42,8 +43,8 @@ wowlab grows in **waves**, and the owner picks each one after reviewing the last
 
 - **Wave 1** is done: explain, doctor, tree, snapshots, undo, SavedVariables / CVar / bindings / macros readers, game tables from wago.tools, the combat-log reader.
 - **Wave 2** is done: the lab-addon and `char show`, the customization sandbox, profiles, and `sv merge`.
-- **Wave 3** was trimmed on 2026-10-14. A clearer error when a game table does not exist in your build is on `main`; so is `wowlab char list`, every character the lab-addon recorded. A daily check of this wiki is in progress. The game-table database, talent planner and alt-dashboard are deferred.
-- **Wave 4 is the first public release**, in progress. wowlab is becoming something other players can install: a tagged GitHub release, Windows tested, a first run that explains itself, redacted output for bug reports, and a macro checker. The safety promises below do not change.
+- **Wave 3** was trimmed on 2026-10-14. A clearer error when a game table does not exist in your build is on `main`; so is `wowlab char list`, every character the lab-addon recorded. So is a daily check of this wiki. The game-table database, talent planner and alt-dashboard are deferred.
+- **Wave 4 is the first public release**, in progress. wowlab is becoming something other players can install: a tagged GitHub release, Windows tested, and a macro checker. The first run that explains itself and redacted output for bug reports are already on `main`. The safety promises above do not change.
 
 Today there is no release yet: wowlab runs from a clone of the repository (see [Getting Started](Getting-Started)). It is developed on macOS and is untested on Windows and Linux. See the **[Roadmap](Roadmap)**.
 

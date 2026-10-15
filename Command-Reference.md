@@ -1,6 +1,6 @@
 # Command Reference
 
-Run every command as `uv run wowlab …` from the checkout. `wowlab --help` and `wowlab <group> <command> --help` are always the authoritative source; this page is the map.
+Run every command as `uv run wowlab …` from the checkout. `wowlab --help` and `wowlab <group> <command> --help` are always the authoritative source; this page is the map. [CLI Reference](CLI-Reference) has every command's full help, arguments and options, generated from the code.
 
 **Options most commands share**
 
@@ -24,7 +24,7 @@ Run every command as `uv run wowlab …` from the checkout. `wowlab --help` and 
 
 | Command | What it does | Changes your install? |
 |---|---|---|
-| `wowlab doctor [--offline]` | Install, flavors, versions, whether the client is running, server-sync settings, snapshot-store health. `--offline` skips asking wago.tools whether each version is listed. | No |
+| `wowlab doctor [--offline] [--yes] [--flavor F] [--redact] [--redact-name N …]` | Install, flavors, versions, whether the client is running, server-sync settings, snapshot-store health. `--offline` skips asking wago.tools whether each version is listed. On a [first run](Getting-Started#the-first-run) it also offers a first snapshot (`--yes` takes it, `--flavor` picks the flavor). `--redact` prints a report safe to paste into an issue, and skips the first run. | No; on a first run, own data |
 | `wowlab install show` | The install root, its flavors and its `.build.info` rows. | No |
 | `wowlab tree [PATH] [--explain]` | Inventory of a flavor folder: WTF files, SavedVariables, addons, overrides, and area folders (counted, not listed). `--explain` adds each path's file-map entry. | No |
 | `wowlab explain PATH` | What a path in the install is, who writes it, when, and whether wowlab may edit it. | No |
@@ -52,7 +52,7 @@ See [SavedVariables and Merging](SavedVariables-and-Merging).
 | `wowlab snap show ID` | One snapshot and every path in it. `ID` may be a unique prefix. | No |
 | `wowlab snap diff A B` | Files added, removed and changed from A to B; for SavedVariables that parse, *which values* changed. | No |
 | `wowlab snap verify` | Re-hash every stored object and check every manifest. Exits 1 on any problem. | No |
-| `wowlab snap gc [--dry-run]` | Remove stored objects no snapshot refers to and older than an hour. | Own data |
+| `wowlab snap gc [--dry-run]` | Remove stored objects nothing keeps (no snapshot refers to them, and no write left them in a character's `WowLab.lua`) once they are older than an hour. | Own data |
 | `wowlab snap restore ID [--paths P …] [--dry-run]` | Put back files from a snapshot. | **Via gate** |
 | `wowlab undo` | Undo the most recent change made through the gate (a restore, or an earlier undo). | **Via gate** |
 
@@ -82,7 +82,7 @@ See [SavedVariables and Merging](SavedVariables-and-Merging).
 
 | Command | What it does | Changes your install? |
 |---|---|---|
-| `wowlab addon install lab [--dry-run]` | Copy wowlab's in-game addon into `Interface/AddOns/WowLab/`, with the right `## Interface:` number filled in. | **Via gate** |
+| `wowlab addon install lab [--dry-run]` | Copy wowlab's in-game addon into `Interface/AddOns/WowLab/`, with the right `## Interface:` number filled in. The files come from the checkout you run, or else from the copy bundled in the installed wowlab package. | **Via gate** |
 | `wowlab addon remove lab [--dry-run]` | Delete the addon's files. Its saved data (`WowLab.lua`) is never touched. | **Via gate** |
 | `wowlab char show [--character C]` | What the addon recorded for one character, from its `WowLab.lua`. Defaults to the character whose file was written last. | No |
 | `wowlab char list [--account A]` | Every character folder with a `WowLab.lua`: when it was last written, schema, client and spec, or why it could not be read. | No |

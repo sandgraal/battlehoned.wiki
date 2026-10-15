@@ -15,6 +15,7 @@ uv run wowlab addon remove lab              # delete its files; your recorded da
 Both go through the [write gate](Safety-and-Guarantees), so `wowlab undo` reverses either.
 
 - The addon's `## Interface:` number is filled in from your client's discovered version, so the repository never holds a hard-coded number. **After a client update that changes the first three parts of the version, run `addon install lab` again.**
+- The files come from `lab/addon/WowLab/` in the checkout you run wowlab from, or else from the copy bundled in the installed wowlab package. The plan names the folder it read.
 - Over an existing copy, only changed files are written and files not in the sources are removed.
 - `addon remove` never touches `WowLab.lua`: those are your captures.
 
@@ -33,6 +34,11 @@ For the character you log in on, the addon writes one table (`WowLabCharDB`, per
 | `collections` | Which mounts, toys and battle pets you have collected (and the journal filters in effect when it looked) |
 | `currencies` | Your currency list with quantities, caps and weekly progress |
 | `professions` | Profession skill lines with rank and maximum |
+| `spellbook` | Your spellbook, by skill line: each item's slot, type, spell id and name, subtext, and whether it is passive or off-spec |
+| `actionbars` | Action slots 1 to 180: each filled slot's type, its id and subtype. A macro slot keeps its id only, never the macro's name or text |
+| `bindings` | The keys bound to each named command, and which binding set (account or character) is in use |
+
+`spellbook`, `actionbars` and `bindings` are read only out of combat. If combat blocks a read, the addon keeps what it read earlier in the session and reads again once combat ends. Where the client can say that a value is secret, that value is dropped and counted, never stored.
 
 **Never recorded:** any name (character, realm, guild), GUID, chat, text you typed, Battle.net identity, or wall-clock time. Every unit is recorded as `"player"`.
 
@@ -63,7 +69,7 @@ uv run wowlab char show --character NAME   # or pick one
 uv run wowlab char show --json
 ```
 
-`char show` prints what the addon recorded and, for every missing value, why it is missing. It reads the character's `WowLab.lua` only.
+`char show` prints what the addon recorded and, for every missing value, why it is missing. For a schema 3 record that includes the spellbook, action bars and key bindings. It reads the character's `WowLab.lua` only. The reader code is `wowlab_core.labaddon`; install and remove are `wowlab_core.addoninstall`.
 
 Because SavedVariables are written at logout, **`char show` always shows the state at the end of your last session**, not the live character.
 

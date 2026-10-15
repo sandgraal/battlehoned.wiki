@@ -34,6 +34,27 @@ export WOWLAB_WOW_ROOT="/path/to/World of Warcraft"
 
 You can also pass `--root PATH` to any command; it wins over the environment variable. There are no credentials anywhere in the project.
 
+When `doctor` finds no install, or `--root` or `WOWLAB_WOW_ROOT` names a folder that is not one, it prints how to point wowlab at yours, on every run.
+
+## The first run
+
+The first time you run `wowlab doctor` on an install (the snapshot store holds no snapshot of it yet), it does more than its usual report:
+
+1. It says what wowlab will and will not do, including that `doctor` asks wago.tools about your versions unless you pass `--offline`.
+2. It prints its usual report.
+3. It shows what a first snapshot would hold, per flavor: size and an estimated time, links (never followed), folders that look synced by a cloud service, sync conflict copies and online-only files. It also says whether the game is running.
+4. It offers the snapshot. It asks when you run it in a terminal; `--yes` takes it without asking; `--json` never asks and takes nothing without `--yes`. With several flavors you choose one, or name it with `--flavor` (`--yes` alone then exits 2).
+5. It takes the snapshot, labelled `first run`, into wowlab's own store, never into the install, and verifies the store.
+6. It ends with how to undo: the snapshot's id and the `wowlab snap restore` and `wowlab undo` commands.
+
+The offer comes back on every run until the store holds a snapshot of this install. On a first run, `doctor` exits 3 if the write gate refuses the snapshot, and 1 if it fails or the store does not verify. The `--json` report has a `first_run` field, present only on a first run.
+
+## Reporting a bug
+
+`wowlab doctor --redact` prints a report safe to paste into an issue. Character, realm and account names, BattleTags, GUIDs, email addresses, your login and computer names, your home folder and journal labels become placeholders such as `<CHARACTER>`, `<REALM>`, `<ACCOUNT>` and `<HOME>`. Add `--redact-name NAME` (repeatable) for another name, such as your guild's; it implies `--redact`. `--json` works too and keeps the same shape.
+
+A redacted run skips the first run: no snapshot is offered, and `--yes` or `--flavor` with `--redact` is a usage error (exit 2).
+
 ## Your first five minutes
 
 ```bash

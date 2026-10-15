@@ -26,20 +26,25 @@ Picked on 2026-09-29 (db2lake, a talent planner, an alt-dashboard) and trimmed o
 
 - **On `main`:** asking for a game table that does not exist in your build now says so plainly, instead of a bare HTTP error (`wowlab db2 …`, see [Game Data](Game-Data)).
 - **On `main`:** `wowlab char list`, every character the lab-addon recorded ([Lab-Addon and Characters](Lab-Addon-and-Characters#every-character-at-once)).
-- **In progress:** a daily job that checks this wiki against the code and keeps it current.
+- **On `main`:** a daily job that checks this wiki against the code and keeps it current, and the generated [CLI Reference](CLI-Reference).
 - **Deferred:** SQL over the game tables (db2lake), the talent planner, and the alt-dashboard.
 
 ## Now: Wave 4, the first public release
 
 wowlab is becoming something other players can install. **The promise does not change:** reading never writes; every change asks first, goes through the write gate, takes a snapshot first and can be undone with `wowlab undo`; the only network access is downloading public game tables; nothing is uploaded; no accounts, no server, no telemetry.
 
+Already on `main` from this wave:
+
+- **A first run that explains itself:** `wowlab doctor` says how to point it at your install, says what wowlab will and will not do, offers a first snapshot and verifies it ([Getting Started](Getting-Started#the-first-run)).
+- **Bug reports without your names:** `wowlab doctor --redact` ([Getting Started](Getting-Started#reporting-a-bug)).
+- **The lab-addon records your spellbook, action bars and key bindings**, out of combat only ([Lab-Addon and Characters](Lab-Addon-and-Characters)).
+- **The test suite runs on Windows and macOS in CI.**
+
 | Planned | What it will be |
 |---|---|
 | **Releases** | A tagged GitHub release with a wheel, a source archive and SHA-256 sums, installed with one `uv tool install` line. No installer, app store or signed binary for now. |
-| **Windows, tested** | The test suite on Windows and macOS in CI, and a person running the first-run flow on a real install of each. A platform is called supported only when both are true; until then it says "untested". |
-| **A first run that explains itself** | `wowlab doctor` finds your install (or says how to point it at one), says plainly what wowlab will and won't do, offers a first snapshot and verifies it. |
-| **Bug reports without your names** | a redact option for the doctor command: output safe to paste into an issue, with no character, realm, account folder, BattleTag, guild or home path. |
-| **macros check** | A read-only linter: macros over the length limit, spell names not in your spellbook, macros on no action bar, duplicates, unbalanced `[ ]`, a misplaced `#showtooltip`. Needs a new version of the lab-addon that records your spellbook, action bars and keybinds (out of combat only). |
+| **Windows, tested** | A person running the first-run flow on a real install of each platform. A platform is called supported only when that and the CI suite are both true; until then it says "untested". |
+| **macros check** | A read-only linter: macros over the length limit, spell names not in your spellbook, macros on no action bar, duplicates, unbalanced `[ ]`, a misplaced `#showtooltip`. It reads what the lab-addon now records. |
 | **macros fix** | Only after a test shows whether the game keeps a macro file edited while it is closed. If it does not, wowlab prints corrected text for you to paste in game instead of writing anything. |
 | **binds coach** | From your own combat log: spells you cast often on awkward keys, spells you cast with no bind, binds you never use. Read-only, and the "awkward key" table is a default you can edit. May arrive in the second release. |
 

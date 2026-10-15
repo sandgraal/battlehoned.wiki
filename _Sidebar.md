@@ -16,6 +16,8 @@
 - [Combat Log](Combat-Log)
 
 **Reference**
+- [CLI Reference](CLI-Reference)
+- [Library Module Map](Library-Module-Map)
 - [Forever Beta Notes](Forever-Beta-Notes)
 - [Glossary](Glossary)
 - [Roadmap](Roadmap)
