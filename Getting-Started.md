@@ -81,7 +81,7 @@ Add `--offline` to `doctor` to skip asking wago.tools whether each version is li
 
 ## Where wowlab keeps its own data
 
-In your platform's user data folder (on macOS and Linux, `~/.local/share/wowlab/`), never inside the game install or the repository:
+In your platform's user data folder (`~/Library/Application Support/wowlab/` on macOS, `~/.local/share/wowlab/` on Linux, `%LOCALAPPDATA%\wowlab\wowlab\` on Windows), never inside the game install or the repository:
 
 | What | Holds |
 |---|---|

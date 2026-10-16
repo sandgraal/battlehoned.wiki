@@ -42,11 +42,11 @@ Not from wowlab. The customization sandbox is data only: it explores options, ch
 
 ## Does it upload anything?
 
-Never. There are no accounts, no server and no telemetry. The only network access is downloading public game tables from wago.tools (skip with `--offline`).
+Never. There are no accounts, no server and no telemetry. The only network access is to wago.tools: downloading public game tables, and `wowlab doctor` asking whether each version is listed (skip that with `wowlab doctor --offline`).
 
 ## Where is my data?
 
-In your user data folder (on macOS and Linux, `~/.local/share/wowlab/`), never inside your install. See [Getting Started](Getting-Started#where-wowlab-keeps-its-own-data).
+In your user data folder, never inside your install: `~/Library/Application Support/wowlab/` on macOS, `~/.local/share/wowlab/` on Linux, `%LOCALAPPDATA%\wowlab\wowlab\` on Windows. `wowlab doctor` prints the snapshot store's exact path. See [Getting Started](Getting-Started#where-wowlab-keeps-its-own-data).
 
 ## Can I share a snapshot, log or crash report to ask for help?
 
