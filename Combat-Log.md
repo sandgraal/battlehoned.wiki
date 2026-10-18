@@ -27,6 +27,21 @@ A line wowlab cannot parse is kept as raw text and marked unparsed, with the rea
 
 Lines are kept byte for byte. One owner-granted exception exists for safety: a single line longer than 1 MiB keeps only its first 1 MiB, flagged as truncated with its true length, so a crafted file cannot exhaust memory.
 
+## Coaching your key bindings
+
+```bash
+uv run wowlab binds coach                  # the newest log, the character written last
+uv run wowlab binds coach --character <Character> --log <FILE>   # FILE: a log's file name under Logs/
+```
+
+`wowlab binds coach` counts your own `SPELL_CAST_SUCCESS` casts in one log and matches each spell to the keys on your action bars. It reports three things: spells you cast often on high-cost keys, spells you cast with no key, and keys bound to spells you did not cast in that log. It reads only.
+
+- **It needs the lab-addon's record.** The action bars and bindings come from one character's `WowLab.lua` (schema 3): `--character`, or the one written last. Without a record, what needs it says "cannot judge". See [Lab-Addon and Characters](Lab-Addon-and-Characters).
+- **Your casts are picked by their source flags**: yours, and a player. Pets, guardians, group members and NPCs are left out. Only combat-log version 22 is counted; casts under another version are reported, not counted.
+- **What a key costs is an opinion.** The shipped table assumes a QWERTY keyboard, the left hand on W A S D and a mouse with two side buttons. Defaults: a key costing 4 or more is high-cost; a spell is frequent at 5% of your casts and at least 5 casts. To use your own, copy the shipped `binds_coach_costs.toml` into wowlab's config folder and edit it; the text output prints both paths. A table wowlab cannot use exits 1 and names the file.
+- Paging of the main bar, forms and stances, pet and stance bars, addon buttons, items and macros are not followed; the notes say so.
+- Findings alone exit 0. A `--character` that names no folder exits 2.
+
 ## Things to know
 
 - **Logs name other players.** A combat log from a group or open world contains other people's names. wowlab reads it locally, but do not post one publicly. The project's own test corpus of combat logs was pseudonymised by a scrub tool before it was committed.

@@ -1,10 +1,12 @@
 {
-  "last_documented_commit": "30f7f6e5827779158de51cbce65660e631129a17",
+  "last_documented_commit": "9788b22130de24510ded7a7fb5bfd578d3f08a28",
   "reviewed": {
     "Combat-Log": "2026-10-15",
     "Command-Reference": "2026-10-15",
     "Customization-Looks": "2026-10-16",
-    "FAQ": "2026-10-16"
+    "FAQ": "2026-10-16",
+    "Forever-Beta-Notes": "2026-10-18",
+    "Game-Data": "2026-10-18"
   },
   "version": 1
 }

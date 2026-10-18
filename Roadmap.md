@@ -39,20 +39,20 @@ Already on `main` from this wave:
 - **Bug reports without your names:** `wowlab doctor --redact` ([Getting Started](Getting-Started#reporting-a-bug)).
 - **The lab-addon records your spellbook, action bars and key bindings**, out of combat only ([Lab-Addon and Characters](Lab-Addon-and-Characters)).
 - **The test suite runs on Windows and macOS in CI.**
+- **Releases:** v0.1.0, a tagged GitHub release with a wheel, a source archive and SHA-256 sums, installed with one `uv tool install` line.
+- **The first stages of the local UI:** `wowlab ui`, with the explorer of the whole install and a tab for the read-only commands ([Command Reference](Command-Reference#the-local-ui)).
+- **`wowlab macros check`** and **`wowlab binds coach`**, both read-only ([Combat Log](Combat-Log#coaching-your-key-bindings)).
 
 | Planned | What it will be |
 |---|---|
-| **Releases** | A tagged GitHub release with a wheel, a source archive and SHA-256 sums, installed with one `uv tool install` line. No installer, app store or signed binary for now. |
 | **Windows, tested** | A person running the first-run flow on a real install of each platform. A platform is called supported only when that and the CI suite are both true; until then it says "untested". |
-| **macros check** | A read-only linter: macros over the length limit, spell names not in your spellbook, macros on no action bar, duplicates, unbalanced `[ ]`, a misplaced `#showtooltip`. It reads what the lab-addon now records. |
 | **macros fix** | Only after a test shows whether the game keeps a macro file edited while it is closed. If it does not, wowlab prints corrected text for you to paste in game instead of writing anything. |
-| **binds coach** | From your own combat log: spells you cast often on awkward keys, spells you cast with no bind, binds you never use. Read-only, and the "awkward key" table is a default you can edit. May arrive in the second release. |
 
 **The gate.** Thirty days after the first release, the owner looks at GitHub's own counts (downloads, issues and discussions from people other than the owner; no telemetry). With fewer than 50 downloads or fewer than 5 issues or discussions from others, the owner may freeze the public side: releases stay up, no new public features, and wowlab goes back to being a personal lab.
 
 ## Then: Wave 5, the wowlab UI
 
-A local page over every command, served only to your own machine while you keep the command running, aimed at the second public release. Every command reachable from it, every change confirmed first and undoable, exactly as on the command line.
+Planned: the commands that ask before changing anything (`--yes`) added to `wowlab ui`, each behind the same confirm step as the command line, aimed at the second public release. Every change confirmed first and undoable, exactly as on the command line.
 
 Anything 3D still waits on a spike into reading models from your game files.
 

@@ -24,7 +24,7 @@ wowlab was built against real captures from **World of Warcraft: Forever** (the 
 - **The client's save moments are logout, `/reload` and a clean exit.** Everything an offline tool reads is from the *previous* session, and the client overwrites outside edits made while it runs.
 - **Server sync.** A `synchronize*` CVar that is *absent* is not the same as *off*: the default is unknown. `wowlab doctor` says so instead of guessing.
 - **The character sheet shows no item level.** The average item level API still returns values, but nothing on screen backs them.
-- **Legacy talents are present below level 25**, with every node at rank 0. Class talents run on `C_Traits`. The old-style spec API globals are absent on Forever.
+- **Legacy talents are present below level 25**, with every node at rank 0. Class talents run on `C_Traits`. Whether the old-style `GetSpecialization` global exists is not tested: `C_SpecializationInfo.GetSpecialization` is there, so the addon uses that.
 - **A client assertion is not a Lua error.** `pcall` cannot catch a C++ assertion inside the client. One call in the appearance-collection API crashed the client about four seconds after entering the world, which is why the [lab-addon](Lab-Addon-and-Characters) no longer asks for appearances and has an off switch per section.
 - **The barber shop** opened and applied a change on build 1.60.1.70058. An earlier failure to open it matched a known Lua error in the barber-shop frame, which the client hides unless script errors are turned on.
 
@@ -34,4 +34,10 @@ The client writes its crash reports into the flavor folder, as `Errors/<date>_<t
 
 ## Combat log
 
-The header names its own combat-log version (22), advanced logging (`ADVANCED_LOG_ENABLED,1`) and a project id for the beta. See [Combat Log](Combat-Log).
+The header names its own combat-log version (22), advanced logging (`ADVANCED_LOG_ENABLED,1`) and a project id for the beta (18). Its `BUILD_VERSION` is the patch only (`1.60.1`), so a log does not say which four-part build wrote it.
+
+From one real log (1.60.1, a solo fight against one NPC):
+
+- **Spell ids are per rank.** The log's Shadow Bolt is the spellbook's Rank 2, with its own id. This is why `wowlab binds coach` also matches spells by their spellbook name.
+- **Your own casts carry source flags `0x511`**: affiliation "mine" and type "player". The NPC's carried `0x10a48`. The coach counts a cast only when both fields say "mine" and "player"; it does not compare the whole value.
+- Still open: the layout with advanced logging off, pets and guardians, group and instance logs.

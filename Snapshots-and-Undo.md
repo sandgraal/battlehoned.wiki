@@ -44,6 +44,8 @@ A restore goes through the [write gate](Safety-and-Guarantees): the game must be
 Things to know:
 
 - **Files the file map marks "leave alone"** — client-written backups (`.lua.bak`, `.old`), `Interface/AddOns/Blizzard_*` and file-browser metadata — are *not* restored in a whole-snapshot restore. They are counted in the plan. Name one with `--paths` to restore it anyway.
+- **Addon executables are never written.** In a whole restore, an executable in an addon folder (row `addon-executable`) whose content changed or that went missing is left alone and listed, and the rest is restored. `--paths` cannot restore one either: reinstall the addon to get it back.
+- **Screenshots are never restored.** For a snapshot taken with `--screenshots`, a whole restore leaves the screenshots in the snapshot, lists the first ten (`--json` lists every one), and restores the rest. `--paths` on a screenshot is refused.
 - **`--paths` can delete.** A path the snapshot covers but does not hold is deleted, because the snapshot says it did not exist then.
 - **Restore is not a game-state time machine.** Things the server keeps (action-bar contents and talents, as far as has been verified on this client) are not in these files, so no restore brings them back.
 - **`*-cache` files** may be replaced by the server at your next login if server sync is on (`wowlab doctor` tells you). Log in to confirm the result.

@@ -60,20 +60,29 @@ What a path in the install is, who writes it, whether wowlab may edit it. JSON: 
 
 Usage: `wowlab tree [OPTIONS] [path]`
 
-Inventory of a flavor folder: WTF files, SavedVariables, addons, overrides, areas (counted, not listed). JSON: TreeReport.
+Inventory of a flavor folder: WTF files, SavedVariables, addons, overrides, areas (counted, not listed). JSON: TreeReport. With --install, the install root's own entries (one level) and every flavor folder's inventory; each item names its base and flavor folder. JSON: InstallTreeReport.
 
-**`--json` output:** `TreeReport`.
+**`--json` output:** `TreeReport`, `InstallTreeReport`.
 
 | Argument | Type | Default | Help |
 |---|---|---|---|
-| `path` | text | none | Only this path under the flavor folder. |
+| `path` | text | none | Only this path under the flavor folder (with --install, under the install root). |
 
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--explain` | flag | off | Add each path's file-map entry. |
+| `--install` | flag | off | The whole install: the install root's own entries and every flavor folder. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
 | `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab ui
+
+Usage: `wowlab ui [OPTIONS]`
+
+Open the local UI in your browser and serve it until Ctrl-C (ADR-0029).
+
+The server listens on 127.0.0.1 only, at a port the system picks, and answers only requests that carry the random token in the URL it opens. It opens on the explorer: a flavor folder's files, each with whether wowlab may edit it, and what a picked file is and who writes it. A second tab runs this wowlab's commands with --json. Commands that save only to wowlab's own data (snapshots, profiles, saved looks, the db2 cache, pages) are offered; some of them overwrite what they saved before (for example looks import-char --replace), and none of them touches the game folder. Commands that change your game files, or that ask before changing anything (--yes), are not offered in this version. If no browser opens, the URL is printed once on stdout.
 
 ### wowlab undo
 
@@ -166,7 +175,24 @@ Every folder under Interface/AddOns/ with its TOC files. JSON: AddonsReport.
 
 ## wowlab binds
 
-Key bindings in bindings-cache.wtf.
+Key bindings in bindings-cache.wtf, and a coach over the combat log and the lab-addon's record of the action bars.
+
+### wowlab binds coach
+
+Usage: `wowlab binds coach [OPTIONS]`
+
+Coach your key bindings from a combat log (the newest, or --log): spells you cast often on high-cost keys, spells you cast with no key, and keys bound to spells you did not cast in that log. Keys reach spells through the lab-addon's record of the action bars and bindings (schema 3) of one character: --character, or the one whose WowLab.lua was written last. Combat logging must be on (/combatlog) for a log to exist. What a key costs is an opinion, from a table you can override. Reads only. JSON: BindsCoachReport.
+
+**`--json` output:** `BindsCoachReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--log` | text | none | A combat log's file name under Logs/ to read instead of the newest one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab binds list
 
@@ -315,6 +341,23 @@ The first rows of a table (fetched first if needed), as CSV. JSON: HeadReport.
 | `-n`, `--rows` | integer, at least 0 | `10` | How many rows. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
 | `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+## wowlab filemap
+
+The file map: what every path in an install is.
+
+### wowlab filemap gaps
+
+Usage: `wowlab filemap gaps [OPTIONS]`
+
+Where the file map is thin: paths with no file-map row, and paths only a catch-all row ("not described here yet") matches. They are grouped by the parent folder's row and their own name, and ranked by file count, then bytes. The walk covers the install root and every flavor folder, reads only, never follows a link, is bounded, and names what it could not read. A folder a row covers whole (`Data/`, each `Interface/AddOns/<Addon>/`, the rest of `Interface/`) is labelled by that row and not looked inside, so an addon unpacked one folder too deep, or stray files under Interface/, are not reported; the folders not entered are listed. JSON: gaps.GapReport.
+
+**`--json` output:** `gaps.GapReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ## wowlab install
@@ -500,6 +543,22 @@ One saved look checked against the build's tables, or every saved look with its 
 
 Macros in macros-cache.txt.
 
+### wowlab macros check
+
+Usage: `wowlab macros check [OPTIONS]`
+
+Check the account's macros, and one character's with --character, for a body over 255, a spell not in the spellbook, a macro on no action bar, duplicate names or bodies, unbalanced \[ \] and a #showtooltip (or #show, the same rule assumed, \[verify\]) that is not the first line. The spellbook and action bars come from the character's lab-addon record (schema 3); without it, or when the record says it dropped values, those two rules say "cannot judge". Reads only. JSON: MacrosCheckReport.
+
+**`--json` output:** `MacrosCheckReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
 ### wowlab macros list
 
 Usage: `wowlab macros list [OPTIONS]`
@@ -526,7 +585,7 @@ Usage: `wowlab profile apply [OPTIONS] {NAME}`
 
 Return the profile's files to their saved bytes, through the write gate: the client must be closed, a pre-write snapshot is taken first, and `wowlab undo` reverses it.
 
-A profile covers every account and every character folder that existed when it was saved, not only the character you play. Its files are written back, and files created in those places since the save are deleted: for example macros or character-specific key bindings made since on any of those characters, and with the addons preset, addons installed since (code and settings). Addon updates made since are undone. `--dry-run` shows the plan without asking. Files whose file-map Edit is `no` (client-written backups, Blizzard\_\* folders, file-browser metadata) are left alone. Every \*-cache\* file is listed: the server may replace it at your next login, so the result is proven only by logging in.
+A profile covers every account and every character folder that existed when it was saved, not only the character you play. Its files are written back, and files created in those places since the save are deleted: for example macros or character-specific key bindings made since on any of those characters, and with the addons preset, addons installed since (code and settings). Addon updates made since are undone. `--dry-run` shows the plan without asking. Files whose file-map Edit is `no` (client-written backups, Blizzard\_\* folders, file-browser metadata, addon executables) are left alone. Every \*-cache\* file is listed: the server may replace it at your next login, so the result is proven only by logging in.
 
 The lab-addon (Interface/AddOns/WowLab/ and WowLab.lua) is always left alone, and so is anything the write gate will not write or delete (an executable); both are listed. Action-bar contents and talents are not in these files (the server keeps them; not yet verified on this client), so no profile saves or restores them. JSON: ProfileApplyReport.
 
@@ -626,7 +685,7 @@ Snapshot a flavor's WTF/, Interface/ and Fonts/ into the store (reads the instal
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `-m`, `--message` | text | `""` | A label for the snapshot. |
-| `--screenshots` | flag | off | Also capture Screenshots/. |
+| `--screenshots` | flag | off | Also capture Screenshots/ (kept for show and diff; a restore never writes them back). |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
 | `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
@@ -682,7 +741,7 @@ Usage: `wowlab snap restore [OPTIONS] {ID}`
 
 Put back files from a snapshot, through the write gate: the client must be closed, a pre-write snapshot is taken first, and `wowlab undo` reverses it.
 
-Without --paths, files whose file-map Edit is `no` (client-written backups such as `.lua.bak` and `.old`, `Interface/AddOns/Blizzard_*`, file-browser metadata) are left alone and counted in the plan; name one with --paths to restore it. JSON: RestoreReport.
+Without --paths, files whose file-map Edit is `no` (client-written backups such as `.lua.bak` and `.old`, `Interface/AddOns/Blizzard_*`, file-browser metadata) are left alone and counted in the plan; name one with --paths to restore it. An executable in an addon folder (its row is `addon-executable`) whose content changed or that went missing is left alone and counted too, but --paths cannot restore it: wowlab never writes one, so reinstall the addon to get it back. Screenshots in a snapshot taken with `snap create --screenshots` are never restored (wowlab never writes Screenshots/, not even with --paths): a whole restore leaves them in the snapshot, counts them, and restores the rest. JSON: RestoreReport.
 
 **Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
 
@@ -694,7 +753,7 @@ Without --paths, files whose file-map Edit is `no` (client-written backups such 
 
 | Option | Type | Default | Help |
 |---|---|---|---|
-| `--paths` | text, repeatable | none | Only this path, relative to the flavor folder; repeat for more. A path the snapshot covers but does not hold is deleted. A named path is restored even when its file-map row says wowlab leaves it alone. |
+| `--paths` | text, repeatable | none | Only this path, relative to the flavor folder; repeat for more. A path the snapshot covers but does not hold is deleted. A named path is restored even when its file-map row says wowlab leaves it alone, except an executable, which never is. Nor is a screenshot: wowlab never writes Screenshots/. |
 | `--dry-run` | flag | off | Print the plan and change nothing. |
 | `--yes`, `-y` | flag | off | Do not ask before changing files. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |

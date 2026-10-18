@@ -11,11 +11,17 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.install` | Finds a World of Warcraft install and its flavors (`wowlab install show`, `wowlab doctor`). |
 | `wowlab_core.layout` | A typed, read-only walk of a flavor folder (`wowlab tree`). |
 | `wowlab_core.filemap` | What every path in an install is, who writes it, and whether wowlab may edit it (`wowlab explain`). |
+| `wowlab_core.verdict` | The safe-to-edit answer for one path: a level, whether a restore could put it back, and the words `wowlab explain` and `wowlab tree --explain` print. |
+| `wowlab_core.pathfacts` | Facts about one path for `wowlab explain`: its spelling on disk, its size and time, and what the snapshots of its flavor folder say about it. |
+| `wowlab_core.gaps` | Where the file map is thin: paths no row describes, or only a catch-all row matches (`wowlab filemap gaps`). |
+| `wowlab_core.longpath` | Long paths on Windows: the extended-length spelling at the system call, so paths past the usual limit work with long paths turned off. |
 | `wowlab_core.process` | Whether a game client is running. |
 | `wowlab_core.toc` | Reads addon manifests (`.toc` files) for `wowlab addons list`. |
 | `wowlab_core.luadata` | Parses and writes SavedVariables as data, never running Lua (`wowlab sv dump`). |
 | `wowlab_core.wtfconfig` | Reads the WTF text files: `Config.wtf`, `config-cache.wtf`, `bindings-cache.wtf` and macros (`wowlab cvar list`, `wowlab binds list`, `wowlab macros list`). |
-| `wowlab_core.combatlog` | Tokenizes and follows the combat log ([Combat Log](Combat-Log)). |
+| `wowlab_core.combatlog` | Tokenizes and follows the combat log, and counts your own casts ([Combat Log](Combat-Log)). |
+| `wowlab_core.macrocheck` | The rules `wowlab macros check` applies, over macros and the lab-addon's record. |
+| `wowlab_core.bindscoach` | The reports `wowlab binds coach` makes, and its key-cost table ([Combat Log](Combat-Log#coaching-your-key-bindings)). |
 
 ## Snapshots and changes
 
@@ -51,3 +57,4 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.redact` | Identifier patterns, and redaction of text you are asked to share. |
 | `wowlab_core.doctorredact` | The report of `wowlab doctor --redact` ([Getting Started](Getting-Started#reporting-a-bug)). |
 | `wowlab_core.cli` | The `wowlab` command itself ([Command Reference](Command-Reference), [CLI Reference](CLI-Reference)). |
+| `wowlab_core.ui` | The local server behind `wowlab ui`, which runs this wowlab's own commands ([Command Reference](Command-Reference#the-local-ui)). |
