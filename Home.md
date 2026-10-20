@@ -7,14 +7,14 @@ wowlab is a toolchain that runs on your own machine. It reads a World of Warcraf
 It is a Python library and a command-line program. It was built against a real install of **World of Warcraft: Forever** (the beta), but flavor folders, product codes and build numbers are *discovered* from your install, never assumed.
 
 > [!IMPORTANT]
-> **Local only.** wowlab has no accounts, no server and no uploads. The only network access is downloading public game tables from [wago.tools](https://wago.tools), and you can skip that with `--offline`. Everything it saves lives in your user data folder, never inside your game install.
+> **Local only.** wowlab has no accounts, no server and no uploads. The only network access is downloading public game tables from [wago.tools](https://wago.tools), and you can skip that with `--offline`. A link you click in `wowlab ui` opens in your own browser; wowlab itself does not request it. Everything it saves lives in your user data folder, never inside your game install.
 
 ## What you can do today
 
 | I want to… | Use | Page |
 |---|---|---|
 | Find out what a file in my install is, who writes it and whether it is safe to edit | `wowlab explain` · `wowlab tree --explain` | [Command Reference](Command-Reference#inspect) |
-| Browse my whole install in a browser, with what each file is and whether wowlab may edit it | `wowlab ui` | [Command Reference](Command-Reference#the-local-ui) |
+| Browse my whole install in a browser, with what each file is and whether wowlab may edit it, and run commands there with a plan to confirm first | `wowlab ui` | [Command Reference](Command-Reference#the-local-ui) |
 | See which files the file map does not describe yet | `wowlab filemap gaps` | [Command Reference](Command-Reference#inspect) |
 | Check my install, flavors, versions and whether the game is running | `wowlab doctor` | [Getting Started](Getting-Started) |
 | Report a bug without my character, account or home folder names | `wowlab doctor --redact` | [Getting Started](Getting-Started#reporting-a-bug) |
@@ -25,6 +25,7 @@ It is a Python library and a command-line program. It was built against a real i
 | Find spells I cast often on awkward keys, or with no key at all | `wowlab binds coach` | [Combat Log](Combat-Log#coaching-your-key-bindings) |
 | Copy one addon's settings between characters without clobbering the rest | `wowlab sv merge` | [SavedVariables and Merging](SavedVariables-and-Merging) |
 | See what my character looks like to the addon: gear, talents, currencies, professions, spellbook, action bars, key bindings | `wowlab addon install lab`, then `wowlab char show` | [Lab-Addon and Characters](Lab-Addon-and-Characters) |
+| See my character's gear, what each key does, and where each macro may sit, in text or in a browser tab | `wowlab char gear` · `wowlab char binds` · `wowlab char macros` · `wowlab ui` | [Lab-Addon and Characters](Lab-Addon-and-Characters#gear-keys-and-macros) |
 | Browse every race's customization options and keep a library of looks | `wowlab looks …` | [Customization Looks](Customization-Looks) |
 | Look up any game table for my exact build | `wowlab db2 …` | [Game Data](Game-Data) |
 | Read or follow the combat log | `wowlab log tail --follow` | [Combat Log](Combat-Log) |
@@ -49,6 +50,7 @@ wowlab grows in **waves**, and the owner picks each one after reviewing the last
 - **Wave 2** is done: the lab-addon and `char show`, the customization sandbox, profiles, and `sv merge`.
 - **Wave 3** was trimmed on 2026-10-14. A clearer error when a game table does not exist in your build is on `main`; so is `wowlab char list`, every character the lab-addon recorded. So is a daily check of this wiki. The game-table database, talent planner and alt-dashboard are deferred.
 - **Wave 4 is the first public release, v0.1.0.** On `main`: the release pipeline, the first run that explains itself, redacted output for bug reports, the lab-addon inside the package, `wowlab ui`, `wowlab macros check` and `wowlab binds coach`. Still to come: Windows, tested by a person on a real install. The safety promises above do not change.
+- **Wave 5** is on `main`, not yet in a release: the plan-then-Confirm step in `wowlab ui` for every command that asks first, the Looks tab, `wowlab char gear`, `wowlab char binds`, `wowlab char macros`, and the Character tab.
 
 v0.1.0 is out: the repository's README gives the one `uv tool install` line, and the [release page](https://github.com/sandgraal/wowlab/releases/tag/v0.1.0) carries the files and their SHA-256 sums. You can also run from a clone of the repository (see [Getting Started](Getting-Started)). It is developed on macOS and is untested on Windows and Linux. See the **[Roadmap](Roadmap)**.
 

@@ -82,7 +82,7 @@ Usage: `wowlab ui [OPTIONS]`
 
 Open the local UI in your browser and serve it until Ctrl-C (ADR-0029).
 
-The server listens on 127.0.0.1 only, at a port the system picks, and answers only requests that carry the random token in the URL it opens. It opens on the explorer: a flavor folder's files, each with whether wowlab may edit it, and what a picked file is and who writes it. A second tab runs this wowlab's commands with --json. Commands that save only to wowlab's own data (snapshots, profiles, saved looks, the db2 cache, pages) are offered; some of them overwrite what they saved before (for example looks import-char --replace), and none of them touches the game folder. Commands that change your game files, or that ask before changing anything (--yes), are not offered in this version. If no browser opens, the URL is printed once on stdout.
+The server listens on 127.0.0.1 only, at a port the system picks, and answers only requests that carry the random token in the URL it opens. It opens on the explorer: the whole install's files, each with whether wowlab may edit it, and what a picked file is and who writes it. A second tab runs this wowlab's commands with --json. Commands that save only to wowlab's own data (snapshots, profiles, saved looks, the db2 cache, pages) are offered; some of them overwrite what they saved before (for example looks import-char --replace), and none of them touches the game folder. snap gc and doctor, which ask before changing wowlab's own store (--yes), run first as a plan that changes nothing, and run for real only when you press Confirm under it. Commands that change your game files, and the other commands that take --yes, are not offered in this version. If no browser opens, the URL is printed once on stdout.
 
 ### wowlab undo
 
@@ -99,6 +99,7 @@ The journal is read again after you answer, and the undo is refused if its most 
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--yes`, `-y` | flag | off | Do not ask before changing files. |
+| `--expect` | text | none | Undo only if the most recent journal record is this one (undone in an earlier run's --json): else refused, exit 3, nothing undone. For a plan shown by one run and confirmed by another. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ## wowlab addon
@@ -214,6 +215,38 @@ Key bindings of the account, or of one character with --character. JSON: BindsRe
 
 Characters as the lab-addon recorded them in WowLab.lua (read only).
 
+### wowlab char binds
+
+Usage: `wowlab char binds [OPTIONS]`
+
+What each key does for one character: the account and character bindings-cache.wtf and the keys the lab-addon recorded (schema 3), each key with the action slot its command presses (the main bar at page 1, the page shown with no form, stance or stealth active) and what the record says that slot holds, where the files and the record disagree, and the filled slots no key reaches. Without --character, the character whose WowLab.lua was written last. Reads only. JSON: CharBindsReport.
+
+**`--json` output:** `CharBindsReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab char gear
+
+Usage: `wowlab char gear [OPTIONS]`
+
+The equipped gear the lab-addon recorded for one character, slot by slot in the client's order, with the item levels and averages the client gave. Without --character, the character whose WowLab.lua was written last. Names are the links' own text; nothing is fetched. Slot names and quality words come from a table you can override. A record without gear exits 1. Reads only. JSON: CharGearReport.
+
+**`--json` output:** `CharGearReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
 ### wowlab char list
 
 Usage: `wowlab char list [OPTIONS]`
@@ -225,6 +258,22 @@ Every character folder with a WowLab.lua, in every account unless --account name
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--account` | text | none | Only this account folder under WTF/Account/. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab char macros
+
+Usage: `wowlab char macros [OPTIONS]`
+
+The macros of the account and one character's macros-cache.txt, each with the action slots it may sit at and the keys that reach them, and what macros check finds in it. Which file macro a macro slot names is not known, so a slot is only ever "may sit at slot n (unconfirmed)". The slots and keys come from the lab-addon record (schema 3). Without --character, the character whose WowLab.lua was written last. Reads only. JSON: CharMacrosReport.
+
+**`--json` output:** `CharMacrosReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
 | `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
@@ -850,6 +899,7 @@ Two-way (--from a character or a snapshot): every key whose values differ is a c
 | `--key` | text, repeatable | none | A subtree, e.g. Var.profile or Var\["some key"\], spelled as sv dump prints it; a quoted key takes Lua 5.1 escapes (\\n, \\\\, \\", \\ddd). SRC=DST copies SRC to DST. Repeatable. |
 | `--take` | one of `ours`, `theirs` | none | Resolve every conflict with the target's or the source's value. |
 | `--force-loader-check` | flag | off | Merge even when the SavedVariables loader check refuses. |
+| `--expect` | text | none | Write only if the target still has this SHA-256 (target\_sha256 in an earlier run's --json): else refused, exit 3, nothing written. For a plan shown by one run and confirmed by another. |
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--yes`, `-y` | flag | off | Do not ask before changing files. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |

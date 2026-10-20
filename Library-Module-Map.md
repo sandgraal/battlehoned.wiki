@@ -22,6 +22,7 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.combatlog` | Tokenizes and follows the combat log, and counts your own casts ([Combat Log](Combat-Log)). |
 | `wowlab_core.macrocheck` | The rules `wowlab macros check` applies, over macros and the lab-addon's record. |
 | `wowlab_core.bindscoach` | The reports `wowlab binds coach` makes, and its key-cost table ([Combat Log](Combat-Log#coaching-your-key-bindings)). |
+| `wowlab_core.casc` | Reads the build config, the local index and the archives' records under `Data/`, read-only. No command shows its contents; `wowlab explain` names it for paths under `Data/config/`, `Data/data/` and `Data/indices/`. |
 
 ## Snapshots and changes
 
@@ -38,6 +39,11 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 |---|---|
 | `wowlab_core.addoninstall` | Puts the lab-addon into a flavor and takes it out again. |
 | `wowlab_core.labaddon` | Reads what the lab-addon recorded ([Lab-Addon and Characters](Lab-Addon-and-Characters)). |
+| `wowlab_core.itemlink` | Parses a recorded item link, keeping every byte. |
+| `wowlab_core.gear` | One character's gear, slot by slot, and the slot table (`wowlab char gear`). |
+| `wowlab_core.dressing` | The address of an outside dressing room for the recorded gear, or the item ids when it cannot build one. It requests nothing. |
+| `wowlab_core.keymap` | What each key does for one character: bindings files, the record's keys and action slots (`wowlab char binds`). `wowlab binds coach` uses its slot rule. |
+| `wowlab_core.macroplace` | Where each macro may sit on the action bars, always unconfirmed (`wowlab char macros`). |
 
 ## Game data and looks
 

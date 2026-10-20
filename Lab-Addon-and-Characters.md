@@ -27,6 +27,7 @@ For the character you log in on, the addon writes one table (`WowLabCharDB`, per
 |---|---|
 | `client` | Version, build and interface number (not its date) |
 | `spec` | Specialization index and id |
+| `identity` | Race id, body type, class id and class file name (schema 4) |
 | `gear` | Each equipped slot's item link (with the crafter's id blanked) and item level; the average item levels |
 | `talents.class` | The active class-talent config: trees, nodes, ranks, points, and the loadout export string |
 | `talents.legacy` | Forever's Legacy talent trees, when the client lists them |
@@ -69,7 +70,7 @@ uv run wowlab char show --character NAME   # or pick one
 uv run wowlab char show --json
 ```
 
-`char show` prints what the addon recorded and, for every missing value, why it is missing. For a schema 3 record that includes the spellbook, action bars and key bindings. It reads the character's `WowLab.lua` only. The reader code is `wowlab_core.labaddon`; install and remove are `wowlab_core.addoninstall`.
+`char show` prints what the addon recorded and, for every missing value, why it is missing. For a schema 3 record that includes the spellbook, action bars and key bindings; for schema 4, one more line after the spec with the class, race id and body type. It reads the character's `WowLab.lua` only. The reader code is `wowlab_core.labaddon`; install and remove are `wowlab_core.addoninstall`.
 
 Because SavedVariables are written at logout, **`char show` always shows the state at the end of your last session**, not the live character.
 
@@ -84,6 +85,14 @@ uv run wowlab char list --json
 `char list` shows, for each character the addon has recorded, when the client last wrote its `WowLab.lua`, the record's schema, the client that saved it and the spec, or why the file could not be read. One unreadable file is named and the others are still listed; the command then exits 1.
 
 To keep a listing quick, wowlab reads at most 64 MiB of `WowLab.lua` files in one listing. A file it skips for that reason comes with a ready-to-paste `wowlab char show …` command that reads it on its own, with every value quoted for your shell.
+
+### Gear, keys and macros
+
+Three more commands read the same record, each for one character (`--character`, or the one whose `WowLab.lua` was written last). They only read.
+
+- `wowlab char gear` lists the equipped gear slot by slot in the client's order, empty slots too, with each item's level and quality, the averages, and which item-level call the client answered. An item's name is its link's own text; nothing is fetched. Slot names and quality words come from a table (`gear_slots.toml`) that a file of the same name in wowlab's user config folder overrides. A record with no gear exits 1 with the reason. `--json` (`CharGearReport`) also carries the identity and a `dressing` field: the address of an outside dressing room for this gear, or, when wowlab cannot build one for your client, the item ids and why. wowlab never requests that address. The parsing is `wowlab_core.gear` and `wowlab_core.itemlink`; the address is built by `wowlab_core.dressing`.
+- `wowlab char binds` shows what each key does: every key from the account and character `bindings-cache.wtf` and from the record, the action slot its command presses and what the record says that slot holds. Where a file and the record disagree, the row says so rather than choosing; a key only the record has is "not in a file", not a disagreement. The main bar is read at page 1 only (no form, stance or stealth active). Without an action-bar record the rows say "cannot place: no action-bar record" and the command still exits 0. The library is `wowlab_core.keymap`.
+- `wowlab char macros` lists the account's and the character's macros, each with the action slots it may sit at and the keys that reach them, then what `wowlab macros check` finds in it. A macro slot keeps a number only, and which macro that number names is not confirmed, so a slot is only ever "may sit at slot n (unconfirmed)". It exits 0 even without a record. The rule is in `wowlab_core.macroplace`.
 
 Related: `wowlab looks import-char` turns the recorded barber-shop choices into a saved look ([Customization Looks](Customization-Looks)), and `wowlab sv merge` uses the addon's load counter as a safety check ([SavedVariables and Merging](SavedVariables-and-Merging#the-loader-check)).
 
