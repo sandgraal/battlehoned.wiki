@@ -31,7 +31,7 @@ For the character you log in on, the addon writes one table (`WowLabCharDB`, per
 | `gear` | Each equipped slot's item link (with the crafter's id blanked) and item level; the average item levels |
 | `talents.class` | The active class-talent config: trees, nodes, ranks, points, and the loadout export string |
 | `talents.legacy` | Forever's Legacy talent trees, when the client lists them |
-| `customization` | Your barber-shop choices as of your last visit (kept across sessions until the next one) |
+| `customization` | Your barber-shop choices as of your last visit, read when the barber shop opens and when you apply a change (kept across sessions until the next one; dropped if the character's race no longer matches) |
 | `collections` | Which mounts, toys and battle pets you have collected (and the journal filters in effect when it looked) |
 | `currencies` | Your currency list with quantities, caps and weekly progress |
 | `professions` | Profession skill lines with rank and maximum |
@@ -53,14 +53,16 @@ For the character you log in on, the addon writes one table (`WowLabCharDB`, per
 
 | Command | What it does |
 |---|---|
-| `/wowlab save` | Refreshes the recorded tables **in memory**. They are written to disk at the next logout, `/reload` or clean exit. |
+| `/wowlab save` | Refreshes the recorded tables **in memory** (all but `customization`, which only the barber shop updates). They are written to disk at the next logout, `/reload` or clean exit. |
 | `/wowlab skip <section>` | Switches one section off at once. `/reload` or log out to save the switch. |
 | `/wowlab unskip <section>` | Switches it back on from the next `/reload` or login. |
 | `/wowlab skip` | Lists the sections switched off, then every valid section key. |
 
+The section keys are `gear`, `spec`, `talents.class`, `talents.legacy`, `customization`, `collections.mounts`, `collections.toys`, `collections.pets`, `collections.appearances`, `currencies`, `professions`, `spellbook`, `actionbars`, `bindings` and `identity`. A switched-off section is recorded as absent with the reason "switched off by the owner".
+
 ### The first-pass window
 
-Because one unverified client call once took the game down, the addon tells you before it records: on login or `/reload` it waits **15 seconds** after entering the world and says so in chat (`WowLab: recording in 15 s. To switch a section off first: /wowlab skip <section>`). If a section ever crashes your client, log in again, type `/wowlab skip <section>` inside that window, and the crashing section is left out. Switching a section off is per character.
+Because one unverified client call once took the game down, the addon tells you before it records: on login or `/reload` it waits **15 seconds** after entering the world and says so in chat (`WowLab: recording in 15 s. To switch a section off first: /wowlab skip <section>  (/wowlab skip lists them)`). If a section ever crashes your client, log in again, type `/wowlab skip <section>` inside that window, and the crashing section is left out. Switching a section off is per character.
 
 ## Reading it back
 
