@@ -1,5 +1,5 @@
 {
-  "last_documented_commit": "969141ad6943269f19555d2fe267832f79ed25c4",
+  "last_documented_commit": "c2407b7aac6b94f9569f06a5024ddf90dc39260b",
   "reviewed": {
     "Combat-Log": "2026-10-15",
     "Command-Reference": "2026-10-15",
@@ -10,7 +10,9 @@
     "Getting-Started": "2026-10-20",
     "Glossary": "2026-10-20",
     "Home": "2026-10-21",
-    "Lab-Addon-and-Characters": "2026-10-21"
+    "Lab-Addon-and-Characters": "2026-10-21",
+    "Library-Module-Map": "2026-10-22",
+    "Profiles": "2026-10-22"
   },
   "version": 1
 }

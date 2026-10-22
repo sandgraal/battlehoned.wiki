@@ -35,10 +35,10 @@ uv run wowlab profile delete raid
 
 | Command | Notes |
 |---|---|
-| `profile save NAME` | Reads your install; writes only a labelled snapshot into wowlab's store. |
+| `profile save NAME` | Reads your install; writes only a labelled snapshot into wowlab's store. A name starts with a letter or digit, then letters, digits, `.`, `_` or `-`, 64 characters at most, and must not be taken. `--flavor` picks the flavor when the install has more than one. |
 | `profile list` | Oldest first; names any damaged manifest and exits 1. |
 | `profile show NAME` | The profile and every file in it, plus the notes `save` gave (for example, a saved subtree that was itself a link is held as the link). |
-| `profile apply NAME` | Through the write gate: game closed, pre-write snapshot, journaled. `wowlab undo` reverses it. |
+| `profile apply NAME` | Through the write gate: game closed, pre-write snapshot, journaled. It shows the plan and asks first; `--yes` skips the question. `wowlab undo` reverses it. |
 | `profile delete NAME` | Removes the profile. **Its snapshot stays in the store**, relabelled `deleted-profile:NAME`. Nothing in your install changes. |
 
 ## What `apply` does, exactly
@@ -46,11 +46,13 @@ uv run wowlab profile delete raid
 - Writes every saved file back to its saved bytes.
 - **Deletes files** under the profile's recorded places that did not exist at save time. For example: a macro file or character-specific key bindings created since, on *any* of those characters.
 - With the `addons` preset: **addons installed since are removed** (code and settings), and **addons updated since go back to the saved version**, which an addon manager will not know about.
-- Leaves alone any file the file map marks as "leave alone" (client-written backups, `Blizzard_*` folders, file-browser metadata), and anything the gate will not write or delete (an executable). Both are listed.
+- Leaves alone any file the file map marks as "leave alone" (client-written backups, `Blizzard_*` folders, file-browser metadata), and anything the gate will not write or delete (an executable). Both are listed. It also never reads or writes through a folder that is a symlink or junction.
 - Lists every `*-cache*` file it writes. The server may replace these at your next login, so **the result is proven only by logging in**.
-- A very large apply is refused with a count and a pointer to `snap restore` or a narrower profile (the plan sets the ceiling at 2,000 files).
+- Refuses an apply that would delete more than 2,000 files, and changes nothing. It gives the count and points you to `snap restore` or a narrower profile.
+- Leaves folders in place even when a deletion empties them; the gate deletes files only.
+- If the files change between the plan and the write, the gate rolls back and nothing changes.
 
-A character folder created *after* a preset save is not part of that profile and is not touched.
+A character folder created *after* a preset save is not part of that profile and is not touched. A `--subtree` is different: it covers the whole file or folder, so files added anywhere under it since the save are deleted, including every file in a character folder created under it since.
 
 ## Tips
 

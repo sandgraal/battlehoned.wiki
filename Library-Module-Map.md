@@ -30,14 +30,14 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 |---|---|
 | `wowlab_core.snapshot` | The content-addressed snapshot store ([Snapshots and Undo](Snapshots-and-Undo)). |
 | `wowlab_core.guard` | The write gate: client closed, allowed path, snapshot first, journaled, atomic replace. |
-| `wowlab_core.profiles` | Named sets of UI files ([Profiles](Profiles)). |
+| `wowlab_core.profiles` | Named sets of UI files ([Profiles](Profiles)). It writes nothing itself: a save is a labelled snapshot, and an apply hands every change to the write gate. The presets are data in `profile_presets.toml` next to it. |
 | `wowlab_core.svmerge` | Merges one SavedVariables file by key path ([SavedVariables and Merging](SavedVariables-and-Merging)). |
 
 ## The lab-addon
 
 | Module | What it does |
 |---|---|
-| `wowlab_core.addoninstall` | Puts the lab-addon into a flavor and takes it out again. |
+| `wowlab_core.addoninstall` | Puts the lab-addon into a flavor and takes it out again, in one write-gate transaction (`wowlab addon install`, `wowlab addon remove`). It fills the addon manifest's interface line from the flavor's version. |
 | `wowlab_core.labaddon` | Reads what the lab-addon recorded ([Lab-Addon and Characters](Lab-Addon-and-Characters)). |
 | `wowlab_core.itemlink` | Parses a recorded item link, keeping every byte. |
 | `wowlab_core.gear` | One character's gear, slot by slot, and the slot table (`wowlab char gear`). |
