@@ -10,7 +10,7 @@ No. Reading never writes. Anything that changes your install shows you a plan fi
 
 ## I ran something and want it undone.
 
-Close the game, then `uv run wowlab undo`. It reverses the most recent change made through the write gate. To go further back, pick a snapshot with `wowlab snap list` and use `wowlab snap restore ID`. See [Snapshots and Undo](Snapshots-and-Undo).
+Close the game, then `wowlab undo`. It reverses the most recent change made through the write gate. To go further back, pick a snapshot with `wowlab snap list` and use `wowlab snap restore ID`. See [Snapshots and Undo](Snapshots-and-Undo).
 
 ## It says "refused" or exits with code 3.
 
@@ -18,19 +18,27 @@ That is the write gate. The most common reason is that the game is still running
 
 ## "No WoW install found".
 
-wowlab searches the default locations only. Set `WOWLAB_WOW_ROOT` to the folder that holds `.build.info`, or pass `--root`. See [Getting Started](Getting-Started#point-it-at-your-install).
+wowlab searches the usual locations only, and `wowlab doctor` lists every folder it looked in. Set `WOWLAB_WOW_ROOT` to the folder that holds `.build.info`, or pass `--root`. See [Getting Started](Getting-Started#point-it-at-your-install).
 
 ## Does it work on retail, or only on Forever?
 
-wowlab discovers flavor folders, product codes and versions from your install instead of assuming them, so nothing in the library is tied to one flavor. It was built and graded against real captures from the Forever beta on macOS, so that is where it has been proven. Other platforms and flavors follow the same rules but have had less real-world testing. The continuous-integration suite also runs a Windows job for the write gate's path behaviour.
+wowlab discovers flavor folders, product codes and versions from your install instead of assuming them, so nothing in the library is tied to one flavor. It was built and graded against real captures from the Forever beta on macOS, so that is where it has been proven. Other platforms and flavors follow the same rules but have had less real-world testing. CI runs the test suite on macOS, Windows and Linux, but nobody has yet run the first run on a real Windows install.
 
 ## Why does my edit disappear when I log out?
 
 The client rewrites SavedVariables and many settings files when you log out, `/reload` or exit cleanly, so an edit made while the game runs is overwritten. That is why wowlab's write gate refuses while the client runs.
 
-## Why does `wowlab char show` show my previous session?
+## Why do my characters show my previous session?
 
-Because the addon's data is written at logout, `/reload` or a clean exit, an offline tool always sees the last saved session. Log out (or `/reload`) after changing something you want reflected. A crash writes nothing.
+Because the lab-addon's data is written at logout, `/reload` or a clean exit, an offline tool always sees the last saved session, in `wowlab ui` and `wowlab char show` alike. Log out (or `/reload`) after changing something you want reflected. A crash writes nothing.
+
+## My characters show numbers instead of race and profession names.
+
+Those names come from the game's own tables. Download them once per game version with `wowlab names fetch`, or press **Download names** at the top of Characters in `wowlab ui`. See [Game Data](Game-Data#names-for-races-classes-specs-and-professions).
+
+## A character is missing from Characters.
+
+`wowlab ui` shows every character folder in your game folder. A character with nothing recorded yet says how to fix that: install the lab-addon with `wowlab addon install lab`, then log in on that character and log out or `/reload` once. A character whose folder is gone but a backup still holds shows as a dimmed card ([Lab-Addon and Characters](Lab-Addon-and-Characters#characters-kept-in-a-backup)).
 
 ## Can wowlab change my talents or action bars?
 
@@ -42,7 +50,7 @@ Not from wowlab. The customization sandbox is data only: it explores options, ch
 
 ## Does it upload anything?
 
-Never. There are no accounts, no server and no telemetry. The only network access is to wago.tools: downloading public game tables, and `wowlab doctor` asking whether each version is listed (skip that with `wowlab doctor --offline`).
+Never. There are no accounts, no server and no telemetry. wowlab makes a network request only when you ask for public game data from wago.tools: `wowlab doctor --check-builds`, `wowlab db2`, `wowlab looks` and `wowlab names fetch`. Plain `wowlab doctor` makes none. A dressing-room link opens in your own browser, and only when you click it.
 
 ## Where is my data?
 
@@ -50,11 +58,15 @@ In your user data folder, never inside your install: `~/Library/Application Supp
 
 ## Can I share a snapshot, log or crash report to ask for help?
 
-Be careful. Snapshots contain your settings and addon data, combat logs contain other players' names, and crash reports contain your character name, GUID, BattleTag and guild roster. Don't post any of them publicly.
+Be careful. Snapshots contain your settings and addon data, combat logs contain other players' names, and crash reports contain your character name, GUID, BattleTag and guild roster. Don't post any of them publicly. For a bug report, paste the output of `wowlab doctor --redact` instead.
 
 ## Is there an installer or a hosted version?
 
-No. wowlab runs from source on your own machine, by design.
+There is no hosted version, by design: wowlab runs on your own computer. You can install it from PyPI (`uv tool install --python 3.12 wowlab`), or download the Mac app (Apple silicon) or the Windows app (untested) from the release page. See [Getting Started](Getting-Started#install).
+
+## I installed v0.1.0. How do I upgrade?
+
+v0.1.0 was published as `wowlab-core`. Run `uv tool uninstall wowlab-core` first, then install `wowlab`. The command is still `wowlab`, and your snapshots, profiles and settings stay where they were. After that, `uv tool upgrade wowlab` keeps it current.
 
 ## I found a bug or a security problem.
 

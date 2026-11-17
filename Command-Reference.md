@@ -1,20 +1,23 @@
 # Command Reference
 
-Run every command as `uv run wowlab …` from the checkout. `wowlab --help` and `wowlab <group> <command> --help` are always the authoritative source; this page is the map. [CLI Reference](CLI-Reference) has every command's full help, arguments and options, generated from the code.
+Run every command as `wowlab …` (from a source checkout, `uv run wowlab …`). `wowlab --help` and `wowlab <group> <command> --help` are always the authoritative source; this page is the map. [CLI Reference](CLI-Reference) has every command's full help, arguments and options, generated from the code.
 
 **Options most commands share**
 
 | Option | Meaning |
 |---|---|
 | `--root PATH` | The install folder (the one holding `.build.info`). Default: `$WOWLAB_WOW_ROOT`, then the usual install locations. |
-| `--flavor NAME` | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor NAME` | The game version's folder to use, as `wowlab install show` lists it. Default: `$WOWLAB_FLAVOR`; implied when the install has only one. |
 | `--account NAME` | Account folder under `WTF/Account/`. Implied when there is only one. |
 | `--character NAME` | A character folder: `<Character>`, or `<Realm folder>/<Character>` when the name alone is ambiguous. On Forever the folder is `<digits>/<First>-<Second>`. |
 | `--json` | Print JSON instead of text. |
 | `--dry-run` | Print the plan and change nothing (commands that write). |
 | `-y`, `--yes` | Do not ask before changing files. |
+| `--notes` | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
 
-**Exit codes:** `0` ok · `1` error · `2` usage · `3` refused by the write gate.
+**Exit codes:** `0` ok · `1` error (and `explain` of a path that matches nothing) · `2` usage · `3` refused by the write gate. With `--json`, an error still prints one JSON object: `kind`, `message`, `exit_code` and `notes`.
+
+**Naming a snapshot.** Anywhere a command takes a snapshot `ID`, you can give the full id, a unique start or end of one, `latest`, `latest-user` (the newest one you took), or `~N` (N before the newest).
 
 **The "Changes your install?" column.** *No* means the command only reads. *Own data* means it writes only into wowlab's own user-data folder. *Via gate* means it changes your install through the [write gate](Safety-and-Guarantees): game closed, snapshot first, journaled, undoable.
 
@@ -24,51 +27,50 @@ Run every command as `uv run wowlab …` from the checkout. `wowlab --help` and 
 
 | Command | What it does | Changes your install? |
 |---|---|---|
-| `wowlab doctor [--offline] [--yes] [--flavor F] [--redact] [--redact-name N …]` | Install, flavors, versions, whether the client is running, server-sync settings, snapshot-store health. `--offline` skips asking wago.tools whether each version is listed. On a [first run](Getting-Started#the-first-run) it also offers a first snapshot (`--yes` takes it, `--flavor` picks the flavor). `--redact` prints a report safe to paste into an issue, and skips the first run. | No; on a first run, own data |
+| `wowlab doctor [--check-builds] [--yes] [--flavor F] [--redact] [--redact-name N …] [--notes]` | Install, game versions, whether the game is running, server-sync settings, which wowlab is running, snapshot-store health, then next steps. Makes no network request unless you add `--check-builds`, which asks wago.tools whether it lists each installed version. On a [first run](Getting-Started#the-first-run) it also offers a first snapshot (`--yes` takes it, `--flavor` picks the game version). `--redact` prints a report safe to paste into an issue, and skips the first run. See [What doctor tells you](Getting-Started#what-doctor-tells-you). | No; on a first run, own data |
 | `wowlab install show` | The install root, its flavors and its `.build.info` rows. | No |
 | `wowlab tree [PATH] [--explain] [--install]` | Inventory of a flavor folder: WTF files, SavedVariables, addons, overrides, and area folders (counted, not listed). `--explain` adds each path's file-map entry. `--install` covers the whole install: the install root's own entries, then every flavor folder. A link is listed as a link and never followed. | No |
-| `wowlab explain PATH` | What a path in the install is, who writes it, when, and whether wowlab may edit it. Also its size and time on disk, how it compares with the latest snapshot that holds it, which commands show its contents, and commands to copy (a snapshot, or a restore). | No |
+| `wowlab explain PATH [--verbose]` | What a path in the install is, who writes it, when, and whether wowlab may edit it, in plain words. Also its size and time on disk, how it compares with the latest snapshot that holds it, which commands show its contents, and commands to copy (a snapshot, or a restore). A bare file name is enough: it finds every file by that name. When the path matches nothing, it says so, lists any candidates, and exits 1. `--verbose` adds how ordinary using the file is, what in wowlab reads it, and the paths its file-map row covers. | No |
 | `wowlab filemap gaps` | Where the file map is thin: paths no file-map row describes, and paths only a catch-all row matches, grouped and ranked by file count. Also lists the folders it did not look inside and the links it met. | No |
-| `wowlab ui` | Open the local UI in your browser: an explorer of the whole install with each path's verdict, a Gaps tab, a tab that runs commands (a command that changes files runs as a plan first, then for real when you press Confirm), a Character tab and a Looks tab. Serves on 127.0.0.1 until Ctrl-C. See [the local UI](#the-local-ui). | No by itself; a confirmed command writes own data or goes **via gate** |
+| `wowlab ui` | Open wowlab in your browser: Characters, Backups, Addons, Keybinds and Advanced (the explorer, gaps, commands and looks). A command that changes files runs as a plan first, then for real when you press Confirm. Serves on this computer only, until Ctrl-C. See [The Browser View](Browser-View). | No by itself; Back up now and a confirmed command write own data or go **via gate** |
 
 ## Read your settings
 
 | Command | What it does | Changes your install? |
 |---|---|---|
 | `wowlab sv list` | Every SavedVariables file, account-wide and per character. | No |
-| `wowlab sv dump FILE [--path P]` | A SavedVariables file as data: one `path = value` line per value, in file order. Parsed, never run. `--path` selects one value. | No |
+| `wowlab sv list --orphans` | Only the saved-data files that no installed addon declares (left behind by an addon you removed), with their size and the total. | No |
+| `wowlab sv list --unreadable` | Only the saved-data files wowlab cannot read (a file cut off during a save, say), each with where it is and why. | No |
+| `wowlab sv dump FILE [--path P] [--account A] [--character C]` | A SavedVariables file as data: one `path = value` line per value, in file order. Read as data, never run. `FILE` can be a path, an addon name or a file name; when several files have that name, `--account` and `--character` pick one. `--path` selects one value. | No |
 | `wowlab cvar list [--scope global\|account\|character]` | Every `SET` line of one config file. | No |
 | `wowlab cvar get NAME [--scope …]` | One CVar's value (name compared without case). | No |
 | `wowlab binds list [--character C]` | Key bindings of the account, or of one character. | No |
-| `wowlab binds coach [--character C] [--log FILE]` | From the newest combat log (or `--log`): spells you cast often on high-cost keys, spells you cast with no key, and keys bound to spells you did not cast. Needs the lab-addon's record of the action bars (schema 3). See [Combat Log](Combat-Log#coaching-your-key-bindings). | No |
+| `wowlab binds coach [--character C] [--log FILE]` | From the newest combat log that holds that character's casts (or `--log`): spells you cast often on high-cost keys, spells you cast with no key, and keys bound to spells you did not cast (only once the log has 200 of your casts). Needs the lab-addon's record of the action bars. See [Combat Log](Combat-Log#coaching-your-key-bindings). | No |
 | `wowlab macros list [--character C]` | Account macros, or one character's. | No |
 | `wowlab macros check [--character C]` | Checks macros for a body over 255 characters, a spell not in the spellbook, a macro on no action bar, duplicate names or bodies, unbalanced `[ ]`, and a `#showtooltip` that is not the first line. The spellbook and bar rules need the lab-addon's record (schema 3); without it they say "cannot judge". Findings alone exit 0. | No |
 | `wowlab addons list` | Every folder under `Interface/AddOns/` with its TOC files. | No |
+| `wowlab addons check` | The patch-day check: each addon's game version against yours, a required addon that is not installed, whether it loads on demand, its version, and which characters have it turned on. Reads only; nothing is fetched. | No |
 
 See [SavedVariables and Merging](SavedVariables-and-Merging).
 
 ## The local UI
 
-`wowlab ui` takes no options. It listens on 127.0.0.1 only, at a port the system picks, and answers only requests that carry the random token in the URL it opens. If no browser opens, it prints that URL once. Ctrl-C stops it.
-
-- **Explorer** (the first tab): the whole install as a tree, from `wowlab tree --install --explain --json`. Each path has a badge: "wowlab can edit", "wowlab won't touch", "folder", or a link wowlab won't follow, plus "server may overwrite" when the server can replace the file at login. Pick a path to see what it is, who writes it, its snapshot line and commands to copy; Preview runs the command that shows its contents. "Gaps only" shows only places the file map does not describe.
-- **Gaps**: the report of `wowlab filemap gaps`.
-- **Commands**: every command except `ui` itself, as a form, run with `--json`. `looks page --out` and `log tail --follow` are refused. Commands that read, or save only to wowlab's own data, run directly. A command that asks before changing anything (`--yes`) runs first as a plan that changes nothing; it runs for real only when you press Confirm under that plan. `snap gc` and `doctor` change only wowlab's own store. `snap restore`, `undo`, `profile apply`, `sv merge`, `addon install` and `addon remove` change your install through the same write gate as on the command line, and a confirmed run says which journal record `wowlab undo` reverses. `undo` refuses if a newer change was journaled after the plan, and `sv merge` if its target file changed (their `--expect` option); the others apply what is there when you confirm.
-- **Character**: pick a character and see what `wowlab char gear`, `wowlab char binds` and `wowlab char macros` report, with filters for keys where the files and the record disagree and for macros with findings. **See it dressed** opens an outside dressing room in your own browser, only when you click it; when no link can be built it shows the item ids with a Copy button. Read only.
-- **Looks**: Write the page runs `wowlab looks page`, which writes the page into wowlab's own data folder, then shows it in a closed frame with no network requests.
+`wowlab ui` takes no options. It listens on this computer only and answers only the link it opens; if no browser opens, it prints that link. Ctrl-C stops it. Set `WOWLAB_WOW_ROOT` first when your game is not in a usual place. Every section, and exactly which commands the page runs and how, is on [The Browser View](Browser-View).
 
 ## Snapshots and undo
 
 | Command | What it does | Changes your install? |
 |---|---|---|
-| `wowlab snap create [-m LABEL] [--screenshots]` | Snapshot a flavor's `WTF/`, `Interface/` and `Fonts/` into the store. `--screenshots` also captures `Screenshots/`. | Own data |
+| `wowlab snap create [-m LABEL] [--screenshots]` | Snapshot a game version's `WTF/`, `Interface/` and `Fonts/` into the store. With several game versions and no `--flavor`, one snapshot of each. `--screenshots` also captures `Screenshots/`. | Own data |
 | `wowlab snap list` | Every snapshot, oldest first. | No |
-| `wowlab snap show ID` | One snapshot and every path in it. `ID` may be a unique prefix. | No |
-| `wowlab snap diff A B` | Files added, removed and changed from A to B; for SavedVariables that parse, *which values* changed. | No |
-| `wowlab snap verify` | Re-hash every stored object and check every manifest. Exits 1 on any problem. | No |
+| `wowlab snap show ID` | One snapshot and every path in it, and its kind: one you took, the first run's, a profile, one taken automatically before a change, or one imported from another computer. | No |
+| `wowlab snap diff A B` | Files added, removed and changed from A to B. Changed key bindings, macros and CVars are named, and for SavedVariables that parse, *which values* changed. | No |
+| `wowlab snap verify [--notes]` | Re-hash every stored object and check every manifest. Exits 1 on any problem. Says when other accounts on this computer can read the store. | No |
+| `wowlab snap export ID FILE` | Write one snapshot, with every file it holds, into one new file, to carry to another computer. Never inside a game install, never over an existing file. | No; writes only `FILE` |
+| `wowlab snap import FILE` | Add a snapshot written by `snap export` to this computer's store, once every file in it has passed its check. | Own data |
 | `wowlab snap gc [--dry-run]` | Remove stored objects nothing keeps (no snapshot refers to them, and no write left them in a character's `WowLab.lua`) once they are older than an hour. | Own data |
-| `wowlab snap restore ID [--paths P …] [--dry-run]` | Put back files from a snapshot. A whole restore leaves screenshots and changed or missing addon executables alone, lists them, and restores the rest. | **Via gate** |
-| `wowlab undo [--expect ID]` | Undo the most recent change made through the gate (a restore, or an earlier undo). `--expect` undoes only if the most recent journal record is still that one, else exit 3. | **Via gate** |
+| `wowlab snap restore ID [--paths P …] [--into-flavor F] [--into-root PATH] [--map-account S=T …] [--dry-run]` | Put back files from a snapshot. A whole restore never deletes files added since; it lists them under "Left alone", and leaves screenshots and changed or missing addon executables alone too. `--into-flavor` and `--into-root` restore into another game folder (after a beta launch renames it) or another install. | **Via gate** |
+| `wowlab undo [--expect ID]` | Undo the most recent change wowlab made: a `snap restore`, `profile apply`, `sv merge`, `addon install` or `addon remove`, or an earlier undo. Running it a second time redoes what the first undid. `--expect` undoes only if the change to undo is still that journal record, else exit 3. | **Via gate** |
 
 See [Snapshots and Undo](Snapshots-and-Undo).
 
@@ -80,7 +82,7 @@ See [Snapshots and Undo](Snapshots-and-Undo).
 | `wowlab profile list` | Every profile, oldest first. | No |
 | `wowlab profile show NAME` | One profile and every file in it. | No |
 | `wowlab profile delete NAME` | Delete a profile. The snapshot stays in the store, relabelled. | Own data |
-| `wowlab profile apply NAME [--dry-run]` | Return the profile's files to their saved bytes. **Also deletes files created in those places since the save.** | **Via gate** |
+| `wowlab profile apply NAME [--into-flavor F] [--map-account S=T …] [--dry-run]` | Return the profile's files to their saved bytes. **Also deletes files created in those places since the save.** `--into-flavor` applies it to another game folder, such as the new one after a beta launch. | **Via gate** |
 
 See [Profiles](Profiles).
 
@@ -88,7 +90,7 @@ See [Profiles](Profiles).
 
 | Command | What it does | Changes your install? |
 |---|---|---|
-| `wowlab sv merge FILE --into CHAR [--from SRC] [--base SNAP] [--key PATH …] [--take ours\|theirs] [--expect SHA256]` | Merge one SavedVariables file into a character's copy, by key path. Two-way or three-way. `--expect` writes only if the target still has the hash an earlier run's `--json` gave, else exit 3. | **Via gate** |
+| `wowlab sv merge FILE --into CHAR [--from SRC] [--base SNAP] [--key PATH …] [--replace] [--take ours\|theirs] [--expect …]` | Merge one SavedVariables file into a character's copy, by key path. Two-way or three-way. A list is one value, taken whole. The plan lists everything the merge removes. `--replace` copies each `--key` subtree whole. `--expect` writes only if nothing changed since an earlier run's plan, else exit 3. | **Via gate** |
 
 See [SavedVariables and Merging](SavedVariables-and-Merging).
 
@@ -99,8 +101,11 @@ See [SavedVariables and Merging](SavedVariables-and-Merging).
 | `wowlab addon install lab [--dry-run]` | Copy wowlab's in-game addon into `Interface/AddOns/WowLab/`, with the right `## Interface:` number filled in. The files come from the checkout you run, or else from the copy bundled in the installed wowlab package. | **Via gate** |
 | `wowlab addon remove lab [--dry-run]` | Delete the addon's files. Its saved data (`WowLab.lua`) is never touched. | **Via gate** |
 | `wowlab char show [--character C]` | What the addon recorded for one character, from its `WowLab.lua`. Defaults to the character whose file was written last. | No |
-| `wowlab char list [--account A]` | Every character folder with a `WowLab.lua`: when it was last written, schema, client and spec, or why it could not be read. | No |
-| `wowlab char gear [--character C]` | The recorded gear, slot by slot, with item levels, quality and the averages the client gave. A record without gear exits 1. | No |
+| `wowlab char list [--account A] [--flavor F]` | Every character folder, in every account and every flavor. For a folder the lab-addon has written to: when it last saved, and the spec, or why the file could not be read. For one it has not: "no lab record", and how many settings, macros and saved-data files the folder holds. | No |
+| `wowlab char list --summary` | One line per character: level, class, race, spec, item level, professions and when it last logged out or reloaded, or what to do when the lab-addon has not recorded it yet. The same table as Characters in `wowlab ui`. Characters kept only in a backup come after the others. `--notes` adds what the figures mean. | No |
+| `wowlab char history [--character C]` | One character over time: one row per snapshot you took that holds its lab-addon file, and one for now, with level, equipped item level and spec, and the gear and currencies that changed since the row before. Without `--character`, the character that saved last. Take snapshots with `wowlab snap create` to build history. | No |
+| `wowlab char kept [--character C]` | The characters kept only in a backup: their record is gone from the game folder, but a snapshot holds one. With `--character`, that character's gear and progress from the backup. Reads only. | No |
+| `wowlab char gear [--character C]` | A header naming Level, Class, Race and Spec (or "not recorded"), then the recorded gear, slot by slot, with item levels, quality and the averages the client gave. A record without gear exits 1. | No |
 | `wowlab char binds [--character C]` | What each key does: the bindings files and the recorded keys, the action slot each key presses and what it holds, where files and record disagree, and filled slots no key reaches. | No |
 | `wowlab char macros [--character C]` | Account and character macros, the slots each may sit at (always "unconfirmed") with the keys that reach them, and what `macros check` finds. | No |
 
@@ -117,7 +122,7 @@ Data only: nothing here writes into an install or reaches the game.
 | `wowlab looks save NAME --race R --sex S [--choice OPT=CHOICE …]` | Check a look against the build's tables and save it. | Own data |
 | `wowlab looks show [NAME]` | One saved look, or every saved look, with its verdict. | No |
 | `wowlab looks compare A B` | Two saved looks side by side. | No |
-| `wowlab looks import-char NAME [--character C]` | Save a character's recorded barber-shop choices as a look. | Own data |
+| `wowlab looks import-char NAME [--character C] [--class C]` | Save a character's recorded barber-shop choices as a look. The class is the one the lab-addon recorded, unless `--class` names another. | Own data |
 | `wowlab looks page [--out FILE]` | Write one self-contained HTML page to browse all options and view your saved looks. | Own data |
 
 See [Customization Looks](Customization-Looks).
@@ -126,6 +131,7 @@ See [Customization Looks](Customization-Looks).
 
 | Command | What it does | Changes your install? |
 |---|---|---|
+| `wowlab names fetch [--flavor F]` | Downloads the four name tables (races, classes, specs, professions) for each installed game version, so wowlab shows names instead of numbers. Skips a table already cached, and a folder with no game version while another folder has one. | Only wowlab's own cache |
 | `wowlab db2 builds [--product P]` | Products and their versions as wago.tools lists them. | No |
 | `wowlab db2 fetch TABLE [--build V]` | Download one table for one version into the cache (never replaced once there). | Own data |
 | `wowlab db2 head TABLE [-n ROWS] [--build V]` | The first rows of a table (fetched first if needed), as CSV. | Own data |

@@ -6,6 +6,7 @@
 - [FAQ](FAQ)
 
 **Use it**
+- [The Browser View](Browser-View)
 - [Command Reference](Command-Reference)
 - [Snapshots and Undo](Snapshots-and-Undo)
 - [Profiles](Profiles)

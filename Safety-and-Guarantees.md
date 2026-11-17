@@ -29,9 +29,13 @@ Every change wowlab makes to your install (`snap restore`, `undo`, `profile appl
 
 `wowlab undo` reverses the most recent change from the snapshot taken in step 5.
 
+## Links are never followed
+
+A symlink or junction inside your install is never followed. A file reached through a linked folder is refused, and the message names the folder: by the readers (`sv dump`, `sv list`, `cvar`, `binds list`, `macros list` and `macros check`), by the `char` commands and the bindings coach, and by `sv merge`. A game folder named like `_retail_` that is itself a link is not taken as a game version. Snapshots record a link and never follow it, so back up the folder a link points to yourself. An install folder you reach through a link (the path you pass to `--root`, or one of its parents) is fine.
+
 ## What wowlab will never do
 
-Decided once and closed ([ADR-0023](https://github.com/sandgraal/wowlab/blob/main/docs/DECISIONS.md)). In this repository, permanently:
+Decided once and closed. In this project, permanently:
 
 - read or write the game's process memory
 - inject a DLL or dylib
@@ -47,7 +51,9 @@ wowlab only changes what the game itself treats as your settings and your saved 
 - **The lab-addon never records names.** No character name, realm, GUID, guild, chat, text you typed, or Battle.net identity, and no wall-clock time. Every unit is recorded as `"player"`. A crafted item's link can embed the crafter's player id; wowlab blanks that before storing.
 - **Test fixtures are scrubbed.** Real captures are used to test the parsers, but only after a byte-level scrub tool replaces account folders, character names, GUIDs and timestamps. The repository is public, so an unscrubbed capture would be a leak, and the process is built around not leaking one.
 - **Client crash reports are never captured.** The Forever client writes them into the flavor folder's `Errors/` folder, and they contain the character name, GUID, BattleTag and guild roster. Do not paste one into an issue or a chat.
-- **Nothing is uploaded.** There is no telemetry and no account.
+- **Nothing is uploaded.** There is no telemetry and no account. wowlab makes a network request only when you ask for public game data from wago.tools (`wowlab doctor --check-builds`, `wowlab db2`, `wowlab looks`, `wowlab names fetch`), and sends nothing from your install. Plain `wowlab doctor` makes none.
+- **Your store stays yours.** `wowlab doctor` and `wowlab snap verify` say when other accounts on this computer can read the snapshot store; wowlab makes it private the next time it writes there. A `snap export` file, and the files it unpacks to, can be read by your account only (on macOS and Linux).
+- **Bug reports without your names.** `wowlab doctor --redact` replaces character, realm and account names, BattleTags, GUIDs, email addresses, your login and your home folder with placeholders.
 
 ## Why a change made while the game is running is refused
 
@@ -58,4 +64,5 @@ SavedVariables and many settings files are written by the client when you log ou
 - `wowlab undo` puts back the last change.
 - `wowlab snap list` and `wowlab snap show ID` show what you can go back to; `wowlab snap restore ID --dry-run` shows what a restore would do.
 - `wowlab snap verify` re-hashes every stored object and checks every manifest, so you can trust the store.
-- A hostile or corrupt file is refused with a reason and a position, not guessed at.
+- A hostile or corrupt file is refused with a reason and a position, not guessed at. So is a damaged journal record, and an install path with a control or format character in it.
+- If a change was interrupted, `wowlab doctor` names it and gives the `wowlab undo --expect …` line that undoes it, or, when it cannot work out what the change did, a whole snapshot to restore. A whole restore or profile apply passes over wowlab's own leftover temporary files (`.wowlab-….tmp`).

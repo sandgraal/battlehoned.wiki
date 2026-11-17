@@ -8,9 +8,9 @@ The **customization sandbox** lets you explore every race's character-customizat
 ## Browse what exists
 
 ```bash
-uv run wowlab looks races                              # playable races and their body types
-uv run wowlab looks options <race>                     # every option and choice, per body type
-uv run wowlab looks options <race> --sex female --class <class>
+wowlab looks races                              # playable races and their body types
+wowlab looks options <race>                     # every option and choice, per body type
+wowlab looks options <race> --sex female --class <class>
 ```
 
 Race and class can be an id or a name, as the lists show them. `--sex` takes the body type as the tables number it (`0` or `1`); `male` and `female` are read as `0` and `1`.
@@ -22,10 +22,10 @@ All of this comes from the game tables for **one exact build** (default: your fl
 ## Save, show, compare
 
 ```bash
-uv run wowlab looks save "warm autumn" --race <race> --sex female --choice 12=34 --choice 15=2
-uv run wowlab looks show                    # every saved look with its verdict
-uv run wowlab looks show "warm autumn"
-uv run wowlab looks compare "warm autumn" "cool winter"
+wowlab looks save "warm autumn" --race <race> --sex female --choice 12=34 --choice 15=2
+wowlab looks show                    # every saved look with its verdict
+wowlab looks show "warm autumn"
+wowlab looks compare "warm autumn" "cool winter"
 ```
 
 - `--choice OPTION=CHOICE` takes the two ids as `looks options` lists them; repeat it for each option.
@@ -37,23 +37,25 @@ uv run wowlab looks compare "warm autumn" "cool winter"
 ## Import from a real character
 
 ```bash
-uv run wowlab looks import-char "my main"     # from the character whose file was written last
-uv run wowlab looks import-char "my alt" --character NAME
+wowlab looks import-char "my main"     # from the character whose file was written last
+wowlab looks import-char "my alt" --character NAME
 ```
 
-`import-char` reads the customization the [lab-addon](Lab-Addon-and-Characters) recorded at the character's **last barber-shop visit** and saves it as a look, checked the same way. A character with no recorded visit gets the addon's reason and exit 1. An id the tables do not have is noted "(possibly a hotfix)". `--account` picks the account folder when there are several, `--class` checks the look for one class, and `--replace` overwrites a saved look with the same name.
+`import-char` reads the customization the [lab-addon](Lab-Addon-and-Characters) recorded at the character's **last barber-shop visit** and saves it as a look, checked the same way. A character with no recorded visit gets the addon's reason and exit 1. An id the tables do not have is noted "(possibly a hotfix)". The look is checked for the class the lab-addon recorded for the character, when its record holds one; `--class` names another and wins over it. `--account` picks the account folder when there are several, and `--replace` overwrites a saved look with the same name.
 
 ## The local web page
 
 ```bash
-uv run wowlab looks page                      # writes pages/looks.html under your user data folder
-uv run wowlab looks page --out ~/Desktop/looks.html
+wowlab looks page                      # writes pages/looks.html under your user data folder
+wowlab looks page --out ~/Desktop/looks.html
 ```
 
 One self-contained HTML file with **no network requests**. It lets you browse races, body types, classes, options and choices, with what the tables say about each choice, and view your saved looks checked against that build. wowlab refuses to write it inside an install. Like `show`, it names each damaged look file and then exits 1.
+
+In `wowlab ui`, the same page is under **Advanced → Looks**: **Download tables and write the page** runs `wowlab looks page` and shows the result in a closed frame. See [The Browser View](Browser-View#advanced).
 
 ## Limits, honestly
 
 - The recorded choices cover only the model being viewed at the barber shop.
 - A paid change that keeps your race is invisible to the addon; a saved record is dropped only when the race no longer matches.
-- Rendering a look in 3D is not part of wowlab today. It needs a way to read models from your game files, which is a separate, later piece of work.
+- Rendering a look in 3D is not part of wowlab.

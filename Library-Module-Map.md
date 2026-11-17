@@ -17,8 +17,10 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.longpath` | Long paths on Windows: the extended-length spelling at the system call, so paths past the usual limit work with long paths turned off. |
 | `wowlab_core.process` | Whether a game client is running. |
 | `wowlab_core.toc` | Reads addon manifests (`.toc` files) for `wowlab addons list`. |
+| `wowlab_core.addoncheck` | The patch-day check: each addon's game version against yours, missing dependencies, which characters have it on, and the saved data no addon declares (`wowlab addons check`, `wowlab sv list --orphans`). |
 | `wowlab_core.luadata` | Parses and writes SavedVariables as data, never running Lua (`wowlab sv dump`). |
 | `wowlab_core.wtfconfig` | Reads the WTF text files: `Config.wtf`, `config-cache.wtf`, `bindings-cache.wtf` and macros (`wowlab cvar list`, `wowlab binds list`, `wowlab macros list`). |
+| `wowlab_core.wtfdiff` | Says by name what changed between two versions of a bindings, macros or settings file, for `wowlab snap diff` and the plans of restore, profile apply and undo. |
 | `wowlab_core.combatlog` | Tokenizes and follows the combat log, and counts your own casts ([Combat Log](Combat-Log)). |
 | `wowlab_core.macrocheck` | The rules `wowlab macros check` applies, over macros and the lab-addon's record. |
 | `wowlab_core.bindscoach` | The reports `wowlab binds coach` makes, and its key-cost table ([Combat Log](Combat-Log#coaching-your-key-bindings)). |
@@ -29,6 +31,8 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | Module | What it does |
 |---|---|
 | `wowlab_core.snapshot` | The content-addressed snapshot store ([Snapshots and Undo](Snapshots-and-Undo)). |
+| `wowlab_core.snaparchive` | One snapshot as one file, to carry to another computer (`wowlab snap export`, `wowlab snap import`). |
+| `wowlab_core.lastbackup` | A game version's newest backup, and whether the game updated since (the backup card in `wowlab ui`, and `wowlab doctor`). |
 | `wowlab_core.guard` | The write gate: client closed, allowed path, snapshot first, journaled, atomic replace. |
 | `wowlab_core.profiles` | Named sets of UI files ([Profiles](Profiles)). It writes nothing itself: a save is a labelled snapshot, and an apply hands every change to the write gate. The presets are data in `profile_presets.toml` next to it. |
 | `wowlab_core.svmerge` | Merges one SavedVariables file by key path ([SavedVariables and Merging](SavedVariables-and-Merging)). |
@@ -39,6 +43,8 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 |---|---|
 | `wowlab_core.addoninstall` | Puts the lab-addon into a flavor and takes it out again, in one write-gate transaction (`wowlab addon install`, `wowlab addon remove`). It fills the addon manifest's interface line from the flavor's version. |
 | `wowlab_core.labaddon` | Reads what the lab-addon recorded ([Lab-Addon and Characters](Lab-Addon-and-Characters)). |
+| `wowlab_core.charhistory` | A character over time, from the lab-addon files your snapshots hold (`wowlab char history`). |
+| `wowlab_core.charkept` | Characters kept only in a backup (`wowlab char kept`). |
 | `wowlab_core.itemlink` | Parses a recorded item link, keeping every byte. |
 | `wowlab_core.gear` | One character's gear, slot by slot, and the slot table (`wowlab char gear`). |
 | `wowlab_core.dressing` | The address of an outside dressing room for the recorded gear, or the item ids when it cannot build one. It requests nothing. |
@@ -62,5 +68,7 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.firstrun` | The first run of `wowlab doctor` ([Getting Started](Getting-Started#the-first-run)). |
 | `wowlab_core.redact` | Identifier patterns, and redaction of text you are asked to share. |
 | `wowlab_core.doctorredact` | The report of `wowlab doctor --redact` ([Getting Started](Getting-Started#reporting-a-bug)). |
+| `wowlab_core.disclosure` | What leaves your machine, said once: the text `wowlab doctor` prints on a first run. |
+| `wowlab_core.errors` | The one base of wowlab's own errors, each with the exit code its command ends with. |
 | `wowlab_core.cli` | The `wowlab` command itself ([Command Reference](Command-Reference), [CLI Reference](CLI-Reference)). |
-| `wowlab_core.ui` | The local server behind `wowlab ui`, which runs this wowlab's own commands ([Command Reference](Command-Reference#the-local-ui)). |
+| `wowlab_core.ui` | The local server behind `wowlab ui`, which runs this wowlab's own commands ([The Browser View](Browser-View)). |

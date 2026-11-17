@@ -1,32 +1,60 @@
 # wowlab
 
-**Your World of Warcraft install, understood.**
+**Every character you have played on this computer in one place, and a UI you can put back.**
 
-wowlab is a toolchain that runs on your own machine. It reads a World of Warcraft install directly, tells you what every file in it is and whether it is safe to touch, snapshots your setup, and lets you change the client's configurable state and change it back.
+wowlab is a free companion for World of Warcraft that runs on your own computer. It reads your game folder, never the game itself. It tells you what every file in your install is and whether it is safe to touch, backs up your setup, and lets you change the game's settings and change them back.
 
-It is a Python library and a command-line program. It was built against a real install of **World of Warcraft: Forever** (the beta), but flavor folders, product codes and build numbers are *discovered* from your install, never assumed.
+It was built against a real install of **World of Warcraft: Forever** (the beta), but game folders, product codes and version numbers are *discovered* from your install, never assumed.
+
+## Your characters, and a backup
+
+`wowlab ui` opens on **Characters**: a card for every character you have played on this computer, in every game version you have installed, as of its last logout, with its level, race and class, item level, professions and when you last played it. Click a card for its gear, its progress between saves, its professions and its action bar. See [The Browser View](Browser-View). (This is the layout on `main`. In v0.2.1, the current release, the same list of characters is the Account tab, and Take a backup now is on it.)
+
+![The Characters home: the backup card and the addons card at the top, then a card for each character with level, item level, professions and when it was last played.](https://raw.githubusercontent.com/sandgraal/wowlab/main/docs/assets/readme-account-tab.svg)
+
+**Back up now**, at the top of Characters, saves your settings, keybinds, macros, addons and their saved settings into wowlab's own folder, never your game folder. The card says how long ago your last backup was, and after a patch it tells you the game updated since then. **Restore…** shows what putting a backup back would change before anything changes.
+
+![The backup card: the game updated since your last backup, the last backup was just now, and two buttons, Restore… and Back up now.](https://raw.githubusercontent.com/sandgraal/wowlab/main/docs/assets/readme-backup-now.svg)
+
+Both pictures are of a test copy of a Forever install. The same backup from the command line is `wowlab snap create`.
+
+## Get it
+
+You need [uv](https://docs.astral.sh/uv/), which brings Python 3.12. To try wowlab without installing it:
+
+```bash
+uvx --python 3.12 wowlab ui
+```
+
+To install it: `uv tool install --python 3.12 wowlab`. If you would rather not use a terminal, the [release page](https://github.com/sandgraal/wowlab/releases/latest) also has a Mac app (Apple silicon) and a Windows app, which nobody has yet tried on a real Windows install. Every way to install, and how to check a download, is in [Getting Started](Getting-Started#install).
 
 > [!IMPORTANT]
-> **Local only.** wowlab has no accounts, no server and no uploads. The only network access is downloading public game tables from [wago.tools](https://wago.tools), and you can skip that with `--offline`. A link you click in `wowlab ui` opens in your own browser; wowlab itself does not request it. Everything it saves lives in your user data folder, never inside your game install.
+> **Local only.** wowlab has no accounts, no server and no uploads. It makes a network request only when you ask for public game data from [wago.tools](https://wago.tools): `wowlab doctor --check-builds`, `wowlab db2`, `wowlab looks` and `wowlab names fetch`. Plain `wowlab doctor` makes none. A link you click in `wowlab ui` opens in your own browser; wowlab itself does not request it. Everything it saves lives in your user data folder, never inside your game install.
 
 ## What you can do today
 
 | I want to… | Use | Page |
 |---|---|---|
+| See every character I have played on this computer, and open one for its gear and progress | `wowlab ui` · `wowlab char list --summary` | [The Browser View](Browser-View#characters) |
+| Back up my UI before patch day, and know when the game updated since | **Back up now** in `wowlab ui` · `wowlab snap create` | [Snapshots and Undo](Snapshots-and-Undo) |
+| See which addons will not load after a patch, and saved data nothing uses | `wowlab addons check` · `wowlab sv list --orphans` · `wowlab sv list --unreadable` | [The Browser View](Browser-View#addons) |
+| Follow one character over time: level, item level, gear and currencies | `wowlab char history` | [Lab-Addon and Characters](Lab-Addon-and-Characters#your-character-over-time) |
+| See characters whose folder is gone but a backup still holds | `wowlab char kept` | [Lab-Addon and Characters](Lab-Addon-and-Characters#characters-kept-in-a-backup) |
 | Find out what a file in my install is, who writes it and whether it is safe to edit | `wowlab explain` · `wowlab tree --explain` | [Command Reference](Command-Reference#inspect) |
-| Browse my whole install in a browser, with what each file is and whether wowlab may edit it, and run commands there with a plan to confirm first | `wowlab ui` | [Command Reference](Command-Reference#the-local-ui) |
+| Browse my whole install in a browser, with what each file is and whether wowlab may edit it, and run commands there with a plan to confirm first | `wowlab ui`, under Advanced | [The Browser View](Browser-View#advanced) |
 | See which files the file map does not describe yet | `wowlab filemap gaps` | [Command Reference](Command-Reference#inspect) |
 | Check my install, flavors, versions and whether the game is running | `wowlab doctor` | [Getting Started](Getting-Started) |
 | Report a bug without my character, account or home folder names | `wowlab doctor --redact` | [Getting Started](Getting-Started#reporting-a-bug) |
-| Save my whole setup, compare two saves, and put one back | `wowlab snap …` · `wowlab undo` | [Snapshots and Undo](Snapshots-and-Undo) |
+| Save my whole setup, compare two saves, put one back, or carry one to another computer | `wowlab snap …` · `wowlab undo` | [Snapshots and Undo](Snapshots-and-Undo) |
 | Switch between named UI setups (raid, clean, gamepad…) | `wowlab profile …` | [Profiles](Profiles) |
 | Read addon settings, CVars, keybinds and macros as plain text | `wowlab sv dump` · `cvar` · `binds` · `macros` · `addons` | [SavedVariables and Merging](SavedVariables-and-Merging) |
 | Find macros that are too long, name a spell I don't have, sit on no bar, or repeat each other | `wowlab macros check` | [Command Reference](Command-Reference#read-your-settings) |
 | Find spells I cast often on awkward keys, or with no key at all | `wowlab binds coach` | [Combat Log](Combat-Log#coaching-your-key-bindings) |
 | Copy one addon's settings between characters without clobbering the rest | `wowlab sv merge` | [SavedVariables and Merging](SavedVariables-and-Merging) |
 | See what my character looks like to the addon: gear, talents, currencies, professions, spellbook, action bars, key bindings | `wowlab addon install lab`, then `wowlab char show` | [Lab-Addon and Characters](Lab-Addon-and-Characters) |
-| See my character's gear, what each key does, and where each macro may sit, in text or in a browser tab | `wowlab char gear` · `wowlab char binds` · `wowlab char macros` · `wowlab ui` | [Lab-Addon and Characters](Lab-Addon-and-Characters#gear-keys-and-macros) |
+| See my character's gear, what each key does, and where each macro may sit, in text or in the browser | `wowlab char gear` · `wowlab char binds` · `wowlab char macros` · `wowlab ui` | [Lab-Addon and Characters](Lab-Addon-and-Characters#gear-keys-and-macros) |
 | Browse every race's customization options and keep a library of looks | `wowlab looks …` | [Customization Looks](Customization-Looks) |
+| Show race, class, spec and profession names instead of numbers | `wowlab names fetch` | [Game Data](Game-Data#names-for-races-classes-specs-and-professions) |
 | Look up any game table for my exact build | `wowlab db2 …` | [Game Data](Game-Data) |
 | Read or follow the combat log | `wowlab log tail --follow` | [Combat Log](Combat-Log) |
 
@@ -44,19 +72,17 @@ Details: **[Safety and Guarantees](Safety-and-Guarantees)**.
 
 ## Where the project stands
 
-wowlab grows in **waves**, and the owner picks each one after reviewing the last.
+wowlab grows one step at a time, and the owner picks each step after the last one ships.
 
-- **Wave 1** is done: explain, doctor, tree, snapshots, undo, SavedVariables / CVar / bindings / macros readers, game tables from wago.tools, the combat-log reader.
-- **Wave 2** is done: the lab-addon and `char show`, the customization sandbox, profiles, and `sv merge`.
-- **Wave 3** was trimmed on 2026-10-14. A clearer error when a game table does not exist in your build is on `main`; so is `wowlab char list`, every character the lab-addon recorded. So is a daily check of this wiki. The game-table database, talent planner and alt-dashboard are deferred.
-- **Wave 4 is the first public release, v0.1.0.** On `main`: the release pipeline, the first run that explains itself, redacted output for bug reports, the lab-addon inside the package, `wowlab ui`, `wowlab macros check` and `wowlab binds coach`. Still to come: Windows, tested by a person on a real install. The safety promises above do not change.
-- **Wave 5** is on `main`, not yet in a release: the plan-then-Confirm step in `wowlab ui` for every command that asks first, the Looks tab, `wowlab char gear`, `wowlab char binds`, `wowlab char macros`, and the Character tab.
-- **Wave 6** is under way. On `main` so far: schema 4 of the lab-addon (the character's race, body type and class), the dressing-room link in `wowlab char gear --json` and the Character tab, and a read-only reader of the game's data archives (`wowlab_core.casc`) that no command shows yet.
+- **v0.2.1 is the current release** (November 2026): on PyPI as `wowlab`, as a wheel on the [release page](https://github.com/sandgraal/wowlab/releases/latest), and as a Mac app and a Windows app. It brought every character in one place, Take a backup now, the patch-day check, `wowlab char history`, `snap export` and `snap import`, and a `doctor` that stays offline unless you ask.
+- **On `main`, not yet in a release:** the new look of `wowlab ui` with its five sections (Characters, Backups, Addons, Keybinds, Advanced), a page for each character, `wowlab names fetch`, characters kept in a backup (`wowlab char kept`), and saved-data files with an empty slot in a list read correctly.
+- **Installed v0.1.0 (`wowlab-core`)?** Run `uv tool uninstall wowlab-core` first, then install `wowlab`.
 
-v0.1.0 is out: the repository's README gives the one `uv tool install` line, and the [release page](https://github.com/sandgraal/wowlab/releases/tag/v0.1.0) carries the files and their SHA-256 sums. You can also run from a clone of the repository (see [Getting Started](Getting-Started)). It is developed on macOS and is untested on Windows and Linux. See the **[Roadmap](Roadmap)**.
+It is developed on macOS. Windows and Linux are untested: CI runs the test suite there, but nobody has yet run the first run on a real Windows install, and there is no native Linux client. See the **[Roadmap](Roadmap)** for what is next.
 
 ## More
 
+- [The Browser View](Browser-View) — `wowlab ui`, section by section
 - [Command Reference](Command-Reference) — every command and what it may change
 - [Forever Beta Notes](Forever-Beta-Notes) — what real captures showed about the client
 - [Glossary](Glossary) — WoW terms that are easy to get wrong

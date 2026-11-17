@@ -5,10 +5,14 @@ A **SavedVariables** file is where an addon keeps its settings and data: a Lua f
 ## Reading
 
 ```bash
-uv run wowlab sv list                     # every SavedVariables file: account-wide and per character
-uv run wowlab sv dump SomeAddon.lua       # every value, one per line, in file order
-uv run wowlab sv dump SomeAddon.lua --path 'SomeAddonDB["Default"].scale'   # one value
+wowlab sv list                     # every SavedVariables file: account-wide and per character
+wowlab sv list --orphans           # only the files no installed addon declares
+wowlab sv list --unreadable        # only the files wowlab cannot read, with where and why
+wowlab sv dump SomeAddon           # every value, one per line, in file order
+wowlab sv dump SomeAddon.lua --path 'SomeAddonDB["Default"].scale'   # one value
 ```
+
+`sv dump` takes a path, or a name as `sv list` lists it: an addon name, a file name, or a path relative to its account folder. When several files have that name (the account's and a character's, say), it lists them and asks you to pick: `--account` picks the account-wide file, and `--character` one character's.
 
 `sv dump` prints one `path = value` line per value:
 
@@ -20,7 +24,15 @@ DBT_AllPersistentOptions["Default"]["DBM"]["HugeBarsEnabled"] = true
 
 The path grammar is the same one `--path` and `sv merge --key` accept: `Var.key[3].name` and `Var["some key"]`. A quoted key takes Lua 5.1 escapes (`\n`, `\\`, `\"`, `\ddd`), and every key wowlab prints can be read back in.
 
+An empty slot in a list (`nil,`, which the game itself writes, for example in `Blizzard_AuctionHouseUI.lua`) is read and shown as `path[n] = nil`. Merges keep every slot in its place.
+
 `--json` gives the same content as machine-readable JSON. Related readers: `cvar`, `binds`, `macros`, `addons` (see the [Command Reference](Command-Reference)).
+
+### Leftovers and unreadable files
+
+`sv list --orphans` lists the saved-data files that no installed addon declares: what an addon you removed left behind, with each file's size and the total. `sv list --unreadable` reads every file and lists only the ones wowlab cannot read as saved data (a file cut off during a save, say), each with where it is, why, and where reading stopped when it can say. Both only read; `--notes` adds what wowlab cannot tell. In `wowlab ui`, the [Addons](Browser-View#addons) section lists both.
+
+A saved-data file reached through a linked folder (a symlink or junction on the way) is refused, by `sv dump`, `sv list` and `sv merge` alike, and the message names the folder.
 
 ### Why an unmodified file comes back byte for byte
 
@@ -32,13 +44,13 @@ The parser keeps key order, key style and the original text of every number, so 
 
 ```bash
 # Copy one addon profile between two characters (two-way)
-uv run wowlab sv merge SomeAddon.lua --from <source-char> --into <target-char> --key SomeAddonDB.profile
+wowlab sv merge SomeAddon.lua --from <source-char> --into <target-char> --key SomeAddonDB.profile
 
 # Three-way: take what changed since a common ancestor snapshot
-uv run wowlab sv merge SomeAddon.lua --from <snapshot> --base <older-snapshot> --into <target-char>
+wowlab sv merge SomeAddon.lua --from <snapshot> --base <older-snapshot> --into <target-char>
 
 # Copy a subtree to another key inside the same file
-uv run wowlab sv merge SomeAddon.lua --into <target-char> --key 'SomeAddonDB.profiles.Old=SomeAddonDB.profiles.New'
+wowlab sv merge SomeAddon.lua --into <target-char> --key 'SomeAddonDB.profiles.Old=SomeAddonDB.profiles.New'
 ```
 
 `--into` is always required: it names the target character, and its `WowLab.lua` is read for the [loader check](#the-loader-check).
@@ -54,7 +66,11 @@ uv run wowlab sv merge SomeAddon.lua --into <target-char> --key 'SomeAddonDB.pro
 
 **A key on one side only is reported as "absent" and never deleted.** Many addons leave out values equal to their defaults when they write, and wowlab cannot see those defaults, so it will not treat a missing key as a deletion.
 
-`--key` limits the merge to named subtrees and is repeatable. `SRC=DST` copies `SRC` to `DST`.
+`--key` limits the merge to named subtrees and is repeatable. `SRC=DST` merges `SRC` into `DST`; if the target has no `DST` (or an empty one, when the source's is a table), the source's subtree is copied whole. `--replace` copies each `--key` subtree whole instead of merging inside it, removing what only the target had there. It does not combine with `--base`.
+
+**A list is one value.** A list (the entries 1, 2, 3, …) is taken whole: `--take theirs` takes the source's whole list. To merge the entries at one position on both sides, name it with `--key Var.list[n]`; positions can differ between characters, so check with `sv dump` first.
+
+**Every removal is shown.** The plan lists everything the merge removes: list entries the list it takes drops or changes, keys under a table that the source's value replaces, and the keys `--replace` drops. In `--json`, each one is under `removed`, with its `entries`.
 
 ### Account-wide files
 

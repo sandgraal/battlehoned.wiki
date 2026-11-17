@@ -22,46 +22,47 @@ wowlab grows in **waves**. A wave is one milestone of small tickets with checkab
 
 ### Wave 3: trimmed
 
-Picked on 2026-09-29 (db2lake, a talent planner, an alt-dashboard) and trimmed on 2026-10-14, when the owner decided wowlab should be usable by other players. Players already have good talent planners, so that work is deferred and can be picked again later.
+Picked on 2026-09-29 and trimmed on 2026-10-14, when the owner decided wowlab should be usable by other players. It brought a plain answer when a game table does not exist in your build, `wowlab char list`, and the generated [CLI Reference](CLI-Reference). SQL over the game tables, a talent planner and an alt-dashboard were deferred.
 
-- **On `main`:** asking for a game table that does not exist in your build now says so plainly, instead of a bare HTTP error (`wowlab db2 …`, see [Game Data](Game-Data)).
-- **On `main`:** `wowlab char list`, every character the lab-addon recorded ([Lab-Addon and Characters](Lab-Addon-and-Characters#every-character-at-once)).
-- **On `main`:** a daily job that checks this wiki against the code and keeps it current, and the generated [CLI Reference](CLI-Reference).
-- **Deferred:** SQL over the game tables (db2lake), the talent planner, and the alt-dashboard.
+### Wave 4: the first public release, v0.1.0
 
-## Now: Wave 4, the first public release
+A first run that explains itself and offers a first snapshot, `wowlab doctor --redact` for bug reports, the lab-addon's record of your spellbook, action bars and key bindings, `wowlab macros check`, `wowlab binds coach`, the first `wowlab ui` (the explorer of the whole install), and a release with checkable files.
 
-wowlab is becoming something other players can install. **The promise does not change:** reading never writes; every change asks first, goes through the write gate, takes a snapshot first and can be undone with `wowlab undo`; the only network access is downloading public game tables; nothing is uploaded; no accounts, no server, no telemetry.
+### Wave 5: the browser view, with confirm
 
-Already on `main` from this wave:
+Every command that asks before changing files runs in `wowlab ui` as a plan first, then for real when you press Confirm. The Looks tab, the character's gear, keys and macros (`wowlab char gear`, `char binds`, `char macros`) and the dressing-room link.
 
-- **A first run that explains itself:** `wowlab doctor` says how to point it at your install, says what wowlab will and will not do, offers a first snapshot and verifies it ([Getting Started](Getting-Started#the-first-run)).
-- **Bug reports without your names:** `wowlab doctor --redact` ([Getting Started](Getting-Started#reporting-a-bug)).
-- **The lab-addon records your spellbook, action bars and key bindings**, out of combat only ([Lab-Addon and Characters](Lab-Addon-and-Characters)).
-- **The test suite runs on Windows and macOS in CI.**
-- **Releases:** v0.1.0, a tagged GitHub release with a wheel, a source archive and SHA-256 sums, installed with one `uv tool install` line.
-- **The first stages of the local UI:** `wowlab ui`, with the explorer of the whole install and a tab for the read-only commands ([Command Reference](Command-Reference#the-local-ui)).
-- **`wowlab macros check`** and **`wowlab binds coach`**, both read-only ([Combat Log](Combat-Log#coaching-your-key-bindings)).
+### Wave 6, paused: the data half of a character studio
+
+The lab-addon's record of your character's race, body type and class, and a read-only reader of the game's data archives that no command shows yet. Paused on 2026-10-21 for v0.2.
+
+### The launch edition
+
+Hardening across the board for the Forever launch: restoring into a renamed game folder (`--into-flavor`, `--into-root`), `snap export` and `snap import`, `wowlab addons check`, plans that name changed bindings, macros and settings, answers first with notes behind `--notes`, errors in words, a `doctor` that stays offline unless you ask, and links never followed.
+
+### The companion
+
+Every character in one place, Take a backup now, the patch-day check, `wowlab char history`, the Mac app and the Windows app, and wowlab on PyPI as `wowlab`. This step and the launch edition shipped together as v0.2.1, on 2026-11-14.
+
+### Making the companion worth opening (on `main`, not yet released)
+
+`wowlab ui` redrawn around five sections (Characters, Backups, Addons, Keybinds, Advanced), character cards and a page for each character, `wowlab names fetch`, characters kept in a backup (`wowlab char kept`), and no false alarm about the game's own saved files. See [The Browser View](Browser-View).
+
+## Next
+
+The owner picks the next step after reviewing the last one, and nothing is built between steps. Two things are planned and not yet done:
 
 | Planned | What it will be |
 |---|---|
-| **Windows, tested** | A person running the first-run flow on a real install of each platform. A platform is called supported only when that and the CI suite are both true; until then it says "untested". |
+| **Windows, tested** | A person running the first run on a real Windows install. A platform is called supported only when that and the CI suite are both true; until then it says "untested". |
 | **macros fix** | Only after a test shows whether the game keeps a macro file edited while it is closed. If it does not, wowlab prints corrected text for you to paste in game instead of writing anything. |
-
-**The gate.** Thirty days after the first release, the owner looks at GitHub's own counts (downloads, issues and discussions from people other than the owner; no telemetry). With fewer than 50 downloads or fewer than 5 issues or discussions from others, the owner may freeze the public side: releases stay up, no new public features, and wowlab goes back to being a personal lab.
-
-## Then: Wave 5, the wowlab UI
-
-Planned: the commands that ask before changing anything (`--yes`) added to `wowlab ui`, each behind the same confirm step as the command line, aimed at the second public release. Every change confirmed first and undoable, exactly as on the command line.
-
-Anything 3D still waits on a spike into reading models from your game files.
 
 ## The wider menu
 
 The full list of ideas lives in [`docs/LAB_IDEAS.md`](https://github.com/sandgraal/wowlab/blob/main/docs/LAB_IDEAS.md). By theme:
 
 - **Your character, offline:** build planning, alt dashboards, collection routing, bag triage, class flashcards, a printable character book, look-from-image.
-- **Your UI and settings:** your whole setup as a file (plan, apply, roll back, detect drift), keybind coaching and a macro linter (their read-only halves are in Wave 4), skin packs, a map of your install.
+- **Your UI and settings:** your whole setup as a file (plan, apply, roll back, detect drift), keybind coaching and a macro linter (their read-only halves are built), skin packs, a map of your install.
 - **Addons:** safe install and update with undo, provenance checks, a Forever-compatibility scan, developer tooling.
 - **Game data and the world:** SQL over the tables, build-to-build change reports, relationship graphs, lore answers with citations.
 - **Live and fun:** event feeds for stream overlays and smart-home triggers, combat-log visualizations, crash forensics.
@@ -73,4 +74,4 @@ Process memory reads or writes, DLL injection, packet capture or modification, i
 
 ## How it is built
 
-wowlab is written by Claude Code agents coordinated by a *conductor* session, while the owner makes every decision and captures the real test files from the game. Each change is a small ticket. Every branch gets an independent code review, plus security and WoW-accuracy reviews wherever they apply. The most critical files (the SavedVariables parser, the write gate, sv-merge and profiles) get their tests written first, by a different agent than the one that writes the code. Test files are real captures, scrubbed of names and identifiers before they are committed. Details: [`docs/AGENT_WORKFLOW.md`](https://github.com/sandgraal/wowlab/blob/main/docs/AGENT_WORKFLOW.md) and [`AGENTS.md`](https://github.com/sandgraal/wowlab/blob/main/AGENTS.md).
+wowlab is written by Claude Code agents coordinated by a *conductor* session, while the owner makes every decision and captures the real test files from the game. Each change is a small ticket. Every branch gets an independent code review, plus security and WoW-accuracy reviews wherever they apply. The files that rewrite your data (the SavedVariables parser and the write gate) get their tests written first, by a different agent than the one that writes the code. Test files are real captures, scrubbed of names and identifiers before they are committed. Details: [`docs/AGENT_WORKFLOW.md`](https://github.com/sandgraal/wowlab/blob/main/docs/AGENT_WORKFLOW.md) and [`AGENTS.md`](https://github.com/sandgraal/wowlab/blob/main/AGENTS.md).

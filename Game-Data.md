@@ -5,36 +5,54 @@ The game's database tables (classes, races, customization options, talent trees,
 ## Commands
 
 ```bash
-uv run wowlab db2 builds                       # each product wago.tools lists, with how many versions
-uv run wowlab db2 builds --product <code>      # only one product
-uv run wowlab db2 fetch ChrClasses             # download one table for your flavor's version
-uv run wowlab db2 head ChrClasses -n 5         # the first rows as CSV (fetched first if needed)
-uv run wowlab db2 head ChrClasses --build <full version>   # a different version
+wowlab db2 builds                       # each product wago.tools lists, with how many versions
+wowlab db2 builds --product <code>      # only one product
+wowlab db2 fetch ChrClasses             # download one table for your flavor's version
+wowlab db2 head ChrClasses -n 5         # the first rows as CSV (fetched first if needed)
+wowlab db2 head ChrClasses --build <full version>   # a different version
 ```
 
 Table names are the game's (`ChrClasses`, `ChrRaces`, …). `--build` takes the **full four-part version string** (for example `1.60.1.70058`). The default is the version of your discovered flavor; if `.build.info` gives that flavor no version, pass `--build`.
+
+When `.build.info` gives no version for a game folder (a folder a beta left behind, say), `db2` says why in words and asks for `--build`.
 
 If wago.tools does not list the version, wowlab says the build is not published. If it lists the version but not the table, wowlab says the table is not published for that build. Nothing is cached either way.
 
 ## How the cache works
 
-- **Keyed by exact version, never overwritten.** A cached table for one version is never replaced by another's, and a table already on disk is never downloaded again. That is invariant L5.
+- **Keyed by exact version, never overwritten.** A cached table for one version is never replaced by another's, and a table already on disk is never downloaded again.
 - **No partial files.** A download goes to a temporary name and gets its final name only when it is complete, so an interrupted download leaves no table behind.
 - **Why the full version, not the build number.** The last component alone is not unique across products, so anything wowlab keys by build uses the whole string.
 - **The list of products and versions is the exception.** It is not a table: wowlab keeps it for an hour, then asks wago.tools again.
 - **It lives in your user data folder**, under `wowlab/gamedata`, never in your install. wowlab refuses a cache folder that is, or links to, a place inside an install. See [Getting Started](Getting-Started#where-wowlab-keeps-its-own-data).
 
-## The one network access
+## Names for races, classes, specs and professions
 
-Downloading these tables is the *only* thing wowlab does on the network. `wowlab doctor` asks wago.tools whether each of your versions is listed; add `--offline` to skip it. Commands that need a table you have not cached will fetch it, and once cached they work offline.
+```bash
+wowlab names fetch                 # every installed game version
+wowlab names fetch --flavor <folder>
+```
+
+Your files hold races, classes, specs and professions as numbers. `names fetch` downloads the four tables that name them, for each installed game version, so wowlab shows "Undead Warlock" and "Tailoring" instead. It fetches only the tables not already cached, one request each, and never replaces a table already there. When wago.tools has no such table for your version, it also downloads the list of versions to say why.
+
+A game folder with no version (one a beta left behind) is passed over and does not fail the run while another folder has a version; in `--json` its `status` is `no_version`.
+
+`wowlab doctor` and `wowlab char list --summary` name the command when names are missing, and `wowlab ui` offers it as a **Download names** button at the top of Characters. Until the tables are here, races and professions show as numbers and the class by its English name.
+
+## Network access
+
+wowlab makes a network request only when you ask for public game data from wago.tools, and sends nothing from your install:
+
+- `wowlab doctor --check-builds` downloads the public list of game versions and looks for yours in it. Plain `wowlab doctor` makes no network request.
+- `wowlab db2` and `wowlab looks` download the list of versions and tables for one version at a time; a table request names that version.
+- `wowlab names fetch` downloads the four name tables the same way, for each installed version, and only the ones not already downloaded.
+
+Once a table is cached, everything that needs it works offline.
 
 wago.tools is community-run, so wowlab is careful not to lean on it: the test suite replays recorded responses and never calls it live.
 
 ## What it powers today
 
+- **Names** of races, classes, specs and professions in `wowlab char list --summary`, `wowlab char gear` and the Characters section of `wowlab ui`.
 - **[Customization Looks](Customization-Looks)** — races, options and choices come straight from these tables.
-- **`wowlab doctor`**, which checks whether wago.tools lists each flavor's version.
-
-## What is planned
-
-A SQL layer over the cached tables with typed columns and cross-build joins (`db2lake`), and the tools built on it (a character planner that uses talent-tree data, build-to-build change reports). See the [Roadmap](Roadmap).
+- **`wowlab doctor --check-builds`**, which checks whether wago.tools lists each game version.

@@ -5,10 +5,10 @@ While combat logging is on (`/combatlog` in game), the client appends one timest
 ## Commands
 
 ```bash
-uv run wowlab log tail                     # the last 10 lines of the newest log, tokenized
-uv run wowlab log tail -n 200              # the last 200 (up to 100,000)
-uv run wowlab log tail --follow            # keep printing as the client writes
-uv run wowlab log tail --follow --json     # one JSON object per line
+wowlab log tail                     # the last 10 lines of the newest log, tokenized
+wowlab log tail -n 200              # the last 200 (up to 100,000)
+wowlab log tail --follow            # keep printing as the client writes
+wowlab log tail --follow --json     # one JSON object per line
 ```
 
 wowlab reads the newest `WoWCombatLog*.txt` under the flavor's `Logs/` folder. `-n` is short for `--lines` and `-f` for `--follow`. Every option is in the [CLI Reference](CLI-Reference#wowlab-log-tail).
@@ -30,24 +30,23 @@ Lines are kept byte for byte. One owner-granted exception exists for safety: a s
 ## Coaching your key bindings
 
 ```bash
-uv run wowlab binds coach                  # the newest log, the character written last
-uv run wowlab binds coach --character <Character> --log <FILE>   # FILE: a log's file name under Logs/
+wowlab binds coach                  # the character written last, and the newest log with its casts
+wowlab binds coach --character <Character> --log <FILE>   # FILE: a log's file name under Logs/
 ```
 
 `wowlab binds coach` counts your own `SPELL_CAST_SUCCESS` casts in one log and matches each spell to the keys on your action bars. It reports three things: spells you cast often on high-cost keys, spells you cast with no key, and keys bound to spells you did not cast in that log. It reads only.
 
-- **It needs the lab-addon's record.** The action bars and bindings come from one character's `WowLab.lua` (schema 3): `--character`, or the one written last. Without a record, what needs it says "cannot judge". See [Lab-Addon and Characters](Lab-Addon-and-Characters).
+- **It needs the lab-addon's record.** The action bars and bindings come from one character's `WowLab.lua`: `--character`, or the one whose record has the newest schema, then the one written last. Without a record, what needs it says "cannot judge". See [Lab-Addon and Characters](Lab-Addon-and-Characters).
+- **The log is that character's.** Without `--log`, it picks a recent log whose casts carry that character's name, falling back to the newest log, and says how it chose and whether the log's caster matches the character.
+- **Keys never used need a real sample.** "Bound to spells you did not cast" is held back until the log has at least 200 of your casts (the `never_cast_min_casts` line of the cost table): a short log would list every spell you cast once a fight or less.
+- **Bindings it cannot see.** When the record says some keys or binding commands were left out (an action-bar addon binds through its own commands), the coach says so before any finding, and the findings that key could change say "cannot judge".
 - **Your casts are picked by their source flags**: yours, and a player. Pets, guardians, group members and NPCs are left out. Only combat-log version 22 is counted; casts under another version are reported, not counted.
 - **What a key costs is an opinion.** The shipped table assumes a QWERTY keyboard, the left hand on W A S D and a mouse with two side buttons. Defaults: a key costing 4 or more is high-cost; a spell is frequent at 5% of your casts and at least 5 casts. To use your own, copy the shipped `binds_coach_costs.toml` into wowlab's config folder and edit it; the text output prints both paths. A table wowlab cannot use exits 1 and names the file.
 - Paging of the main bar, forms and stances, pet and stance bars, addon buttons, items and macros are not followed; the notes say so.
-- Findings alone exit 0. A `--character` that names no folder exits 2.
+- It prints its answer first; `--notes` adds what the figures mean and what it cannot tell. Findings alone exit 0. A `--character` that names no folder exits 2.
 
 ## Things to know
 
 - **Logs name other players.** A combat log from a group or open world contains other people's names. wowlab reads it locally, but do not post one publicly. The project's own test corpus of combat logs was pseudonymised by a scrub tool before it was committed.
 - **Performance.** The reader (`wowlab_core.combatlog`) streams large logs one chunk at a time, with bounded memory, rather than loading them whole. It opens each log read-only and closes it between polls.
 - Turn logging on in game with `/combatlog`, off with `/combatlog` again.
-
-## What is planned
-
-Fight replays, generative art from logs, and per-session dashboards are on the [Roadmap](Roadmap) menu; none is built yet.
