@@ -4,7 +4,7 @@
 
 Every command of `wowlab`, with its arguments and options, as the code declares them. Run each as `uv run wowlab …` from the checkout; `wowlab <group> <command> --help` prints the same help. This page is generated from the code and is not edited by hand; [Command Reference](Command-Reference) is the overview.
 
-A command marked **Asks before changing files** has `-y`, `--yes`: without it, the command shows its plan and waits for an answer. What it changes differs by command, and its help says which: an install, through the write gate, or the Lab's own snapshot store. **`--json` output** names the model the command's `--json` output validates against.
+A command marked **Asks before changing files** has `-y`, `--yes`: without it, the command shows its plan and waits for an answer. What it changes differs by command, and its help says which: an install, through the write gate, or the Lab's own snapshot store. **`--json` output** names the model the command's `--json` output validates against. A `--json` run that ends in an error reported as one `wowlab: …` line also prints an `ErrorReport` (`kind`, `message`, `exit_code`, and `notes`: the lines printed on stderr after that line, such as the folders searched when no install was found) on stdout, unless it already printed its own report; with `log tail --follow` it is one line. The error line on stderr and the exit code are the same as without `--json`. An `Error:` from the command line itself (an unknown option, a missing argument; exit 2) prints no report.
 
 ## wowlab
 
@@ -18,11 +18,11 @@ Local-only toolchain over a World of Warcraft install.
 
 Usage: `wowlab doctor [OPTIONS]`
 
-Install, flavors, versions, whether the client runs, store health. JSON: DoctorReport.
+Install, flavors, versions, whether the client runs, store health. It ends with next steps: whether the lab-addon is installed and made for this client, how many characters it has recorded, and whether a combat log is there, each with the command or in-game action that fixes it.
 
 On a first run (the snapshot store holds no snapshot of this install) it also says what wowlab will and will not do, shows what a first snapshot would hold (size, an estimated time, links, sync folders), offers one (asking when input is a terminal; --yes accepts; --json never asks), takes it into wowlab's own store, never into the install, verifies the store, and ends with how to undo.
 
-With --redact (or --redact-name) the first run is skipped: no intro, no scan, no question, no snapshot, and `first_run` is null; --yes and --flavor are refused with it (M13-09).
+With --redact (or --redact-name) the first run is skipped: no intro, no scan, no question, no snapshot; --yes and --flavor are refused with it.
 
 **Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
 
@@ -31,18 +31,19 @@ With --redact (or --redact-name) the first run is skipped: no intro, no scan, no
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--offline` | flag | off | Do not ask wago.tools whether each version is listed. |
+| `--check-builds` | flag | off | Ask wago.tools whether it lists each installed version (downloads its public version list). Without it, doctor makes no network request. |
 | `--yes`, `-y` | flag | off | On a first run, take the offered first snapshot without asking (with several flavors, name one with --flavor). |
-| `--flavor` | text | none | On a first run, the flavor folder to snapshot. Implied when the install has only one. |
+| `--flavor` | text | none | On a first run, the flavor folder to snapshot. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 | `--redact` | flag | off | Output to paste into an issue: character, realm and account names, BattleTags, GUIDs, email addresses, your login and computer names, your home folder and journal labels become placeholders. |
 | `--redact-name` | text, repeatable | none | Another name to replace, such as your guild's (repeatable). Implies --redact. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
 
 ### wowlab explain
 
 Usage: `wowlab explain [OPTIONS] {path}`
 
-What a path in the install is, who writes it, whether wowlab may edit it. JSON: ExplainReport.
+What a path in the install is, who writes it, whether wowlab may edit it.
 
 **`--json` output:** `ExplainReport`.
 
@@ -53,14 +54,15 @@ What a path in the install is, who writes it, whether wowlab may edit it. JSON: 
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--verbose` | flag | off | Also print the row's tier (how ordinary using this file is), what in wowlab reads it, and the paths the row covers. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab tree
 
 Usage: `wowlab tree [OPTIONS] [path]`
 
-Inventory of a flavor folder: WTF files, SavedVariables, addons, overrides, areas (counted, not listed). JSON: TreeReport. With --install, the install root's own entries (one level) and every flavor folder's inventory; each item names its base and flavor folder. JSON: InstallTreeReport.
+Inventory of a flavor folder: WTF files, SavedVariables, addons, overrides, areas (counted, not listed). With --install, the install root's own entries (one level) and every flavor folder's inventory; each item names its base and flavor folder.
 
 **`--json` output:** `TreeReport`, `InstallTreeReport`.
 
@@ -73,24 +75,32 @@ Inventory of a flavor folder: WTF files, SavedVariables, addons, overrides, area
 | `--explain` | flag | off | Add each path's file-map entry. |
 | `--install` | flag | off | The whole install: the install root's own entries and every flavor folder. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab ui
 
 Usage: `wowlab ui [OPTIONS]`
 
-Open the local UI in your browser and serve it until Ctrl-C (ADR-0029).
+Open the local UI in your browser and serve it until Ctrl-C.
 
-The server listens on 127.0.0.1 only, at a port the system picks, and answers only requests that carry the random token in the URL it opens. It opens on the explorer: the whole install's files, each with whether wowlab may edit it, and what a picked file is and who writes it. A second tab runs this wowlab's commands with --json. Commands that save only to wowlab's own data (snapshots, profiles, saved looks, the db2 cache, pages) are offered; some of them overwrite what they saved before (for example looks import-char --replace), and none of them touches the game folder. snap gc and doctor, which ask before changing wowlab's own store (--yes), run first as a plan that changes nothing, and run for real only when you press Confirm under it. Commands that change your game files, and the other commands that take --yes, are not offered in this version. If no browser opens, the URL is printed once on stdout.
+Reading never changes anything. Six commands can change game files; each shows a plan and runs only when you confirm, after a snapshot.
+
+The server listens on 127.0.0.1 only, at a port the system picks, and answers only requests that carry its link's random key, or the session your browser got from that link. The link, a reload and a second tab keep working until you stop wowlab ui; a new wowlab ui makes a new link, and the old one stops working. The page has five sections. Characters lists every character and shows one as the lab-addon last saved it. Backups shows your backups and takes one. Addons lists the addons the game may skip. Keybinds shows a character's key bindings. Advanced holds Explorer (the whole install's files, each with whether wowlab may edit it, and what a picked file is and who writes it), Gaps (the paths the file map does not describe), Commands (this wowlab's commands, run with --json) and Looks (the page that `wowlab looks page` writes).
+
+On the Commands tab, a command that asks first (--yes) runs as a plan that changes nothing, and runs for real only when you press Confirm under it. snap gc and doctor change only wowlab's own store. The six that change game files are snap restore, undo, profile apply, sv merge, addon install and addon remove, and `wowlab undo` reverses any of the six. undo and sv merge refuse when something changed after the plan; the others apply what is there when you confirm. ui itself, log tail --follow and looks page --out are not offered. If no browser opens, the URL is printed once on stdout.
 
 ### wowlab undo
 
 Usage: `wowlab undo [OPTIONS]`
 
-Undo the most recent change made through the write gate (a restore, or an earlier undo), from the snapshot taken before it. JSON: UndoReport.
+Undo the most recent change wowlab made to your game files: a `snap restore`, `profile apply`, `sv merge`, `addon install` or `addon remove`, or an earlier undo. It shows the plan and asks first, then puts your files back as they were before that change, from the snapshot taken before it; files it added are deleted.
 
-The journal is read again after you answer, and the undo is refused if its most recent record changed meanwhile. The gate compares again under its store lock (`guard.undo(expected_id=...)`), so a change journaled after that re-read is refused too: only the record shown is undone.
+Undo steps back one change only. An undo is itself a change, so running `wowlab undo` a second time redoes what the first one undid. To go further back, pick an older snapshot with `snap list` and put it back with `snap restore`.
+
+Only the change the plan shows is undone: if another change is recorded after the plan was shown, nothing is undone.
+
+A change or undo that was stopped before it changed any file is closed and then skipped: the next `wowlab undo` offers the change before it.
 
 **Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
 
@@ -99,7 +109,7 @@ The journal is read again after you answer, and the undo is refused if its most 
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--yes`, `-y` | flag | off | Do not ask before changing files. |
-| `--expect` | text | none | Undo only if the most recent journal record is this one (undone in an earlier run's --json): else refused, exit 3, nothing undone. For a plan shown by one run and confirmed by another. |
+| `--expect` | text | none | Undo only if the change to undo is this journal record (undone in an earlier run's --json): else refused, exit 3, nothing undone. For a plan shown by one run and confirmed by another. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ## wowlab addon
@@ -112,9 +122,9 @@ Usage: `wowlab addon install [OPTIONS] {NAME}`
 
 Copy the lab-addon into the flavor's Interface/AddOns/WowLab/, through the write gate: the client must be closed, a pre-write snapshot is taken first, and `wowlab undo` reverses it.
 
-The sources are lab/addon/WowLab/ in the wowlab checkout wowlab runs from, else the copy bundled in the installed wowlab package (wowlab\_core/\_addon/WowLab/), and nothing else; the plan names the folder it read.
+The files come from the wowlab you are running: its source checkout when it runs from one, else the copy installed with it, and nothing else; the plan names the folder it read.
 
-The TOC's ## Interface: is filled from the flavor's discovered version by the patch-number rule; after a client update that changes the first three parts of the version, run this again. Only WowLab.toc and the .lua files it lists are copied. Over an existing copy only changed files are written, and files not in the sources are deleted. JSON: AddonInstallReport.
+The TOC's ## Interface: is filled from the flavor's discovered version by the patch-number rule; after a client update that changes the first three parts of the version, run this again (`wowlab doctor` says when). Its ## Version: is this wowlab's version. Only WowLab.toc and the .lua files it lists are copied. Over an existing copy only changed files are written, and files not in the sources are deleted.
 
 **Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
 
@@ -129,7 +139,7 @@ The TOC's ## Interface: is filled from the flavor's discovered version by the pa
 | `--dry-run` | flag | off | Print the plan and change nothing. |
 | `--yes`, `-y` | flag | off | Do not ask before changing files. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab addon remove
@@ -138,7 +148,7 @@ Usage: `wowlab addon remove [OPTIONS] {NAME}`
 
 Delete the lab-addon's files from the flavor's Interface/AddOns/WowLab/, through the write gate: the client must be closed, a pre-write snapshot is taken first, and `wowlab undo` puts them back. A file the gate will not delete refuses the whole removal (exit 3).
 
-Its SavedVariables (WowLab.lua and WowLab.lua.bak under WTF/, holding WowLabDB and each character's WowLabCharDB) are never touched: they are the captures. The folder stays; the gate deletes files, not folders. JSON: AddonRemoveReport.
+Its SavedVariables (WowLab.lua and WowLab.lua.bak under WTF/, holding WowLabDB and each character's WowLabCharDB) are never touched: they are the captures. The folder stays; the gate deletes files, not folders.
 
 **Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
 
@@ -153,25 +163,40 @@ Its SavedVariables (WowLab.lua and WowLab.lua.bak under WTF/, holding WowLabDB a
 | `--dry-run` | flag | off | Print the plan and change nothing. |
 | `--yes`, `-y` | flag | off | Do not ask before changing files. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ## wowlab addons
 
 Folders under Interface/AddOns/.
 
+### wowlab addons check
+
+Usage: `wowlab addons check [OPTIONS]`
+
+Check each folder under Interface/AddOns/: its TOC's interface against this client's, a required dependency that is not installed, whether it loads on demand, its version, and which characters' AddOns.txt list it. Reads only; nothing is fetched.
+
+**`--json` output:** `AddonsCheckReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
+
 ### wowlab addons list
 
 Usage: `wowlab addons list [OPTIONS]`
 
-Every folder under Interface/AddOns/ with its TOC files. JSON: AddonsReport.
+Every folder under Interface/AddOns/ with its TOC files.
 
 **`--json` output:** `AddonsReport`.
 
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ## wowlab binds
@@ -182,7 +207,7 @@ Key bindings in bindings-cache.wtf, and a coach over the combat log and the lab-
 
 Usage: `wowlab binds coach [OPTIONS]`
 
-Coach your key bindings from a combat log (the newest, or --log): spells you cast often on high-cost keys, spells you cast with no key, and keys bound to spells you did not cast in that log. Keys reach spells through the lab-addon's record of the action bars and bindings (schema 3) of one character: --character, or the one whose WowLab.lua was written last. Combat logging must be on (/combatlog) for a log to exist. What a key costs is an opinion, from a table you can override. Reads only. JSON: BindsCoachReport.
+Coach your key bindings from a combat log: spells you cast often on high-cost keys, spells you cast with no key, and keys bound to spells you did not cast in that log (only from a stated number of your casts up). Keys reach spells through the lab-addon's record of the action bars and bindings of one character: --character, or the one whose record has the newest schema, then the one written last. The log is --log, or the newest with that character's casts. Combat logging must be on (/combatlog) for a log to exist. What a key costs is an opinion, from a table you can override. Reads only.
 
 **`--json` output:** `BindsCoachReport`.
 
@@ -192,14 +217,15 @@ Coach your key bindings from a combat log (the newest, or --log): spells you cas
 | `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
 | `--log` | text | none | A combat log's file name under Logs/ to read instead of the newest one. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
 
 ### wowlab binds list
 
 Usage: `wowlab binds list [OPTIONS]`
 
-Key bindings of the account, or of one character with --character. JSON: BindsReport.
+Key bindings of the account, or of one character with --character.
 
 **`--json` output:** `BindsReport`.
 
@@ -208,7 +234,7 @@ Key bindings of the account, or of one character with --character. JSON: BindsRe
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ## wowlab char
@@ -219,7 +245,7 @@ Characters as the lab-addon recorded them in WowLab.lua (read only).
 
 Usage: `wowlab char binds [OPTIONS]`
 
-What each key does for one character: the account and character bindings-cache.wtf and the keys the lab-addon recorded (schema 3), each key with the action slot its command presses (the main bar at page 1, the page shown with no form, stance or stealth active) and what the record says that slot holds, where the files and the record disagree, and the filled slots no key reaches. Without --character, the character whose WowLab.lua was written last. Reads only. JSON: CharBindsReport.
+What each key does for one character: the account and character bindings-cache.wtf and the keys the lab-addon recorded, each key with the action slot its command presses (the main bar at page 1, the page shown with no form, stance or stealth active) and what the record says that slot holds, where the files and the record disagree, and the filled slots no key reaches. Without --character, the character whose WowLab.lua was written last. Reads only.
 
 **`--json` output:** `CharBindsReport`.
 
@@ -228,14 +254,15 @@ What each key does for one character: the account and character bindings-cache.w
 | `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
 
 ### wowlab char gear
 
 Usage: `wowlab char gear [OPTIONS]`
 
-The equipped gear the lab-addon recorded for one character, slot by slot in the client's order, with the item levels and averages the client gave. Without --character, the character whose WowLab.lua was written last. Names are the links' own text; nothing is fetched. Slot names and quality words come from a table you can override. A record without gear exits 1. Reads only. JSON: CharGearReport.
+The equipped gear the lab-addon recorded for one character, slot by slot in the client's order, with the item levels and averages the client gave. Without --character, the character whose WowLab.lua was written last. Names are the links' own text; nothing is fetched. Slot names and quality words come from a table you can override. A record without gear exits 1. Reads only.
 
 **`--json` output:** `CharGearReport`.
 
@@ -244,29 +271,67 @@ The equipped gear the lab-addon recorded for one character, slot by slot in the 
 | `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
+
+### wowlab char history
+
+Usage: `wowlab char history [OPTIONS]`
+
+One character over time: the WowLab.lua every snapshot holds, and the one in the install, one row per save with its level, equipped item level and spec, and the gear and currencies that changed from the save before. Without --character, the character whose WowLab.lua was written last. A snapshot whose copy cannot be read is listed with the reason. Reads only; take snapshots with `wowlab snap create` to build history.
+
+**`--json` output:** `CharHistoryReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
+
+### wowlab char kept
+
+Usage: `wowlab char kept [OPTIONS]`
+
+Characters whose lab-addon record is no longer in the game folder (a closed beta's folder deleted, a character folder removed) but is held by a snapshot wowlab took of it: the newest save each one has there. With --character, that character's gear from that save and every save the snapshots hold. Reads wowlab's snapshots only; restores nothing.
+
+**`--json` output:** `CharKeptReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | Only characters kept under this flavor folder, which need no longer be in the install. |
+| `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
 
 ### wowlab char list
 
 Usage: `wowlab char list [OPTIONS]`
 
-Every character folder with a WowLab.lua, in every account unless --account names one: when the file was last written, and its schema, the client that saved it and the spec, or why it could not be read. A file or place wowlab could not read or look inside is named on stderr and the command then exits 1; the others are still listed. JSON: CharListReport.
+Every character folder, in every account unless --account names one. With several flavors and no --flavor, every flavor's, under its name. For a folder with a WowLab.lua: when the file was last written, and its schema, the client that saved it and the spec, or why it could not be read. For one without: "no lab record", and how many CVars, macros and SavedVariables files its other files hold. With --summary, what each character's record says instead (Characters in wowlab ui shows the same); --notes then prints the standing notes. A file or place wowlab could not read or look inside is named on stderr and the command then exits 1; the others are still listed.
 
-**`--json` output:** `CharListReport`.
+**`--json` output:** `CharListReport`, `CharSummaryReport`.
 
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--account` | text | none | Only this account folder under WTF/Account/. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
+| `--brief` | flag | off | With --json, leave out each character's saved record: the folders, time, summary and any error stay. Text output is the same either way. |
+| `--summary` | flag | off | One entry per character: level, class, race, spec, item level, professions and when it was last saved, or what to do when it has no lab record. |
+| `--notes` | flag | off | With --summary, also print the standing notes; without it, one line after the answer counts them. The plain list always prints its notes. |
 
 ### wowlab char macros
 
 Usage: `wowlab char macros [OPTIONS]`
 
-The macros of the account and one character's macros-cache.txt, each with the action slots it may sit at and the keys that reach them, and what macros check finds in it. Which file macro a macro slot names is not known, so a slot is only ever "may sit at slot n (unconfirmed)". The slots and keys come from the lab-addon record (schema 3). Without --character, the character whose WowLab.lua was written last. Reads only. JSON: CharMacrosReport.
+The macros of the account and one character's macros-cache.txt, each with the action slots it may sit at and the keys that reach them, and what macros check finds in it. Which file macro a macro slot names is not known, so a slot is only ever "may sit at slot n (unconfirmed)". The slots and keys come from the lab-addon record. Without --character, the character whose WowLab.lua was written last. Reads only.
 
 **`--json` output:** `CharMacrosReport`.
 
@@ -275,14 +340,15 @@ The macros of the account and one character's macros-cache.txt, each with the ac
 | `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
 
 ### wowlab char show
 
 Usage: `wowlab char show [OPTIONS]`
 
-What the lab-addon recorded for one character, from its WowLab.lua. Without --character, the character whose WowLab.lua was written last. JSON: CharShowReport.
+What the lab-addon recorded for one character, from its WowLab.lua. Without --character, the character whose WowLab.lua was written last.
 
 **`--json` output:** `CharShowReport`.
 
@@ -291,7 +357,7 @@ What the lab-addon recorded for one character, from its WowLab.lua. Without --ch
 | `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ## wowlab cvar
@@ -302,7 +368,7 @@ CVars in Config.wtf and config-cache.wtf.
 
 Usage: `wowlab cvar get [OPTIONS] {name}`
 
-One CVar's value in one config file. JSON: CVarGetReport.
+One CVar's value in one config file.
 
 **`--json` output:** `CVarGetReport`.
 
@@ -316,14 +382,14 @@ One CVar's value in one config file. JSON: CVarGetReport.
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab cvar list
 
 Usage: `wowlab cvar list [OPTIONS]`
 
-Every SET line of one config file. JSON: CVarListReport.
+Every SET line of one config file.
 
 **`--json` output:** `CVarListReport`.
 
@@ -333,7 +399,7 @@ Every SET line of one config file. JSON: CVarListReport.
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ## wowlab db2
@@ -344,7 +410,7 @@ Game data tables from wago.tools, cached by build.
 
 Usage: `wowlab db2 builds [OPTIONS]`
 
-Products and their versions as wago.tools lists them. JSON: BuildsReport.
+Products and their versions as wago.tools lists them.
 
 **`--json` output:** `BuildsReport`.
 
@@ -357,7 +423,7 @@ Products and their versions as wago.tools lists them. JSON: BuildsReport.
 
 Usage: `wowlab db2 fetch [OPTIONS] {table}`
 
-Download one table for one version into the cache (never replaced once there). JSON: FetchReport.
+Download one table for one version into the cache (never replaced once there).
 
 **`--json` output:** `FetchReport`.
 
@@ -369,14 +435,14 @@ Download one table for one version into the cache (never replaced once there). J
 |---|---|---|---|
 | `--build` | text | none | Full version string. Default: the flavor's version. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab db2 head
 
 Usage: `wowlab db2 head [OPTIONS] {table}`
 
-The first rows of a table (fetched first if needed), as CSV. JSON: HeadReport.
+The first rows of a table (fetched first if needed), as CSV.
 
 **`--json` output:** `HeadReport`.
 
@@ -389,7 +455,7 @@ The first rows of a table (fetched first if needed), as CSV. JSON: HeadReport.
 | `--build` | text | none | Full version string. Default: the flavor's version. |
 | `-n`, `--rows` | integer, at least 0 | `10` | How many rows. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ## wowlab filemap
@@ -400,7 +466,7 @@ The file map: what every path in an install is.
 
 Usage: `wowlab filemap gaps [OPTIONS]`
 
-Where the file map is thin: paths with no file-map row, and paths only a catch-all row ("not described here yet") matches. They are grouped by the parent folder's row and their own name, and ranked by file count, then bytes. The walk covers the install root and every flavor folder, reads only, never follows a link, is bounded, and names what it could not read. A folder a row covers whole (`Data/`, each `Interface/AddOns/<Addon>/`, the rest of `Interface/`) is labelled by that row and not looked inside, so an addon unpacked one folder too deep, or stray files under Interface/, are not reported; the folders not entered are listed. JSON: gaps.GapReport.
+Where the file map is thin: paths with no file-map row, and paths only a catch-all row ("not described here yet") matches. They are grouped by the parent folder's row and their own name, and ranked by file count, then bytes. The walk covers the install root and every flavor folder, reads only, never follows a link, is bounded, and names what it could not read. A folder a row covers whole (`Data/`, each `Interface/AddOns/<Addon>/`, the rest of `Interface/`) is labelled by that row and not looked inside, so an addon unpacked one folder too deep, or stray files under Interface/, are not reported; the folders not entered are listed.
 
 **`--json` output:** `gaps.GapReport`.
 
@@ -417,7 +483,7 @@ The install and its flavors.
 
 Usage: `wowlab install show [OPTIONS]`
 
-The install root, its flavors and its .build.info rows. JSON: install.Install.
+The install root, its flavors and its .build.info rows.
 
 **`--json` output:** `install.Install`.
 
@@ -434,7 +500,7 @@ The combat log (read only).
 
 Usage: `wowlab log tail [OPTIONS]`
 
-The last lines of the newest combat log (Logs/WoWCombatLog\*.txt), tokenized. JSON: LogTailReport; with --follow, one LogTailLine per line of output.
+The last lines of the newest combat log (Logs/WoWCombatLog\*.txt), tokenized.
 
 **`--json` output:** `LogTailReport`, `LogTailLine`.
 
@@ -443,7 +509,7 @@ The last lines of the newest combat log (Logs/WoWCombatLog\*.txt), tokenized. JS
 | `--follow`, `-f` | flag | off | Keep printing lines as the client appends them, including in a new log file, until interrupted. Waits for a log if there is none yet. |
 | `--lines`, `-n` | integer, 0 to 100000 | `10` | How many of the last lines to print (at most 100,000). |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ## wowlab looks
@@ -454,7 +520,7 @@ Character customization looks: races, options and choices from a build's tables,
 
 Usage: `wowlab looks compare [OPTIONS] {A} {B}`
 
-Two saved looks side by side, both checked against one build's tables. JSON: LooksCompareReport.
+Two saved looks side by side, both checked against one build's tables.
 
 **`--json` output:** `LooksCompareReport`.
 
@@ -467,14 +533,14 @@ Two saved looks side by side, both checked against one build's tables. JSON: Loo
 |---|---|---|---|
 | `--build` | text | none | Full version string whose tables to use. Default: the flavor's version; with no install found, the build a saved look was checked against, or the one build whose customization tables are cached. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab looks import-char
 
 Usage: `wowlab looks import-char [OPTIONS] {NAME}`
 
-Save a character's customization choices, as the lab-addon recorded them at its last barber-shop visit, as a look under the user data directory (never in an install). Reads the character's WowLab.lua (read only); without --character, the one written last. A character with no recorded visit gets the addon's reason (exit 1). The look is checked like `looks save`: one the tables refuse is not saved (exit 1); an id the tables lack is noted "(possibly a hotfix)". JSON: LooksImportReport.
+Save a character's customization choices, as the lab-addon recorded them at its last barber-shop visit, as a look under the user data directory (never in an install). Reads the character's WowLab.lua (read only); without --character, the one written last. A character with no recorded visit gets the addon's reason (exit 1). The look is checked like `looks save`: one the tables refuse is not saved (exit 1); an id the tables lack is noted "(possibly a hotfix)". Without --class, the class is the one the lab-addon recorded for the character, when its record holds one; --class wins over it.
 
 **`--json` output:** `LooksImportReport`.
 
@@ -490,14 +556,14 @@ Save a character's customization choices, as the lab-addon recorded them at its 
 | `--replace` | flag | off | Overwrite a saved look with this name. |
 | `--build` | text | none | Full version string whose tables to use. Default: the flavor's version; with no install found, the build a saved look was checked against, or the one build whose customization tables are cached. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab looks options
 
 Usage: `wowlab looks options [OPTIONS] {race}`
 
-A race's options and choices per body type (every body type unless --sex), for a class when --class is given, with what the tables say about each choice: refusals, "needs \<unlock\>" and other notes. JSON: LooksOptionsReport.
+A race's options and choices per body type (every body type unless --sex), for a class when --class is given, with what the tables say about each choice: refusals, "needs \<unlock\>" and other notes.
 
 **`--json` output:** `LooksOptionsReport`.
 
@@ -507,18 +573,18 @@ A race's options and choices per body type (every body type unless --sex), for a
 
 | Option | Type | Default | Help |
 |---|---|---|---|
-| `--sex` | text | none | Body type as the tables number it (ChrRaceXChrModel.Sex): 0 or 1; 'male' and 'female' are read as 0 and 1. |
+| `--sex` | text | none | Body type as the tables number it: 0 or 1; 'male' and 'female' are read as 0 and 1. |
 | `--class` | text | none | Class id or name, as the build's ChrClasses has it. |
 | `--build` | text | none | Full version string whose tables to use. Default: the flavor's version; with no install found, the build a saved look was checked against, or the one build whose customization tables are cached. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab looks page
 
 Usage: `wowlab looks page [OPTIONS]`
 
-Write one self-contained HTML page (no network requests) to browse the races, body types, classes, options and choices of the build's tables, with what the tables say about each choice, and to view the saved looks checked against that build. Never written into an install; names each damaged look file and then exits 1, as `looks show` does. JSON: LooksPageReport.
+Write one self-contained HTML page to browse the races, body types, classes, options and choices of the build's tables, with what the tables say about each choice, and to view the saved looks checked against that build. The build's public game tables are downloaded from wago.tools when wowlab does not have them yet; the page itself makes no network request. Never written into an install; names each damaged look file and then exits 1, as `looks show` does.
 
 **`--json` output:** `LooksPageReport`.
 
@@ -527,14 +593,14 @@ Write one self-contained HTML page (no network requests) to browse the races, bo
 | `--out` | path | none | The HTML file to write. Default: pages/looks.html under the user data directory. Refused when it is in an install. |
 | `--build` | text | none | Full version string whose tables to use. Default: the flavor's version; with no install found, the build a saved look was checked against, or the one build whose customization tables are cached. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab looks races
 
 Usage: `wowlab looks races [OPTIONS]`
 
-Races the build's tables flag as playable, with their body types. JSON: LooksRacesReport.
+Races the build's tables flag as playable, with their body types.
 
 **`--json` output:** `LooksRacesReport`.
 
@@ -542,14 +608,14 @@ Races the build's tables flag as playable, with their body types. JSON: LooksRac
 |---|---|---|---|
 | `--build` | text | none | Full version string whose tables to use. Default: the flavor's version; with no install found, the build a saved look was checked against, or the one build whose customization tables are cached. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab looks save
 
 Usage: `wowlab looks save [OPTIONS] {NAME}`
 
-Check a look against the build's tables and save it under the user data directory (never in an install). A look the tables refuse is not saved (exit 1); notes ("needs \<unlock\>", "unknown to build ...") are shown and do not stop the save. JSON: LookReport.
+Check a look against the build's tables and save it under the user data directory (never in an install). A look the tables refuse is not saved (exit 1); notes ("needs \<unlock\>", "unknown to build ...") are shown and do not stop the save.
 
 **`--json` output:** `LookReport`.
 
@@ -560,20 +626,20 @@ Check a look against the build's tables and save it under the user data director
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--race` | text | required | Race id or name. |
-| `--sex` | text | required | Body type (ChrRaceXChrModel.Sex): 0 or 1; 'male' and 'female' read as 0 and 1. |
+| `--sex` | text | required | Body type: 0 or 1; 'male' and 'female' read as 0 and 1. |
 | `--choice` | text, repeatable | none | OPTION=CHOICE, two ids as `wowlab looks options` lists them. Repeat for more. |
 | `--class` | text | none | Class id or name, as the build's ChrClasses has it. |
 | `--replace` | flag | off | Overwrite a saved look with this name. |
 | `--build` | text | none | Full version string whose tables to use. Default: the flavor's version; with no install found, the build a saved look was checked against, or the one build whose customization tables are cached. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab looks show
 
 Usage: `wowlab looks show [OPTIONS] [NAME]`
 
-One saved look checked against the build's tables, or every saved look with its verdict; names each damaged file and then exits 1. JSON: LookReport with NAME, else LooksListReport.
+One saved look checked against the build's tables, or every saved look with its verdict; names each damaged file and then exits 1.
 
 **`--json` output:** `LookReport`, `LooksListReport`.
 
@@ -585,7 +651,7 @@ One saved look checked against the build's tables, or every saved look with its 
 |---|---|---|---|
 | `--build` | text | none | Full version string whose tables to use. Default: the flavor's version; with no install found, the build a saved look was checked against, or the one build whose customization tables are cached. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ## wowlab macros
@@ -596,7 +662,7 @@ Macros in macros-cache.txt.
 
 Usage: `wowlab macros check [OPTIONS]`
 
-Check the account's macros, and one character's with --character, for a body over 255, a spell not in the spellbook, a macro on no action bar, duplicate names or bodies, unbalanced \[ \] and a #showtooltip (or #show, the same rule assumed, \[verify\]) that is not the first line. The spellbook and action bars come from the character's lab-addon record (schema 3); without it, or when the record says it dropped values, those two rules say "cannot judge". Reads only. JSON: MacrosCheckReport.
+Check the account's macros, and one character's with --character, for a body over 255, a spell not in the spellbook, a macro on no action bar, duplicate names or bodies, unbalanced \[ \] and a #showtooltip (or #show, the same rule assumed, not yet confirmed) that is not the first line. The spellbook and action bars come from the character's lab-addon record; without it, or when the record says it dropped values, those two rules say "cannot judge". Reads only.
 
 **`--json` output:** `MacrosCheckReport`.
 
@@ -605,14 +671,15 @@ Check the account's macros, and one character's with --character, for a body ove
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
 
 ### wowlab macros list
 
 Usage: `wowlab macros list [OPTIONS]`
 
-Account macros, or one character's with --character. JSON: MacrosReport.
+Account macros, or one character's with --character.
 
 **`--json` output:** `MacrosReport`.
 
@@ -621,7 +688,25 @@ Account macros, or one character's with --character. JSON: MacrosReport.
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+## wowlab names
+
+The names of races, classes, specs and professions: one download per game version.
+
+### wowlab names fetch
+
+Usage: `wowlab names fetch [OPTIONS]`
+
+Download the game tables that name races, classes, specs and professions, for each installed flavor's version (or only --flavor's). Only the tables not already downloaded are fetched, one request each, from wago.tools; when wago.tools has no such table, wowlab also downloads its list of game versions to say why. A table already downloaded is never replaced. Until they are here, wowlab shows ids instead of names. A flavor folder with no game version, such as one a beta left behind, is passed over when another folder has one.
+
+**`--json` output:** `NamesFetchReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ## wowlab profile
@@ -636,7 +721,9 @@ Return the profile's files to their saved bytes, through the write gate: the cli
 
 A profile covers every account and every character folder that existed when it was saved, not only the character you play. Its files are written back, and files created in those places since the save are deleted: for example macros or character-specific key bindings made since on any of those characters, and with the addons preset, addons installed since (code and settings). Addon updates made since are undone. `--dry-run` shows the plan without asking. Files whose file-map Edit is `no` (client-written backups, Blizzard\_\* folders, file-browser metadata, addon executables) are left alone. Every \*-cache\* file is listed: the server may replace it at your next login, so the result is proven only by logging in.
 
-The lab-addon (Interface/AddOns/WowLab/ and WowLab.lua) is always left alone, and so is anything the write gate will not write or delete (an executable); both are listed. Action-bar contents and talents are not in these files (the server keeps them; not yet verified on this client), so no profile saves or restores them. JSON: ProfileApplyReport.
+The lab-addon (Interface/AddOns/WowLab/ and WowLab.lua) is always left alone, and so is anything the write gate will not write or delete (an executable); both are listed. Action-bar contents and talents are not in these files (the server keeps them; not yet verified on this client), so no profile saves or restores them.
+
+When a beta launches, the game's folder gets a new name: apply the profile to the new folder with --into-flavor.
 
 **Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
 
@@ -651,13 +738,15 @@ The lab-addon (Interface/AddOns/WowLab/ and WowLab.lua) is always left alone, an
 | `--dry-run` | flag | off | Print the plan and change nothing. |
 | `--yes`, `-y` | flag | off | Do not ask before changing files. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--into-flavor` | text | none | Apply to this flavor folder of the install instead of the one the profile was saved from. When a beta launches, the game's folder gets a new name (you do not rename it): name the new folder here. |
+| `--map-account` | text, repeatable | none | With --into-flavor or --into-root: put the snapshot's account folder SOURCE into the target's account folder TARGET (folder names under WTF/Account/); repeat for each. Needed unless each side has exactly one account folder. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab profile delete
 
 Usage: `wowlab profile delete [OPTIONS] {NAME}`
 
-Delete a profile. Its snapshot stays in the store (snapshots are immutable), relabelled `deleted-profile:NAME`. Changes nothing in the install. JSON: ProfileDeleteReport.
+Delete a profile. Its snapshot stays in the store (snapshots are immutable), relabelled `deleted-profile:NAME`. Changes nothing in the install.
 
 **`--json` output:** `ProfileDeleteReport`.
 
@@ -673,7 +762,7 @@ Delete a profile. Its snapshot stays in the store (snapshots are immutable), rel
 
 Usage: `wowlab profile list [OPTIONS]`
 
-Every profile, oldest first; names each damaged manifest and then exits 1. JSON: ProfileListReport.
+Every profile, oldest first; names each damaged manifest and then exits 1.
 
 **`--json` output:** `ProfileListReport`.
 
@@ -687,7 +776,7 @@ Usage: `wowlab profile save [OPTIONS] {NAME}`
 
 Save a profile: a snapshot of the preset's (or the subtrees') files, labelled with NAME (reads the install only).
 
-A preset covers every account and every character folder that exists now, not only the character you play, and applying the profile later deletes files created in those places since the save. An explicit --subtree is a whole file or folder: files added anywhere under it since are deleted by an apply. The lab-addon (Interface/AddOns/WowLab/ and WowLab.lua) is never in a profile. A saved subtree that is itself a link (a symlinked Interface/AddOns, say) is held as the link, not what is behind it, and the output says so. Action-bar contents and talents are not in these files (the server keeps them; not yet verified on this client), so no profile saves or restores them. JSON: ProfileReport.
+A preset covers every account and every character folder that exists now, not only the character you play, and applying the profile later deletes files created in those places since the save. An explicit --subtree is a whole file or folder: files added anywhere under it since are deleted by an apply. The lab-addon (Interface/AddOns/WowLab/ and WowLab.lua) is never in a profile. A saved subtree that is itself a link (a symlinked Interface/AddOns, say) is held as the link, not what is behind it, and the output says so. Action-bar contents and talents are not in these files (the server keeps them; not yet verified on this client), so no profile saves or restores them.
 
 **`--json` output:** `ProfileReport`.
 
@@ -700,14 +789,14 @@ A preset covers every account and every character folder that exists now, not on
 | `--preset` | text, repeatable | none | A preset: ui: Config.wtf (machine-wide: also graphics, sound, locale and the last account), account and character config-cache.wtf, the edit-mode caches, layout-local.txt, chat-cache.txt; bindings: account and character bindings-cache.wtf, click-bindings-cache.txt; macros: account and character macros-cache.txt (buttons may point at a macro by its place in the list: check your bars after applying); addons: Interface/AddOns/ as saved (addons installed since are removed, updates since are undone), AddOns.txt, addon SavedVariables; never the lab-addon (Interface/AddOns/WowLab/, WowLab.lua). Repeat for more. |
 | `--subtree` | text, repeatable | none | A file or folder relative to the flavor folder, under WTF/, Interface/ or Fonts/ and narrower than WTF/Account/ (for a whole area use snap create and snap restore); files added anywhere under it since the save, including in character folders created since, are deleted by an apply. Repeat for more. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab profile show
 
 Usage: `wowlab profile show [OPTIONS] {NAME}`
 
-One profile and every file in it, with the notes `save` gave (a saved subtree that was a link is held as the link). JSON: ProfileReport.
+One profile and every file in it, with the notes `save` gave (a saved subtree that was a link is held as the link).
 
 **`--json` output:** `ProfileReport`.
 
@@ -727,30 +816,47 @@ The snapshot store.
 
 Usage: `wowlab snap create [OPTIONS]`
 
-Snapshot a flavor's WTF/, Interface/ and Fonts/ into the store (reads the install only). Labels starting with `profile:` or `deleted-profile:` are `wowlab profile`'s and are refused. JSON: the manifest (snapshot.Manifest).
+Snapshot a flavor's WTF/, Interface/ and Fonts/ into the store (reads the install only). With several flavors and no --flavor, takes one snapshot of each flavor and says which flavor each one is. Labels starting with `profile:` or `deleted-profile:` are `wowlab profile`'s and are refused.
 
-**`--json` output:** `snapshot.Manifest`.
+**`--json` output:** `snapshot.Manifest`, `SnapCreateReport`.
 
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `-m`, `--message` | text | `""` | A label for the snapshot. |
 | `--screenshots` | flag | off | Also capture Screenshots/ (kept for show and diff; a restore never writes them back). |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab snap diff
 
 Usage: `wowlab snap diff [OPTIONS] {A} {B}`
 
-Files added, removed and changed from A to B; for SavedVariables that parse, which values changed. JSON: DiffReport.
+Files added, removed and changed from A to B; for SavedVariables that parse, which values changed.
 
 **`--json` output:** `DiffReport`.
 
 | Argument | Type | Default | Help |
 |---|---|---|---|
-| `A` | text | required | Older snapshot id or prefix. |
-| `B` | text | required | Newer snapshot id or prefix. |
+| `A` | text | required | The older snapshot. A snapshot id, a unique start or end of one, latest, latest-user (the newest one you took), or ~N (N before the newest). Snapshots from before wowlab recorded who took each one count as yours unless the change history names them as automatic copies; if that history cannot be read, they all count as yours. |
+| `B` | text | required | The newer snapshot. A snapshot id, a unique start or end of one, latest, latest-user (the newest one you took), or ~N (N before the newest). Snapshots from before wowlab recorded who took each one count as yours unless the change history names them as automatic copies; if that history cannot be read, they all count as yours. |
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab snap export
+
+Usage: `wowlab snap export [OPTIONS] {ID} {FILE}`
+
+Write one snapshot, with every file it holds, into a single new FILE that `wowlab snap import` reads on another computer. Reads the store only and opens nothing in a game install; FILE inside an install is refused.
+
+**`--json` output:** `snaparchive.ExportReport`.
+
+| Argument | Type | Default | Help |
+|---|---|---|---|
+| `ID` | text | required | A snapshot id, a unique start or end of one, latest, latest-user (the newest one you took), or ~N (N before the newest). Snapshots from before wowlab recorded who took each one count as yours unless the change history names them as automatic copies; if that history cannot be read, they all count as yours. |
+| `FILE` | path | required | The new file to write, outside any game install. An existing file is never replaced. |
 
 | Option | Type | Default | Help |
 |---|---|---|---|
@@ -760,7 +866,7 @@ Files added, removed and changed from A to B; for SavedVariables that parse, whi
 
 Usage: `wowlab snap gc [OPTIONS]`
 
-Remove stored objects that nothing keeps, once they are older than an hour (GC\_GRACE\_SECONDS, in case a snapshot is being written). Kept: every object a snapshot refers to, and what each committed write left in a character's WowLab.lua (the lab-addon's per-character file, in any install), which the SavedVariables loader check of `sv merge` compares from. Anything else a write left, such as what a `snap restore` or profile apply wrote from a snapshot since deleted, is collected. Holds the store lock for the whole run, so no transaction or `snap create` runs meanwhile. JSON: snapshot.GcReport.
+Remove stored objects that nothing keeps, once they are older than an hour (in case a snapshot is being written). Kept: every object a snapshot refers to, and what each committed write left in a character's WowLab.lua (the lab-addon's per-character file, in any install), which the SavedVariables loader check of `sv merge` compares from. Anything else a write left, such as what a `snap restore` or profile apply wrote from a snapshot since deleted, is collected. Holds the store lock for the whole run, so no transaction or `snap create` runs meanwhile.
 
 **Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
 
@@ -772,11 +878,27 @@ Remove stored objects that nothing keeps, once they are older than an hour (GC\_
 | `--yes`, `-y` | flag | off | Do not ask before changing files. |
 | `--json` | flag | off | Print JSON instead of text. |
 
+### wowlab snap import
+
+Usage: `wowlab snap import [OPTIONS] {FILE}`
+
+Add the snapshot in FILE to this computer's store. Every file in it is checked against its recorded size and content hash first; a damaged or unexpected archive adds nothing. Changes nothing in a game install: put the snapshot back with `wowlab snap restore`.
+
+**`--json` output:** `snaparchive.ImportReport`.
+
+| Argument | Type | Default | Help |
+|---|---|---|---|
+| `FILE` | path | required | A file written by wowlab snap export. |
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--json` | flag | off | Print JSON instead of text. |
+
 ### wowlab snap list
 
 Usage: `wowlab snap list [OPTIONS]`
 
-Every snapshot, oldest first; names each damaged manifest and then exits 1. JSON: SnapListReport.
+Every snapshot, oldest first; names each damaged manifest and then exits 1.
 
 **`--json` output:** `SnapListReport`.
 
@@ -790,7 +912,11 @@ Usage: `wowlab snap restore [OPTIONS] {ID}`
 
 Put back files from a snapshot, through the write gate: the client must be closed, a pre-write snapshot is taken first, and `wowlab undo` reverses it.
 
-Without --paths, files whose file-map Edit is `no` (client-written backups such as `.lua.bak` and `.old`, `Interface/AddOns/Blizzard_*`, file-browser metadata) are left alone and counted in the plan; name one with --paths to restore it. An executable in an addon folder (its row is `addon-executable`) whose content changed or that went missing is left alone and counted too, but --paths cannot restore it: wowlab never writes one, so reinstall the addon to get it back. Screenshots in a snapshot taken with `snap create --screenshots` are never restored (wowlab never writes Screenshots/, not even with --paths): a whole restore leaves them in the snapshot, counts them, and restores the rest. JSON: RestoreReport.
+Without --paths, files added under the snapshot's folders since it was taken are never deleted: the plan lists the ones under WTF, Interface and Fonts under "Left alone".
+
+Without --paths, files whose file-map Edit is `no` (client-written backups such as `.lua.bak` and `.old`, `Interface/AddOns/Blizzard_*`, file-browser metadata) are left alone and counted in the plan; name one with --paths to restore it. An executable in an addon folder (its row is `addon-executable`) whose content changed or that went missing is left alone and counted too, but --paths cannot restore it: wowlab never writes one, so reinstall the addon to get it back. Screenshots in a snapshot taken with `snap create --screenshots` are never restored (wowlab never writes Screenshots/, not even with --paths): a whole restore leaves them in the snapshot, counts them, and restores the rest.
+
+When a beta launches, the game's folder gets a new name: restore into the new folder with --into-flavor, or into another install folder with --into-root. --paths are then spelled as `snap show` lists them.
 
 **Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
 
@@ -798,27 +924,30 @@ Without --paths, files whose file-map Edit is `no` (client-written backups such 
 
 | Argument | Type | Default | Help |
 |---|---|---|---|
-| `ID` | text | required | Id or unique prefix. |
+| `ID` | text | required | A snapshot id, a unique start or end of one, latest, latest-user (the newest one you took), or ~N (N before the newest). Snapshots from before wowlab recorded who took each one count as yours unless the change history names them as automatic copies; if that history cannot be read, they all count as yours. |
 
 | Option | Type | Default | Help |
 |---|---|---|---|
-| `--paths` | text, repeatable | none | Only this path, relative to the flavor folder; repeat for more. A path the snapshot covers but does not hold is deleted. A named path is restored even when its file-map row says wowlab leaves it alone, except an executable, which never is. Nor is a screenshot: wowlab never writes Screenshots/. |
+| `--paths` | text, repeatable | none | Only this path, relative to the flavor folder; repeat for more. If the snapshot has no file at a path you name, inside a folder it saved, the file on disk at that path is deleted. A named path is restored even when its file-map row says wowlab leaves it alone, except an executable, which never is. Nor is a screenshot: wowlab never writes Screenshots/. |
 | `--dry-run` | flag | off | Print the plan and change nothing. |
 | `--yes`, `-y` | flag | off | Do not ask before changing files. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--into-flavor` | text | none | Restore into this flavor folder of the install instead of the one the snapshot was taken of. When a beta launches, the game's folder gets a new name (you do not rename it): name the new folder here. |
+| `--into-root` | path | none | Restore into the install at PATH (the folder that holds .build.info) instead of the one the snapshot was taken in, such as a reinstall in another folder or a second install on this machine. Into the flavor folder of the same name unless --into-flavor names one. |
+| `--map-account` | text, repeatable | none | With --into-flavor or --into-root: put the snapshot's account folder SOURCE into the target's account folder TARGET (folder names under WTF/Account/); repeat for each. Needed unless each side has exactly one account folder. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab snap show
 
 Usage: `wowlab snap show [OPTIONS] {ID}`
 
-One snapshot and every path in it. JSON: the manifest (snapshot.Manifest).
+One snapshot and every path in it.
 
 **`--json` output:** `snapshot.Manifest`.
 
 | Argument | Type | Default | Help |
 |---|---|---|---|
-| `ID` | text | required | Id or unique prefix. |
+| `ID` | text | required | A snapshot id, a unique start or end of one, latest, latest-user (the newest one you took), or ~N (N before the newest). Snapshots from before wowlab recorded who took each one count as yours unless the change history names them as automatic copies; if that history cannot be read, they all count as yours. |
 
 | Option | Type | Default | Help |
 |---|---|---|---|
@@ -828,13 +957,14 @@ One snapshot and every path in it. JSON: the manifest (snapshot.Manifest).
 
 Usage: `wowlab snap verify [OPTIONS]`
 
-Re-hash every stored object and check every manifest. Exits 1 on any problem. JSON: snapshot.VerifyReport.
+Re-hash every stored object and check every manifest. Exits 1 on any problem.
 
 **`--json` output:** `snapshot.VerifyReport`.
 
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
 
 ## wowlab sv
 
@@ -844,26 +974,29 @@ SavedVariables files: list and dump read them; merge writes one through the writ
 
 Usage: `wowlab sv dump [OPTIONS] {file}`
 
-A SavedVariables file as data: one `path = value` line per value, in file order. Parsed by `luadata`, never run as code. JSON: SvDumpReport.
+A SavedVariables file as data: one `path = value` line per value, in file order. Read as data, never run as code.
 
 **`--json` output:** `SvDumpReport`.
 
 | Argument | Type | Default | Help |
 |---|---|---|---|
-| `file` | text | required | A SavedVariables file: absolute, relative to the current folder, or relative to the flavor folder. |
+| `file` | text | required | A SavedVariables file: absolute, relative to the current folder, or relative to the flavor folder; else as `sv list` lists it: an addon name, a file name, or a path relative to its account folder. |
 
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--path` | text | none | One value, e.g. Var.key\[3\].name or Var\["some key"\], spelled as the dump prints it; a quoted key takes Lua 5.1 escapes (\\n, \\\\, \\", \\ddd). |
+| `--install-only` | flag | off | Refuse a FILE that is not in the install wowlab finds by itself, links followed, and a --root that names another, before reading anything. The browser view always passes this. |
+| `--account` | text | none | When FILE is a name several files have: the account folder's (its account-wide file, unless --character names one of its characters). |
+| `--character` | text | none | When FILE is a name several files have: this character folder's, as \<Character\> or \<Realm folder\>/\<Character\>. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab sv list
 
 Usage: `wowlab sv list [OPTIONS]`
 
-Every SavedVariables file, account-wide and per character. JSON: SvListReport.
+Every SavedVariables file, account-wide and per character. With --orphans, only the files that no installed addon declares, with their size and the total; with --unreadable, only the files wowlab cannot read as saved data, with where and why. Their standing notes are behind --notes. Reads only: a file is read as data and never run.
 
 **`--json` output:** `SvListReport`.
 
@@ -871,17 +1004,20 @@ Every SavedVariables file, account-wide and per character. JSON: SvListReport.
 |---|---|---|---|
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--orphans` | flag | off | Only the files that no installed addon declares (saved data an addon left behind), with their size and the total. |
+| `--unreadable` | flag | off | Only the files wowlab cannot read as saved data (a file cut off during a save, say), each with where and why. Reads every file. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
 
 ### wowlab sv merge
 
 Usage: `wowlab sv merge [OPTIONS] {file}`
 
-Merge one SavedVariables file into a character's copy, by key path, and write it through the write gate (client closed, snapshot first, `wowlab undo` reverses it). Parsed and written as data by `luadata`, never run.
+Merge one SavedVariables file into a character's copy, by key path, and write it through the write gate (client closed, snapshot first, `wowlab undo` reverses it). Read and written as data, never run.
 
-Two-way (--from a character or a snapshot): every key whose values differ is a conflict. Three-way (--from SNAPSHOT --base SNAPSHOT): a change on one side is taken, the same change on both once, different changes are conflicts. Conflicts are listed and nothing is written unless --take resolves them; exit 1. A key on one side only is listed as absent and never deleted. An account-wide file is shared by every character, so merging it from another character is refused (exit 2); use --from SNAPSHOT, or --key SRC=DST to copy between the per-character keys an addon keeps inside it. Before writing, the --into character's WowLab.lua is checked for a SavedVariables loader failure (exit 3). JSON: SvMergeReport.
+Two-way (--from a character or a snapshot): every key whose values differ is a conflict. Three-way (--from SNAPSHOT --base SNAPSHOT): a change on one side is taken, the same change on both once, different changes are conflicts. A list (the entries 1, 2, 3, ...) is one value, so --take theirs takes the whole list; to merge the entries at one position on both sides, name it with --key Var.list\[n\] (positions can differ between characters; check with sv dump first). Conflicts are listed and nothing is written unless --take resolves them; exit 1. A key outside a list that is on one side only is listed as absent and never deleted. The plan lists everything the merge removes: list entries the list it takes drops or changes, keys under a table that the source's value replaces, and the keys --replace drops. An account-wide file is shared by every character, so merging it from another character is refused (exit 2); use --from SNAPSHOT, or --key SRC=DST to merge between the per-character keys an addon keeps inside it. Before writing, the --into character's WowLab.lua is checked for a SavedVariables loader failure (exit 3).
 
 **Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
 
@@ -894,14 +1030,15 @@ Two-way (--from a character or a snapshot): every key whose values differ is a c
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--into` | text | required | The target character folder (\<digits\>/\<First\>-\<Second\> on Forever); its WowLab.lua is read for the loader check. |
-| `--from` | text | none | The source: a character folder (per-character files only) or a snapshot id. Left out, --key SRC=DST copies within the file. |
+| `--from` | text | none | The source: a character folder (per-character files only) or a snapshot id. Left out, --key SRC=DST merges SRC into DST within the file (a missing DST, or an empty one when the source's is a table, is copied whole). |
 | `--base` | text | none | A snapshot holding the common ancestor: with --from SNAPSHOT, a three-way merge. |
-| `--key` | text, repeatable | none | A subtree, e.g. Var.profile or Var\["some key"\], spelled as sv dump prints it; a quoted key takes Lua 5.1 escapes (\\n, \\\\, \\", \\ddd). SRC=DST copies SRC to DST. Repeatable. |
+| `--key` | text, repeatable | none | Merge only this subtree, e.g. Var.profile or Var\["some key"\], spelled as sv dump prints it; a quoted key takes Lua 5.1 escapes (\\n, \\\\, \\", \\ddd). SRC=DST merges SRC into DST. Inside it the usual rules apply: differing keys are conflicts, and keys on one side only are listed and left as they are. If the target has no DST at all (or an empty one, when the source's is a table), the source's subtree is copied whole. --replace copies it whole and removes what the target alone had. Repeatable. |
+| `--replace` | flag | off | Copy each --key subtree whole instead of merging inside it: keys only the target has there are removed, and the plan lists each one. Not with --base. |
 | `--take` | one of `ours`, `theirs` | none | Resolve every conflict with the target's or the source's value. |
 | `--force-loader-check` | flag | off | Merge even when the SavedVariables loader check refuses. |
-| `--expect` | text | none | Write only if the target still has this SHA-256 (target\_sha256 in an earlier run's --json): else refused, exit 3, nothing written. For a plan shown by one run and confirmed by another. |
+| `--expect` | text | none | Write only if the target still has the SHA-256 TARGET and the merge would write bytes with the SHA-256 MERGED (target\_sha256 and merged\_sha256 in an earlier run's --json): else refused, exit 3, nothing written. For a plan shown by one run and confirmed by another. |
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--yes`, `-y` | flag | off | Do not ask before changing files. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
-| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Implied when the install has only one. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
