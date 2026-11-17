@@ -8,7 +8,7 @@ It was built against a real install of **World of Warcraft: Forever** (the beta)
 
 ## Your characters, and a backup
 
-`wowlab ui` opens on **Characters**: a card for every character you have played on this computer, in every game version you have installed, as of its last logout, with its level, race and class, item level, professions and when you last played it. Click a card for its gear, its progress between saves, its professions and its action bar. See [The Browser View](Browser-View). (This is the layout on `main`. In v0.2.1, the current release, the same list of characters is the Account tab, and Take a backup now is on it.)
+`wowlab ui` opens on **Characters**: a card for every character you have played on this computer, in every game version you have installed, as of its last logout, with its level, race and class, item level, professions and when you last played it. Click a card for its gear, its progress between saves, its professions and its action bar. See [The Browser View](Browser-View).
 
 ![The Characters home: the backup card and the addons card at the top, then a card for each character with level, item level, professions and when it was last played.](https://raw.githubusercontent.com/sandgraal/wowlab/main/docs/assets/readme-account-tab.svg)
 
@@ -74,8 +74,8 @@ Details: **[Safety and Guarantees](Safety-and-Guarantees)**.
 
 wowlab grows one step at a time, and the owner picks each step after the last one ships.
 
-- **v0.2.1 is the current release** (November 2026): on PyPI as `wowlab`, as a wheel on the [release page](https://github.com/sandgraal/wowlab/releases/latest), and as a Mac app and a Windows app. It brought every character in one place, Take a backup now, the patch-day check, `wowlab char history`, `snap export` and `snap import`, and a `doctor` that stays offline unless you ask.
-- **On `main`, not yet in a release:** the new look of `wowlab ui` with its five sections (Characters, Backups, Addons, Keybinds, Advanced), a page for each character, `wowlab names fetch`, characters kept in a backup (`wowlab char kept`), and saved-data files with an empty slot in a list read correctly.
+- **v0.3.0 is the current release** (November 2026): on PyPI as `wowlab`, as a wheel on the [release page](https://github.com/sandgraal/wowlab/releases/latest), and as a Mac app and a Windows app. It brought the new look of `wowlab ui` with its five sections (Characters, Backups, Addons, Keybinds, Advanced), a page for each character, `wowlab names fetch`, characters kept in a backup (`wowlab char kept`), and saved-data files with an empty slot in a list read correctly.
+- **v0.2.1** brought every character in one place, Take a backup now, the patch-day check, `wowlab char history`, `snap export` and `snap import`, the apps, and a `doctor` that stays offline unless you ask.
 - **Installed v0.1.0 (`wowlab-core`)?** Run `uv tool uninstall wowlab-core` first, then install `wowlab`.
 
 It is developed on macOS. Windows and Linux are untested: CI runs the test suite there, but nobody has yet run the first run on a real Windows install, and there is no native Linux client. See the **[Roadmap](Roadmap)** for what is next.

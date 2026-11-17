@@ -30,19 +30,19 @@ uv tool install --python 3.12 wowlab
 
 `uv tool upgrade wowlab` updates it later.
 
-**From the release page**, if you want the file the release built, named by its fingerprint. The current release is [v0.2.1](https://github.com/sandgraal/wowlab/releases/tag/v0.2.1):
+**From the release page**, if you want the file the release built, named by its fingerprint. The current release is [v0.3.0](https://github.com/sandgraal/wowlab/releases/tag/v0.3.0):
 
 ```bash
-uv tool install --python 3.12 https://github.com/sandgraal/wowlab/releases/download/v0.2.1/wowlab-0.2.1-py3-none-any.whl#sha256=b55b4ce6101e1018e6ecd05fe57ac59eb2005f2e019c5f8385e9507b89693ed5
+uv tool install --python 3.12 https://github.com/sandgraal/wowlab/releases/download/v0.3.0/wowlab-0.3.0-py3-none-any.whl#sha256=cd4cabd31711918a43f5394355af4ddaeeadd593cdd0d792bc142e0ab89292e5
 ```
 
-The `#sha256=` part is the wheel's fingerprint, the same as its line in the release's `SHA256SUMS`. `uv tool install` does not check it for you. PyPI holds the release's own two files, byte for byte: the SHA-256 PyPI lists at `https://pypi.org/pypi/wowlab/0.2.1/json` equals the lines in `SHA256SUMS`. To check a download yourself (`sha256sum -c SHA256SUMS --ignore-missing`, or `gh attestation verify`, which proves the release workflow built it) and install that very file, follow [the install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#getting-wowlab).
+The `#sha256=` part is the wheel's fingerprint, the same as its line in the release's `SHA256SUMS`. `uv tool install` does not check it for you. PyPI holds the release's own two files, byte for byte: the SHA-256 PyPI lists at `https://pypi.org/pypi/wowlab/0.3.0/json` equals the lines in `SHA256SUMS`. To check a download yourself (`sha256sum -c SHA256SUMS --ignore-missing`, or `gh attestation verify`, which proves the release workflow built it) and install that very file, follow [the install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#getting-wowlab).
 
 If `wowlab` is not found after `uv tool install` said it worked, run `uv tool update-shell` and open a new terminal.
 
 ### The Mac app (Apple silicon)
 
-No terminal and no uv needed. Download [`wowlab-0.2.1-macos-arm64.zip`](https://github.com/sandgraal/wowlab/releases/download/v0.2.1/wowlab-0.2.1-macos-arm64.zip), double-click it to get `wowlab.app`, and drag that into Applications. Intel Macs use the install lines above.
+No terminal and no uv needed. Download [`wowlab-0.3.0-macos-arm64.zip`](https://github.com/sandgraal/wowlab/releases/download/v0.3.0/wowlab-0.3.0-macos-arm64.zip), double-click it to get `wowlab.app`, and drag that into Applications. Intel Macs use the install lines above.
 
 The app is not signed by an Apple developer account, so the first time macOS refuses to open it. On macOS 15 and later: click **Done**, open **System Settings → Privacy & Security**, click **Open Anyway** beside the line about `wowlab`, then open the app again and choose **Open Anyway**. macOS remembers this.
 
@@ -52,7 +52,7 @@ The app opens a Terminal window that runs `wowlab ui`, and your browser opens. C
 
 **Untested:** CI builds it and starts it, but nobody has yet run it on a real Windows install. If you try it, please report what happens, with the output of `wowlab doctor --redact`.
 
-Download [`wowlab-0.2.1-windows-x64.zip`](https://github.com/sandgraal/wowlab/releases/download/v0.2.1/wowlab-0.2.1-windows-x64.zip), right-click it and choose **Extract All…**, and keep `wowlab.exe` and the `_internal` folder beside it together. Double-click `wowlab.exe`. The app is not signed, so Windows may show "Windows protected your PC": click **More info**, check that the app is `wowlab.exe`, then **Run anyway**.
+Download [`wowlab-0.3.0-windows-x64.zip`](https://github.com/sandgraal/wowlab/releases/download/v0.3.0/wowlab-0.3.0-windows-x64.zip), right-click it and choose **Extract All…**, and keep `wowlab.exe` and the `_internal` folder beside it together. Double-click `wowlab.exe`. The app is not signed, so Windows may show "Windows protected your PC": click **More info**, check that the app is `wowlab.exe`, then **Run anyway**.
 
 A console window opens and runs `wowlab ui`, and your browser opens. Closing that window stops wowlab. [The install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#the-windows-app-64-bit-no-terminal-needed) has every step and how to check the zip.
 

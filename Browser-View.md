@@ -10,9 +10,6 @@ It opens your browser on a page only this computer can reach, and keeps working 
 
 `wowlab ui` takes no `--root`. When your game is not in a usual place, set `WOWLAB_WOW_ROOT` first ([Getting Started](Getting-Started#point-it-at-your-install)); otherwise the page says no install was found and lists where it looked.
 
-> [!NOTE]
-> This page describes `main`. v0.2.1, the current release, has the earlier layout: an Account tab as the home tab, then Explorer, Gaps, Commands, Character and Looks tabs. The five sections below are on `main` and come with the next release.
-
 ![The Characters home: the backup card and the addons card at the top, then a card for each character with level, item level, professions and when it was last played.](https://raw.githubusercontent.com/sandgraal/wowlab/main/docs/assets/readme-account-tab.svg)
 
 ## The page at a glance

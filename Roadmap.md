@@ -44,9 +44,9 @@ Hardening across the board for the Forever launch: restoring into a renamed game
 
 Every character in one place, Take a backup now, the patch-day check, `wowlab char history`, the Mac app and the Windows app, and wowlab on PyPI as `wowlab`. This step and the launch edition shipped together as v0.2.1, on 2026-11-14.
 
-### Making the companion worth opening (on `main`, not yet released)
+### Making the companion worth opening: v0.3.0
 
-`wowlab ui` redrawn around five sections (Characters, Backups, Addons, Keybinds, Advanced), character cards and a page for each character, `wowlab names fetch`, characters kept in a backup (`wowlab char kept`), and no false alarm about the game's own saved files. See [The Browser View](Browser-View).
+`wowlab ui` redrawn around five sections (Characters, Backups, Addons, Keybinds, Advanced), character cards and a page for each character, `wowlab names fetch`, characters kept in a backup (`wowlab char kept`), and no false alarm about the game's own saved files. Released as v0.3.0 on 2026-11-17. See [The Browser View](Browser-View).
 
 ## Next
 
