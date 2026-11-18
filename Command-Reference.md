@@ -48,6 +48,7 @@ Run every command as `wowlab …` (from a source checkout, `uv run wowlab …`).
 | `wowlab binds coach [--character C] [--log FILE]` | From the newest combat log that holds that character's casts (or `--log`): spells you cast often on high-cost keys, spells you cast with no key, and keys bound to spells you did not cast (only once the log has 200 of your casts). Needs the lab-addon's record of the action bars. See [Combat Log](Combat-Log#coaching-your-key-bindings). | No |
 | `wowlab macros list [--character C]` | Account macros, or one character's. | No |
 | `wowlab macros check [--character C]` | Checks macros for a body over 255 characters, a spell not in the spellbook, a macro on no action bar, duplicate names or bodies, unbalanced `[ ]`, and a `#showtooltip` that is not the first line. The spellbook and bar rules need the lab-addon's record (schema 3); without it they say "cannot judge". Findings alone exit 0. | No |
+| `wowlab macros fix [--character C]` | Where `macros check` finds a `#showtooltip` (or `#show`) line that is not the first line, moves it to the top; nothing else in the file changes, and every other finding is left for you. Shows the plan and asks first. The game must be closed, a snapshot is taken first, and `wowlab undo` puts the old macros back. Character macros changed this way were kept after login in two tests on one game version; account macros, other game versions and server-synced macros were not tested. | **Via gate** |
 | `wowlab addons list` | Every folder under `Interface/AddOns/` with its TOC files. | No |
 | `wowlab addons check` | The patch-day check: each addon's game version against yours, a required addon that is not installed, whether it loads on demand, its version, and which characters have it turned on. Reads only; nothing is fetched. | No |
 
@@ -135,6 +136,8 @@ See [Customization Looks](Customization-Looks).
 | `wowlab db2 builds [--product P]` | Products and their versions as wago.tools lists them. | No |
 | `wowlab db2 fetch TABLE [--build V]` | Download one table for one version into the cache (never replaced once there). | Own data |
 | `wowlab db2 head TABLE [-n ROWS] [--build V]` | The first rows of a table (fetched first if needed), as CSV. | Own data |
+| `wowlab casc stat --fdid N` | Whether one game file, named by its file data id, is in your client's game-data archives: on this computer (with its size), part of this game version but not on this computer, not among the files this client loads for your language and platform, not part of this game version, or encrypted. Names the game version it checked. wowlab never downloads a game file. | No |
+| `wowlab casc cat --fdid N [--out PATH\|-]` | Extracts one game file that is on this computer into wowlab's data folder (`casc/<product>-<version>/files/`), never into your install. A repeat says it is already extracted and writes nothing; a file already at that name with other bytes is never replaced. `--out` takes a path inside the same folder (not under `files/` or `characters/`), or `-` for the bytes on stdout. | Own data |
 | `wowlab log tail [-n LINES] [--follow]` | The last lines of the newest combat log, tokenized; `--follow` keeps printing as the client writes. | No |
 
 See [Game Data](Game-Data) and [Combat Log](Combat-Log).

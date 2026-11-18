@@ -23,8 +23,10 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.wtfdiff` | Says by name what changed between two versions of a bindings, macros or settings file, for `wowlab snap diff` and the plans of restore, profile apply and undo. |
 | `wowlab_core.combatlog` | Tokenizes and follows the combat log, and counts your own casts ([Combat Log](Combat-Log)). |
 | `wowlab_core.macrocheck` | The rules `wowlab macros check` applies, over macros and the lab-addon's record. |
+| `wowlab_core.macrofix` | The one fix `wowlab macros fix` makes (a `#showtooltip` line moved to the top), written through the write gate. |
 | `wowlab_core.bindscoach` | The reports `wowlab binds coach` makes, and its key-cost table ([Combat Log](Combat-Log#coaching-your-key-bindings)). |
-| `wowlab_core.casc` | Reads the build config, the local index and the archives' records under `Data/`, read-only. No command shows its contents; `wowlab explain` names it for paths under `Data/config/`, `Data/data/` and `Data/indices/`. |
+| `wowlab_core.casc` | Reads the build config, the local index and the archives' records under `Data/`, read-only. `wowlab casc stat` and `wowlab casc cat` read one file through it; `wowlab explain` names it for paths under `Data/config/`, `Data/data/` and `Data/indices/`. |
+| `wowlab_core.cascfiles` | Where `wowlab casc cat` puts an extracted game file under the user data folder, and the checks that keep it there: never the install, never over a file that is already there. |
 
 ## Snapshots and changes
 
@@ -60,6 +62,10 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.looks` | Customization tables for one build, and looks checked against them ([Customization Looks](Customization-Looks)). |
 | `wowlab_core.lookstore` | Saved looks as JSON under the user data folder. |
 | `wowlab_core.lookspage` | The self-contained HTML page of `wowlab looks page`. |
+| `wowlab_core.blp` | Decodes a game texture (BLP2: DXT1, DXT3, DXT5, palette, BGRA) to RGBA, with its size bounded before anything is allocated. No command uses it yet. |
+| `wowlab_core.png` | Writes RGBA rows as a PNG, in memory. No command uses it yet. |
+| `wowlab_core.m2` | Reads a character model (M2) and its skin files as data: vertices, textures, attachments, sections and batches, each count checked against the file. No command uses it yet. |
+| `wowlab_core.renderplan` | From a character's recorded race, body type, look and gear, works out which model, geosets, textures and item models draw it, and whether each file is on this computer. No command uses it yet. |
 
 ## The doctor and the command line
 

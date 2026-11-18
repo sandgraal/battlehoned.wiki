@@ -32,9 +32,9 @@ A first run that explains itself and offers a first snapshot, `wowlab doctor --r
 
 Every command that asks before changing files runs in `wowlab ui` as a plan first, then for real when you press Confirm. The Looks tab, the character's gear, keys and macros (`wowlab char gear`, `char binds`, `char macros`) and the dressing-room link.
 
-### Wave 6, paused: the data half of a character studio
+### Wave 6, in progress: the data half of a character studio
 
-The lab-addon's record of your character's race, body type and class, and a read-only reader of the game's data archives that no command shows yet. Paused on 2026-10-21 for v0.2.
+The lab-addon's record of your character's race, body type and class, and a read-only reader of the game's data archives. Paused on 2026-10-21 for v0.2 and resumed on 2026-11-17, after v0.3.0. On `main` since then: `wowlab casc stat` and `wowlab casc cat` (is one game file on this computer; extract it into wowlab's own data folder), and library pieces no command uses yet, which decode textures, read character models and work out which model, textures and item models draw a character in its gear. Still to come in this wave: the composed body texture, and a command that writes the character as a 3D file. The viewer in the browser view is a later wave.
 
 ### The launch edition
 
@@ -50,12 +50,11 @@ Every character in one place, Take a backup now, the patch-day check, `wowlab ch
 
 ## Next
 
-The owner picks the next step after reviewing the last one, and nothing is built between steps. Two things are planned and not yet done:
+The owner picks the next step after reviewing the last one, and nothing is built between steps. `wowlab macros fix` (a misplaced `#showtooltip` line moved to the top, through the write gate) is on `main` since 2026-11-17, after an in-game test showed the game keeps a character's macro file edited while it is closed. One thing stays open:
 
-| Planned | What it will be |
+| Open | Where it stands |
 |---|---|
-| **Windows, tested** | A person running the first run on a real Windows install. A platform is called supported only when that and the CI suite are both true; until then it says "untested". |
-| **macros fix** | Only after a test shows whether the game keeps a macro file edited while it is closed. If it does not, wowlab prints corrected text for you to paste in game instead of writing anything. |
+| **Windows, tested** | Not planned for now (owner, 2026-11-18): no person has run wowlab on a real Windows install, so Windows stays "untested". The CI suite still runs on Windows. |
 
 ## The wider menu
 

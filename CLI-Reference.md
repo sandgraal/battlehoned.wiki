@@ -84,17 +84,17 @@ Usage: `wowlab ui [OPTIONS]`
 
 Open the local UI in your browser and serve it until Ctrl-C.
 
-Reading never changes anything. Six commands can change game files; each shows a plan and runs only when you confirm, after a snapshot.
+Reading never changes anything. Seven commands can change game files; each shows a plan and runs only when you confirm, after a snapshot.
 
-The server listens on 127.0.0.1 only, at a port the system picks, and answers only requests that carry its link's random key, or the session your browser got from that link. The link, a reload and a second tab keep working until you stop wowlab ui; a new wowlab ui makes a new link, and the old one stops working. The page has five sections. Characters lists every character and shows one as the lab-addon last saved it. Backups shows your backups and takes one. Addons lists the addons the game may skip. Keybinds shows a character's key bindings. Advanced holds Explorer (the whole install's files, each with whether wowlab may edit it, and what a picked file is and who writes it), Gaps (the paths the file map does not describe), Commands (this wowlab's commands, run with --json) and Looks (the page that `wowlab looks page` writes).
+The server listens on 127.0.0.1 only, at a port the system picks, and answers only requests that carry its link's random key, or the session your browser got from that link. The link, a reload and a second tab keep working until you stop wowlab ui; a new wowlab ui makes a new link, and the old one stops working. The page has five sections. Characters lists every character and shows one as the lab-addon last saved it. Backups shows your backups and takes one. Addons lists the addons the game may skip. Keybinds shows a character's key bindings and macros. Advanced holds Explorer (the whole install's files, each with whether wowlab may edit it, and what a picked file is and who writes it), Gaps (the paths the file map does not describe), Commands (this wowlab's commands, run with --json) and Looks (the page that `wowlab looks page` writes).
 
-On the Commands tab, a command that asks first (--yes) runs as a plan that changes nothing, and runs for real only when you press Confirm under it. snap gc and doctor change only wowlab's own store. The six that change game files are snap restore, undo, profile apply, sv merge, addon install and addon remove, and `wowlab undo` reverses any of the six. undo and sv merge refuse when something changed after the plan; the others apply what is there when you confirm. ui itself, log tail --follow and looks page --out are not offered. If no browser opens, the URL is printed once on stdout.
+On the Commands tab, a command that asks first (--yes) runs as a plan that changes nothing, and runs for real only when you press Confirm under it. snap gc and doctor change only wowlab's own store. The seven that change game files are snap restore, undo, profile apply, sv merge, macros fix, addon install and addon remove, and `wowlab undo` reverses any of the seven. undo, sv merge and macros fix refuse when something changed after the plan; the others apply what is there when you confirm. ui itself, log tail --follow, looks page --out, casc cat --out and snap export are not offered, so casc cat writes only to its default place. If no browser opens, the URL is printed once on stdout.
 
 ### wowlab undo
 
 Usage: `wowlab undo [OPTIONS]`
 
-Undo the most recent change wowlab made to your game files: a `snap restore`, `profile apply`, `sv merge`, `addon install` or `addon remove`, or an earlier undo. It shows the plan and asks first, then puts your files back as they were before that change, from the snapshot taken before it; files it added are deleted.
+Undo the most recent change wowlab made to your game files: a `snap restore`, `profile apply`, `sv merge`, `macros fix`, `addon install` or `addon remove`, or an earlier undo. It shows the plan and asks first, then puts your files back as they were before that change, from the snapshot taken before it; files it added are deleted.
 
 Undo steps back one change only. An undo is itself a change, so running `wowlab undo` a second time redoes what the first one undid. To go further back, pick an older snapshot with `snap list` and put it back with `snap restore`.
 
@@ -237,6 +237,41 @@ Key bindings of the account, or of one character with --character.
 | `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
+## wowlab casc
+
+The game's own files, read from the install's game-data archives by file data id. Nothing in the install is changed: an extracted file goes into wowlab's own data folder.
+
+### wowlab casc cat
+
+Usage: `wowlab casc cat [OPTIONS]`
+
+Decode one of the game's files from the install's archives, check it against its content key, and write it under wowlab's data folder, in a folder of its own for this game version. A file already extracted is not written again, and nothing there is ever overwritten. Never writes into the install, and never downloads: a file that is not on this computer, or is encrypted, is reported and not extracted.
+
+**`--json` output:** `CascCatReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--fdid` | integer | required | The file data id: the number the game's tables name a file by. |
+| `--out` | text | none | Where to write it instead, inside the same casc/\<product\>-\<version\>/ folder (a relative path is taken inside it) but outside its files/ and characters/ folders, or - for the output (never a terminal). Anywhere else is refused. Default: files/\<id\>-\<first 8 digits of its content key\>.bin in that folder, under wowlab's data folder. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab casc stat
+
+Usage: `wowlab casc stat [OPTIONS]`
+
+Say where one of the game's files stands in this game version: local (on this computer, readable), not in your client's local files (part of this game version, but not on this computer), not among the files this client loads, not part of this game version's files, or encrypted. For a local file, its size and content key. wowlab never downloads a game file. Reads only; writes nothing anywhere.
+
+**`--json` output:** `CascStatReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--fdid` | integer | required | The file data id: the number the game's tables name a file by. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
 ## wowlab char
 
 Characters as the lab-addon recorded them in WowLab.lua (read only).
@@ -296,7 +331,7 @@ One character over time: the WowLab.lua every snapshot holds, and the one in the
 
 Usage: `wowlab char kept [OPTIONS]`
 
-Characters whose lab-addon record is no longer in the game folder (a closed beta's folder deleted, a character folder removed) but is held by a snapshot wowlab took of it: the newest save each one has there. With --character, that character's gear from that save and every save the snapshots hold. Reads wowlab's snapshots only; restores nothing.
+Characters whose lab-addon record is no longer in the game folder (a closed beta's folder deleted, a character folder removed) but is held by a snapshot wowlab took of it: the newest save each one has there. With --character, that character's gear from that save and every save the snapshots hold; --character also finds a character whose folder is still there but holds no lab record when a snapshot holds one. Reads wowlab's snapshots only; restores nothing.
 
 **`--json` output:** `CharKeptReport`.
 
@@ -674,6 +709,28 @@ Check the account's macros, and one character's with --character, for a body ove
 | `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 | `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
+
+### wowlab macros fix
+
+Usage: `wowlab macros fix [OPTIONS]`
+
+Fix the account's macros, or one character's with --character, where macros check finds a #showtooltip (or #show) line that is not the first line: that line moves to the top, and nothing else in the file changes. A macro with two such lines, or with spaces before the #, is left for you, and so is every other finding: each needs your choice.
+
+Shows the plan and asks first, then writes through the write gate: the game must be closed, a snapshot is taken first, and `wowlab undo` puts the old macros back. Character macros changed this way were kept after login in two tests on one game version; account macros, other game versions and server-synced macros were not tested.
+
+**Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
+
+**`--json` output:** `MacrosFixReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--expect` | text | none | Write only if the file still has the SHA-256 TARGET and the fix would write bytes with the SHA-256 FIXED (target\_sha256 and fixed\_sha256 in an earlier run's --json): else refused, exit 3, nothing written. For a plan shown by one run and confirmed by another. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--yes`, `-y` | flag | off | Do not ask before changing files. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab macros list
 

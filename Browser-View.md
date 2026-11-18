@@ -87,7 +87,7 @@ The tools for looking under the hood, in four tabs.
 
 ## Running commands from the page
 
-Commands that read, and the ones that save only to wowlab's own data (snapshots, profiles, saved looks, the game-table cache, pages), run directly.
+Commands that read, and the ones that save only to wowlab's own data (snapshots, profiles, saved looks, the game-table cache, pages, extracted game files), run directly. From the page `casc cat` writes a file only to its default place in wowlab's data folder.
 
 A command that asks before changing anything runs first as a **plan that changes nothing**. It runs for real only when you press **Confirm** under the plan:
 
@@ -95,7 +95,7 @@ A command that asks before changing anything runs first as a **plan that changes
 - `snap restore`, `undo`, `profile apply`, `sv merge`, `addon install` and `addon remove` change your game folder through the same write gate as on the command line. The gate takes a snapshot first, so `wowlab undo` reverses them.
 - `undo` refuses when a newer change was recorded after the plan, and `sv merge` when its target file or what it merges from changed. The others apply what is there when you confirm.
 
-Not offered from the page: `ui` itself, `log tail --follow`, `looks page --out` and `snap export`.
+Not offered from the page: `ui` itself, `log tail --follow`, `looks page --out`, `casc cat --out` and `snap export`.
 
 ## Shared computers
 
