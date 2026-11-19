@@ -680,7 +680,7 @@ One saved look checked against the build's tables, or every saved look with its 
 
 | Argument | Type | Default | Help |
 |---|---|---|---|
-| `[NAME]` | text | none | A saved look. Default: every saved look. |
+| `NAME` | text | none | A saved look. Default: every saved look. |
 
 | Option | Type | Default | Help |
 |---|---|---|---|

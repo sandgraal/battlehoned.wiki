@@ -66,6 +66,7 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.png` | Writes RGBA rows as a PNG, in memory. No command uses it yet. |
 | `wowlab_core.m2` | Reads a character model (M2) and its skin files as data: vertices, textures, attachments, sections and batches, each count checked against the file. No command uses it yet. |
 | `wowlab_core.renderplan` | From a character's recorded race, body type, look and gear, works out which model, geosets, textures and item models draw it, and whether each file is on this computer. No command uses it yet. |
+| `wowlab_core.compositor` | Composes a character's body texture from the plan's layers and item pieces, in memory. Its layer order and blend rules follow a community tool and are unconfirmed against the game. No command uses it yet. |
 
 ## The doctor and the command line
 
