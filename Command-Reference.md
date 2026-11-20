@@ -69,9 +69,10 @@ See [SavedVariables and Merging](SavedVariables-and-Merging).
 | `wowlab snap verify [--notes]` | Re-hash every stored object and check every manifest. Exits 1 on any problem. Says when other accounts on this computer can read the store. | No |
 | `wowlab snap export ID FILE` | Write one snapshot, with every file it holds, into one new file, to carry to another computer. Never inside a game install, never over an existing file. | No; writes only `FILE` |
 | `wowlab snap import FILE` | Add a snapshot written by `snap export` to this computer's store, once every file in it has passed its check. | Own data |
-| `wowlab snap gc [--dry-run]` | Remove stored objects nothing keeps (no snapshot refers to them, and no write left them in a character's `WowLab.lua`) once they are older than an hour. | Own data |
+| `wowlab snap gc [--dry-run]` | Remove stored objects nothing keeps (no snapshot refers to them, and no write left them in a character's `WowLab.lua`) once they are older than an hour. It says how many younger ones it kept, which a run after that hour removes. | Own data |
+| `wowlab snap rm ID… [--break-undo] [--dry-run]` | *Not in a release yet.* Remove snapshots from the store, after showing the plan and asking. Every ID must name a snapshot, or nothing is removed. A snapshot taken just before one of your changes needs `--break-undo`, and so does a damaged snapshot, named by its full id. The files stay in the store until `snap gc` removes the ones no other snapshot needs. Command line only. | Own data |
 | `wowlab snap restore ID [--paths P …] [--into-flavor F] [--into-root PATH] [--map-account S=T …] [--dry-run]` | Put back files from a snapshot. A whole restore never deletes files added since; it lists them under "Left alone", and leaves screenshots and changed or missing addon executables alone too. `--into-flavor` and `--into-root` restore into another game folder (after a beta launch renames it) or another install. | **Via gate** |
-| `wowlab undo [--expect ID]` | Undo the most recent change wowlab made: a `snap restore`, `profile apply`, `sv merge`, `addon install` or `addon remove`, or an earlier undo. Running it a second time redoes what the first undid. `--expect` undoes only if the change to undo is still that journal record, else exit 3. | **Via gate** |
+| `wowlab undo [--expect ID]` | Undo the most recent change wowlab made: a `snap restore`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate` or `crew note`, or an earlier undo. Running it a second time redoes what the first undid. `--expect` undoes only if the change to undo is still that journal record, else exit 3. | **Via gate** |
 
 See [Snapshots and Undo](Snapshots-and-Undo).
 
@@ -109,8 +110,22 @@ See [SavedVariables and Merging](SavedVariables-and-Merging).
 | `wowlab char gear [--character C]` | A header naming Level, Class, Race and Spec (or "not recorded"), then the recorded gear, slot by slot, with item levels, quality and the averages the client gave. A record without gear exits 1. | No |
 | `wowlab char binds [--character C]` | What each key does: the bindings files and the recorded keys, the action slot each key presses and what it holds, where files and record disagree, and filled slots no key reaches. | No |
 | `wowlab char macros [--character C]` | Account and character macros, the slots each may sit at (always "unconfirmed") with the keys that reach them, and what `macros check` finds. | No |
+| `wowlab char model [--character C] [--no-held] [--out PATH]` | *Not in a release yet.* One character as a 3D model: a `.glb` file and its PNG textures in wowlab's data folder, in a folder per realm, replaced by each run. The first run for a game version downloads the game tables it needs. Weapons, shields and off-hand items are drawn sheathed, placement approximate (not yet confirmed); `--no-held` leaves them out. See [Your character as a 3D model](Lab-Addon-and-Characters#your-character-as-a-3d-model). | Own data |
 
 See [Lab-Addon and Characters](Lab-Addon-and-Characters).
+
+## The crew book
+
+*Not in a release yet.* The players you grouped with, kept by the lab-addon once you turn the book on in game with `/wowlab crew on`. See [The crew book](Lab-Addon-and-Characters#the-crew-book).
+
+| Command | What it does | Changes your install? |
+|---|---|---|
+| `wowlab crew list [--rated good\|bad\|any] [--noted] [--search TEXT] [--sort last\|met\|name]` | The players, one line each, newest group first. Syncs wowlab's crew database first and answers from it, so players the game's list has dropped are still there. | Own data |
+| `wowlab crew show NAME-REALM` | Everything kept about one player, and whether the game's list still has them. Syncs first, like `crew list`. | Own data |
+| `wowlab crew sync [--adopt]` | Copy what is new in the crew book into wowlab's crew database. Asks first when the book is not the one the database knows, or wowlab put `WowLab.lua` back since the last sync. | Own data |
+| `wowlab crew rate NAME-REALM good\|bad\|none` | Rate a player, or take the rating away. | **Via gate** |
+| `wowlab crew note NAME-REALM TEXT` | Write your note about a player (at most 200 bytes), or take it away with empty text. | **Via gate** |
+| `wowlab crew forget [NAME-REALM] [--all]` | Remove a player, or every player, from `WowLab.lua`, the game's `WowLab.lua.bak` and wowlab's crew database. Snapshots, exported archives and your system's backups keep theirs; the plan says so. | **Via gate** |
 
 ## Customization looks
 

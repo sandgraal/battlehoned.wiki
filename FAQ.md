@@ -52,6 +52,12 @@ Not from wowlab. The customization sandbox is data only: it explores options, ch
 
 Never. There are no accounts, no server and no telemetry. wowlab makes a network request only when you ask for public game data from wago.tools: `wowlab doctor --check-builds`, `wowlab db2`, `wowlab looks` and `wowlab names fetch`. Plain `wowlab doctor` makes none. A dressing-room link opens in your own browser, and only when you click it.
 
+On the development branch (not in a release yet), the first `wowlab char model` for a game version also downloads the tables it needs. The full list: [What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine).
+
+## Does the lab-addon keep other players' names?
+
+Only if you turn its crew book on in game with `/wowlab crew on`; it is off until then, and it sends nothing anywhere. On the development branch; not in a release yet. See [The crew book](Lab-Addon-and-Characters#the-crew-book).
+
 ## Where is my data?
 
 In your user data folder, never inside your install: `~/Library/Application Support/wowlab/` on macOS, `~/.local/share/wowlab/` on Linux, `%LOCALAPPDATA%\wowlab\wowlab\` on Windows. `wowlab doctor` prints the snapshot store's exact path. See [Getting Started](Getting-Started#where-wowlab-keeps-its-own-data).
@@ -59,6 +65,8 @@ In your user data folder, never inside your install: `~/Library/Application Supp
 ## Can I share a snapshot, log or crash report to ask for help?
 
 Be careful. Snapshots contain your settings and addon data, combat logs contain other players' names, and crash reports contain your character name, GUID, BattleTag and guild roster. Don't post any of them publicly. For a bug report, paste the output of `wowlab doctor --redact` instead.
+
+With the crew book on, `WowLab.lua`, its `.bak`, your snapshots and `wowlab crew` output also hold the names and notes of the players you grouped with: attach none of them. See [Reporting a bug](Getting-Started#reporting-a-bug).
 
 ## Is there an installer or a hosted version?
 

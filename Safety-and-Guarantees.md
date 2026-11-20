@@ -17,7 +17,7 @@ These are hard rules in the code, checked by tests on every change. A violation 
 
 ## What the write gate does
 
-Every change wowlab makes to your install (`snap restore`, `undo`, `profile apply`, `sv merge`, `addon install`, `addon remove`) follows the same path:
+Ten commands can change your install: `snap restore`, `undo`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate` and `crew note` (the last three are on the development branch; not in a release yet). Every one follows the same path:
 
 1. **Plan.** It works out exactly which files would be written or deleted and shows you.
 2. **Ask.** You confirm (or you passed `--yes`). `--dry-run` stops here.
@@ -48,12 +48,25 @@ wowlab only changes what the game itself treats as your settings and your saved 
 
 ## Privacy
 
-- **The lab-addon never records names.** No character name, realm, GUID, guild, chat, text you typed, or Battle.net identity, and no wall-clock time. Every unit is recorded as `"player"`. A crafted item's link can embed the crafter's player id; wowlab blanks that before storing.
+- **The lab-addon never records names**, outside the crew book. No character name, realm, GUID, guild, chat, text you typed, or Battle.net identity, and no wall-clock time. Every unit is recorded as `"player"`. A crafted item's link can embed the crafter's player id; wowlab blanks that before storing.
+- **The crew book is off until you turn it on** (on the development branch; not in a release yet). Once on, it keeps the names, realms and guilds of the players in your party or raid, including your own side in a battleground or arena (never your opponents), with your own ratings and notes, in your game folder's `WowLab.lua`, in wowlab's snapshots and in wowlab's own crew database on this computer. It reads no GUID and sends nothing. `wowlab crew forget` removes a player, and says what it cannot reach: older snapshots until you remove them, exported archives and your system's backups. See [The crew book](Lab-Addon-and-Characters#the-crew-book).
 - **Test fixtures are scrubbed.** Real captures are used to test the parsers, but only after a byte-level scrub tool replaces account folders, character names, GUIDs and timestamps. The repository is public, so an unscrubbed capture would be a leak, and the process is built around not leaking one.
 - **Client crash reports are never captured.** The Forever client writes them into the flavor folder's `Errors/` folder, and they contain the character name, GUID, BattleTag and guild roster. Do not paste one into an issue or a chat.
-- **Nothing is uploaded.** There is no telemetry and no account. wowlab makes a network request only when you ask for public game data from wago.tools (`wowlab doctor --check-builds`, `wowlab db2`, `wowlab looks`, `wowlab names fetch`), and sends nothing from your install. Plain `wowlab doctor` makes none.
+- **Nothing is uploaded.** There is no telemetry and no account. What does leave your machine is listed once, [below](#what-leaves-your-machine).
 - **Your store stays yours.** `wowlab doctor` and `wowlab snap verify` say when other accounts on this computer can read the snapshot store; wowlab makes it private the next time it writes there. A `snap export` file, and the files it unpacks to, can be read by your account only (on macOS and Linux).
 - **Bug reports without your names.** `wowlab doctor --redact` replaces character, realm and account names, BattleTags, GUIDs, email addresses, your login and your home folder with placeholders.
+
+## What leaves your machine
+
+The same list the README carries:
+
+**What leaves your machine. Nothing is uploaded: these three are wowlab's only network traffic, and no other command makes a request.**
+
+- `wowlab doctor --check-builds` downloads the public list of game versions from wago.tools, a community-run public site of game data, and looks for your installed versions in it; nothing from your install is sent. Without `--check-builds`, `doctor` makes no network request.
+- `wowlab db2` and `wowlab looks` download public game data from wago.tools: its list of game versions, and tables for one version at a time. A table request names that version: your installed one, or the one you give with `--build`. `wowlab names fetch` downloads the tables that name races, classes, specs and professions the same way, for each version you have installed, and only the ones not already downloaded. `wowlab char model` downloads the tables it needs for your installed version, once.
+- A dressing-room link opens in your own browser, and only when you click it, carrying your character's race, body type, class, level and equipped item and bonus ids to that site: public game ids only, never a name. wowlab itself makes no request to it.
+
+`wowlab char model` is on the development branch; not in a release yet.
 
 ## Why a change made while the game is running is refused
 

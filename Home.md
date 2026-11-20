@@ -29,7 +29,7 @@ uvx --python 3.12 wowlab ui
 To install it: `uv tool install --python 3.12 wowlab`. If you would rather not use a terminal, the [release page](https://github.com/sandgraal/wowlab/releases/latest) also has a Mac app (Apple silicon) and a Windows app, which nobody has yet tried on a real Windows install. Every way to install, and how to check a download, is in [Getting Started](Getting-Started#install).
 
 > [!IMPORTANT]
-> **Local only.** wowlab has no accounts, no server and no uploads. It makes a network request only when you ask for public game data from [wago.tools](https://wago.tools): `wowlab doctor --check-builds`, `wowlab db2`, `wowlab looks` and `wowlab names fetch`. Plain `wowlab doctor` makes none. A link you click in `wowlab ui` opens in your own browser; wowlab itself does not request it. Everything it saves lives in your user data folder, never inside your game install.
+> **Local only.** wowlab has no accounts, no server and no uploads. It makes a network request only when you ask for public game data from [wago.tools](https://wago.tools): `wowlab doctor --check-builds`, `wowlab db2`, `wowlab looks`, `wowlab names fetch`, and the first `wowlab char model` for a game version (not in a release yet). Plain `wowlab doctor` makes none. A link you click in `wowlab ui` opens in your own browser; wowlab itself does not request it. Everything it saves lives in your user data folder, never inside your game install.
 
 ## What you can do today
 
@@ -53,6 +53,8 @@ To install it: `uv tool install --python 3.12 wowlab`. If you would rather not u
 | Copy one addon's settings between characters without clobbering the rest | `wowlab sv merge` | [SavedVariables and Merging](SavedVariables-and-Merging) |
 | See what my character looks like to the addon: gear, talents, currencies, professions, spellbook, action bars, key bindings | `wowlab addon install lab`, then `wowlab char show` | [Lab-Addon and Characters](Lab-Addon-and-Characters) |
 | See my character's gear, what each key does, and where each macro may sit, in text or in the browser | `wowlab char gear` · `wowlab char binds` · `wowlab char macros` · `wowlab ui` | [Lab-Addon and Characters](Lab-Addon-and-Characters#gear-keys-and-macros) |
+| Draw my character as a 3D model, in its gear (not in a release yet) | `wowlab char model` | [Lab-Addon and Characters](Lab-Addon-and-Characters#your-character-as-a-3d-model) |
+| Remember the players I grouped with, rate them and keep a note (off until I turn it on; not in a release yet) | `/wowlab crew on` in game · `wowlab crew list` · the Crew tab in `wowlab ui` | [Lab-Addon and Characters](Lab-Addon-and-Characters#the-crew-book) |
 | Browse every race's customization options and keep a library of looks | `wowlab looks …` | [Customization Looks](Customization-Looks) |
 | Show race, class, spec and profession names instead of numbers | `wowlab names fetch` | [Game Data](Game-Data#names-for-races-classes-specs-and-professions) |
 | Look up any game table for my exact build | `wowlab db2 …` | [Game Data](Game-Data) |
@@ -76,6 +78,7 @@ wowlab grows one step at a time, and the owner picks each step after the last on
 
 - **v0.3.0 is the current release** (November 2026): on PyPI as `wowlab`, as a wheel on the [release page](https://github.com/sandgraal/wowlab/releases/latest), and as a Mac app and a Windows app. It brought the new look of `wowlab ui` with its five sections (Characters, Backups, Addons, Keybinds, Advanced), a page for each character, `wowlab names fetch`, characters kept in a backup (`wowlab char kept`), and saved-data files with an empty slot in a list read correctly.
 - **v0.2.1** brought every character in one place, Take a backup now, the patch-day check, `wowlab char history`, `snap export` and `snap import`, the apps, and a `doctor` that stays offline unless you ask.
+- **On the development branch, not in a release yet:** `wowlab char model` (your character as a 3D model), the crew book (`/wowlab crew` in game, `wowlab crew` and the Crew tab in `wowlab ui`), and `wowlab snap rm`. Run wowlab [from source](Getting-Started#from-source) to use them before the next release. The 3D character model step is done; the crew book is built and waits for the owner's check in game; the next step is the PvP book.
 - **Installed v0.1.0 (`wowlab-core`)?** Run `uv tool uninstall wowlab-core` first, then install `wowlab`.
 
 It is developed on macOS. Windows and Linux are untested: CI runs the test suite there, but nobody has yet run the first run on a real Windows install, and there is no native Linux client. See the **[Roadmap](Roadmap)** for what is next.

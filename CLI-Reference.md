@@ -84,17 +84,17 @@ Usage: `wowlab ui [OPTIONS]`
 
 Open the local UI in your browser and serve it until Ctrl-C.
 
-Reading never changes anything. Seven commands can change game files; each shows a plan and runs only when you confirm, after a snapshot.
+Reading never changes anything. Ten commands can change game files; each shows a plan and runs only when you confirm, after a snapshot.
 
 The server listens on 127.0.0.1 only, at a port the system picks, and answers only requests that carry its link's random key, or the session your browser got from that link. The link, a reload and a second tab keep working until you stop wowlab ui; a new wowlab ui makes a new link, and the old one stops working. The page has five sections. Characters lists every character and shows one as the lab-addon last saved it. Backups shows your backups and takes one. Addons lists the addons the game may skip. Keybinds shows a character's key bindings and macros. Advanced holds Explorer (the whole install's files, each with whether wowlab may edit it, and what a picked file is and who writes it), Gaps (the paths the file map does not describe), Commands (this wowlab's commands, run with --json) and Looks (the page that `wowlab looks page` writes).
 
-On the Commands tab, a command that asks first (--yes) runs as a plan that changes nothing, and runs for real only when you press Confirm under it. snap gc and doctor change only wowlab's own store. The seven that change game files are snap restore, undo, profile apply, sv merge, macros fix, addon install and addon remove, and `wowlab undo` reverses any of the seven. undo, sv merge and macros fix refuse when something changed after the plan; the others apply what is there when you confirm. ui itself, log tail --follow, looks page --out, casc cat --out and snap export are not offered, so casc cat writes only to its default place. If no browser opens, the URL is printed once on stdout.
+On the Commands tab, a command that asks first (--yes) runs as a plan that changes nothing, and runs for real only when you press Confirm under it. snap gc and doctor change only wowlab's own store. The seven that change game files are snap restore, undo, profile apply, sv merge, macros fix, addon install and addon remove, and `wowlab undo` reverses any of the seven. undo, sv merge and macros fix refuse when something changed after the plan; the others apply what is there when you confirm. ui itself, log tail --follow, looks page --out, casc cat --out, char model --out, snap export and snap rm are not offered, so casc cat and char model write only to their default places. If no browser opens, the URL is printed once on stdout.
 
 ### wowlab undo
 
 Usage: `wowlab undo [OPTIONS]`
 
-Undo the most recent change wowlab made to your game files: a `snap restore`, `profile apply`, `sv merge`, `macros fix`, `addon install` or `addon remove`, or an earlier undo. It shows the plan and asks first, then puts your files back as they were before that change, from the snapshot taken before it; files it added are deleted.
+Undo the most recent change wowlab made to your game files: a `snap restore`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate` or `crew note`, or an earlier undo. It shows the plan and asks first, then puts your files back as they were before that change, from the snapshot taken before it; files it added are deleted.
 
 Undo steps back one change only. An undo is itself a change, so running `wowlab undo` a second time redoes what the first one undid. To go further back, pick an older snapshot with `snap list` and put it back with `snap restore`.
 
@@ -148,7 +148,7 @@ Usage: `wowlab addon remove [OPTIONS] {NAME}`
 
 Delete the lab-addon's files from the flavor's Interface/AddOns/WowLab/, through the write gate: the client must be closed, a pre-write snapshot is taken first, and `wowlab undo` puts them back. A file the gate will not delete refuses the whole removal (exit 3).
 
-Its SavedVariables (WowLab.lua and WowLab.lua.bak under WTF/, holding WowLabDB and each character's WowLabCharDB) are never touched: they are the captures. The folder stays; the gate deletes files, not folders.
+Its SavedVariables (WowLab.lua and WowLab.lua.bak under WTF/, holding WowLabDB, the crew book if you turned it on, and each character's WowLabCharDB) are never touched: they are the captures. `wowlab crew forget --all` empties the crew book. The folder stays; the gate deletes files, not folders.
 
 **Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
 
@@ -274,7 +274,7 @@ Say where one of the game's files stands in this game version: local (on this co
 
 ## wowlab char
 
-Characters as the lab-addon recorded them in WowLab.lua (read only).
+Characters as the lab-addon recorded them in WowLab.lua, and a 3D model of one. Nothing in the game folder changes: a model goes into wowlab's own data folder.
 
 ### wowlab char binds
 
@@ -379,6 +379,25 @@ The macros of the account and one character's macros-cache.txt, each with the ac
 | `--json` | flag | off | Print JSON instead of text. |
 | `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
 
+### wowlab char model
+
+Usage: `wowlab char model [OPTIONS]`
+
+Draw one character as a 3D model (a .glb file, glTF) from what the lab-addon recorded and the game's own files on this computer: its body, its look from the barber shop, and its gear, with weapons and shields drawn sheathed on the back or hip. Without --character, the character whose WowLab.lua was written last. The model and its textures (PNG) go into wowlab's data folder, never into the game folder; a re-run replaces them. The first run for a game version downloads the game tables it needs from wago.tools; wowlab never downloads a game file. A character whose body model is not on this computer exits 1.
+
+**`--json` output:** `CharModelReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--out` | text | none | Where to write the .glb instead, inside the same casc/\<product\>-\<version\>/ folder (a relative path is taken inside it) but outside its files/ and characters/ folders; its PNGs go beside it. Never over another file. Default: characters/\<account\>/\<realm\>/\<character\>.glb in that folder, under wowlab's data folder, replaced by each run. |
+| `--no-held` | flag | off | Leave weapons, shields and off-hand items out instead of drawing them sheathed on the back or hip. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
+
 ### wowlab char show
 
 Usage: `wowlab char show [OPTIONS]`
@@ -390,6 +409,146 @@ What the lab-addon recorded for one character, from its WowLab.lua. Without --ch
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+## wowlab crew
+
+The lab-addon's crew book: the players you grouped with, as of your last logout or /reload. It is off until you turn it on in game with /wowlab crew on. The crew book keeps, for each player in your party or raid, including your own side in a battleground or arena (never your opponents), their name, realm, guild, class, level and role, when you first and last grouped, how many times and in which instance, and your own rating and note. It keeps them in WowLab.lua (and probably the game's backup of it, WowLab.lua.bak) in this game account's SavedVariables folder, in wowlab's snapshots of it, and in wowlab's own crew database on this computer, which keeps them after the game's list drops them. Nothing is sent anywhere. The book knows names, not people: a player who renames or moves realm appears as a new entry, and someone else may later take a name you rated.
+
+### wowlab crew forget
+
+Usage: `wowlab crew forget [OPTIONS] [NAME-REALM]`
+
+Remove a player (or every player, with --all) from the crew book: from WowLab.lua and from the game's backup of it, WowLab.lua.bak, so the name is in neither file afterwards. Whether the book is on, and when it was started, stay as they are.
+
+Shows the plan and asks first, then writes through the write gate: the game must be closed, a snapshot is taken first, and `wowlab undo` brings the player back. That snapshot and the earlier ones still hold the player until you remove them with snap rm and run snap gc; archives made with snap export keep theirs.
+
+**Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
+
+**`--json` output:** `CrewEditReport`.
+
+| Argument | Type | Default | Help |
+|---|---|---|---|
+| `NAME-REALM` | text | none | The player as crew list shows them. Case, spaces and apostrophes are ignored when no stored name matches exactly; with several matches nothing is changed. |
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--all` | flag | off | Forget every player; the book stays on or off as it is. |
+| `--expect` | text | none | Write only if the files are still as an earlier run's --json read them and the change would write the same bytes (its target\_sha256, written\_sha256, backup\_sha256, backup\_written\_sha256, joined by ':'): else refused, exit 3, nothing written. For a plan shown by one run and confirmed by another. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--yes`, `-y` | flag | off | Do not ask before changing files. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab crew list
+
+Usage: `wowlab crew list [OPTIONS]`
+
+The players the crew book keeps, one line each, newest group first, as of your last logout or /reload. Nothing is changed.
+
+**`--json` output:** `CrewReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--rated` | one of `good`, `bad`, `any` | none | Only players you rated good, bad, or either (any). |
+| `--noted` | flag | off | Only players you wrote a note about. |
+| `--search` | text | none | Only players whose name, realm, guild or note holds this text (case, spaces and apostrophes ignored). |
+| `--sort` | one of `last`, `met`, `name` | `last` | last: newest group first (the default); met: most groups first; name: by name. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
+
+### wowlab crew note
+
+Usage: `wowlab crew note [OPTIONS] {NAME-REALM} {TEXT}`
+
+Write your note about a player in the crew book, or take it away with empty text: the same change /wowlab crew note makes in game. A note over 200 bytes, or holding a control character or \|, is refused rather than cut. Nothing else in the file changes.
+
+Shows the plan and asks first, then writes through the write gate: the game must be closed, a snapshot is taken first, and `wowlab undo` puts the old note back.
+
+**Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
+
+**`--json` output:** `CrewEditReport`.
+
+| Argument | Type | Default | Help |
+|---|---|---|---|
+| `NAME-REALM` | text | required | The player as crew list shows them. Case, spaces and apostrophes are ignored when no stored name matches exactly; with several matches nothing is changed. |
+| `TEXT` | text | required | At most 200 bytes after trimming spaces, with no control character and no \|. Empty text takes the note away. |
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--expect` | text | none | Write only if the files are still as an earlier run's --json read them and the change would write the same bytes (its target\_sha256, written\_sha256, joined by ':'): else refused, exit 3, nothing written. For a plan shown by one run and confirmed by another. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--yes`, `-y` | flag | off | Do not ask before changing files. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab crew rate
+
+Usage: `wowlab crew rate [OPTIONS] {NAME-REALM} {RATING}`
+
+Rate a player in the crew book good or bad, or take the rating away with none: the same change /wowlab crew good, bad and clear make in game. Nothing else in the file changes.
+
+Shows the plan and asks first, then writes through the write gate: the game must be closed, a snapshot is taken first, and `wowlab undo` puts the old rating back.
+
+**Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
+
+**`--json` output:** `CrewEditReport`.
+
+| Argument | Type | Default | Help |
+|---|---|---|---|
+| `NAME-REALM` | text | required | The player as crew list shows them. Case, spaces and apostrophes are ignored when no stored name matches exactly; with several matches nothing is changed. |
+| `RATING` | text | required | good, bad, or none to take the rating away. |
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--expect` | text | none | Write only if the files are still as an earlier run's --json read them and the change would write the same bytes (its target\_sha256, written\_sha256, joined by ':'): else refused, exit 3, nothing written. For a plan shown by one run and confirmed by another. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--yes`, `-y` | flag | off | Do not ask before changing files. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab crew show
+
+Usage: `wowlab crew show [OPTIONS] {NAME-REALM}`
+
+Everything the crew book keeps about one player, as of your last logout or /reload. Nothing is changed.
+
+**`--json` output:** `CrewShowReport`.
+
+| Argument | Type | Default | Help |
+|---|---|---|---|
+| `NAME-REALM` | text | required | The player as crew list shows them. Case, spaces and apostrophes are ignored when no stored name matches exactly. |
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
+
+### wowlab crew sync
+
+Usage: `wowlab crew sync [OPTIONS]`
+
+Copy what is new in the crew book (WowLab.lua, as of your last logout or /reload) into wowlab's own crew database, which keeps every player for good, even once the game's list has dropped them. Nothing in the game folder is changed. crew list and crew show do this first.
+
+When the book is not the one the database was filled from, or wowlab put WowLab.lua back since the last sync (a snapshot restore, an undo or a merge), the sync shows what it would change and asks first (type y to sync), and it never lowers a count.
+
+**`--json` output:** `CrewSyncReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--adopt` | flag | off | First make this game account's crew database, kept for a flavor folder since renamed or for another install folder, this install's. It is moved, never merged with another. |
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
 | `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
@@ -906,7 +1065,7 @@ Files added, removed and changed from A to B; for SavedVariables that parse, whi
 
 Usage: `wowlab snap export [OPTIONS] {ID} {FILE}`
 
-Write one snapshot, with every file it holds, into a single new FILE that `wowlab snap import` reads on another computer. Reads the store only and opens nothing in a game install; FILE inside an install is refused.
+Write one snapshot, with every file it holds, into a single new FILE that `wowlab snap import` reads on another computer. Reads the store only and opens nothing in a game install; FILE inside an install is refused. When a file in it holds the crew book, says so and how many players it keeps.
 
 **`--json` output:** `snaparchive.ExportReport`.
 
@@ -923,7 +1082,7 @@ Write one snapshot, with every file it holds, into a single new FILE that `wowla
 
 Usage: `wowlab snap gc [OPTIONS]`
 
-Remove stored objects that nothing keeps, once they are older than an hour (in case a snapshot is being written). Kept: every object a snapshot refers to, and what each committed write left in a character's WowLab.lua (the lab-addon's per-character file, in any install), which the SavedVariables loader check of `sv merge` compares from. Anything else a write left, such as what a `snap restore` or profile apply wrote from a snapshot since deleted, is collected. Holds the store lock for the whole run, so no transaction or `snap create` runs meanwhile.
+Remove stored objects that nothing keeps, once they are older than an hour (in case a snapshot is being written); it says how many younger ones it kept, which a run after that hour removes. Kept: every object a snapshot refers to, and what each committed write left in a character's WowLab.lua (the lab-addon's per-character file, in any install), which the SavedVariables loader check of `sv merge` compares from. Anything else a write left, such as what a `snap restore` or profile apply wrote from a snapshot since deleted, is collected. Holds the store lock for the whole run, so no transaction or `snap create` runs meanwhile.
 
 **Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
 
@@ -992,6 +1151,27 @@ When a beta launches, the game's folder gets a new name: restore into the new fo
 | `--into-flavor` | text | none | Restore into this flavor folder of the install instead of the one the snapshot was taken of. When a beta launches, the game's folder gets a new name (you do not rename it): name the new folder here. |
 | `--into-root` | path | none | Restore into the install at PATH (the folder that holds .build.info) instead of the one the snapshot was taken in, such as a reinstall in another folder or a second install on this machine. Into the flavor folder of the same name unless --into-flavor names one. |
 | `--map-account` | text, repeatable | none | With --into-flavor or --into-root: put the snapshot's account folder SOURCE into the target's account folder TARGET (folder names under WTF/Account/); repeat for each. Needed unless each side has exactly one account folder. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab snap rm
+
+Usage: `wowlab snap rm [OPTIONS] {ID}...`
+
+Remove snapshots from wowlab's snapshot folder. Shows the plan and asks first. Every ID must name a snapshot, or nothing is removed. Nothing in your game folder is touched. A snapshot wowlab took just before one of your changes is refused unless you add --break-undo: the files can then no longer be put back as they were before that change, and for your most recent change `wowlab undo` can no longer reverse it. A damaged snapshot, whose record cannot be read, is removed only when you give its full id and add --break-undo. The files a snapshot holds stay in the store until `wowlab snap gc` removes the ones no other snapshot needs. Holds the store lock for the whole run.
+
+**Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
+
+**`--json` output:** `SnapRmReport`.
+
+| Argument | Type | Default | Help |
+|---|---|---|---|
+| `ID` | text, repeatable | required | The snapshots to remove: each a snapshot id or a unique start or end of one, as snap list shows them (latest, latest-user and ~N work too). |
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--break-undo` | flag | off | Remove a snapshot even when it is the copy wowlab took just before one of your changes. The files can then no longer be put back as they were before that change; for your most recent change, `wowlab undo` can no longer reverse it. Also needed to remove a damaged snapshot, named by its full id. |
+| `--dry-run` | flag | off | Only show what would be removed. |
+| `--yes`, `-y` | flag | off | Do not ask before changing files. |
 | `--json` | flag | off | Print JSON instead of text. |
 
 ### wowlab snap show

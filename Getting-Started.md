@@ -113,6 +113,7 @@ The offer comes back on every run until the store holds a snapshot of this insta
 - **Each game version**: its product and version. When the version is unknown it says why in words: the folder names no product, `.build.info` has no row for it (usually a folder a beta left behind, or a game version you uninstalled), or the row has no version. wowlab still reads that folder's settings and addons; lookups that need the version cannot run.
 - **Names**: when race, class, spec and profession names are not downloaded yet, the `wowlab names fetch` command that gets them.
 - **The lab-addon**: whether it is installed and made for this game version. When the version is unknown, it says the install has to wait until the version is known, instead of offering one.
+- **The crew book**, for each account folder that has one: on, with how many players it keeps, or off, with how many it still keeps, or why it could not be read. Never a name or a note. (On the development branch; not in a release yet.)
 - **Server sync**: your `synchronizeBindings`, `synchronizeMacros` and `synchronizeConfig` settings. When those are on, the server can replace your local keybinds, macros or settings at login.
 - **The game**: running or not.
 - **Which wowlab is running**: its version, how it was installed and where it runs from, and a line when the current folder is a different wowlab checkout.
@@ -126,6 +127,8 @@ Standing notes (what the figures mean, what wowlab cannot tell) are behind `--no
 `wowlab doctor --redact` prints a report safe to paste into an issue. Character, realm and account names, BattleTags, GUIDs, email addresses, your login and computer names, your home folder and journal labels become placeholders such as `<CHARACTER>`, `<REALM>`, `<ACCOUNT>` and `<HOME>`. Your login is replaced inside paths, including `file://` addresses and Windows drive paths, and not in ordinary words. Add `--redact-name NAME` (repeatable) for another name, such as your guild's; it implies `--redact`. `--json` works too and keeps the same shape.
 
 A redacted run skips the first run: no snapshot is offered, and `--yes` or `--flavor` with `--redact` is a usage error (exit 2).
+
+Paste no other output, and attach no file from your `WTF/` folder: those carry your account name, your characters' names and your home folder. If you turned the lab-addon's [crew book](Lab-Addon-and-Characters#the-crew-book) on, they also carry the names, realms and guilds of the players you grouped with, and your ratings and notes about them: never paste `wowlab crew` output, and never attach `WowLab.lua`, `WowLab.lua.bak`, a snapshot or an exported archive. Describe the problem in words, and write any name or path as a placeholder (`<CHARACTER>`, `<REALM>`, `<ACCOUNT>`, `<HOME>`).
 
 ## Your first five minutes
 
@@ -143,7 +146,7 @@ wowlab addons check            # which addons load on this game version
 ## Things worth knowing up front
 
 - **Close the game before anything that writes.** The write gate refuses while the game is running. The game rewrites its settings and SavedVariables files when you log out or `/reload`, so an outside edit made while the game runs is lost.
-- **Only six commands change your install:** `snap restore`, `undo`, `profile apply`, `sv merge`, `addon install` and `addon remove`. Every one goes through the write gate, shows a plan and asks first unless you pass `--yes` (most also take `--dry-run`). In [`wowlab ui`](Browser-View#running-commands-from-the-page) they run first as a plan and change files only when you press Confirm. Everything else reads, or writes only to wowlab's own data folder. See the [Command Reference](Command-Reference).
+- **Only ten commands change your install:** `snap restore`, `undo`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, and `crew forget`, `crew rate` and `crew note` (those three on the development branch; not in a release yet). Every one goes through the write gate, shows a plan and asks first unless you pass `--yes` (most also take `--dry-run`). In [`wowlab ui`](Browser-View#running-commands-from-the-page) they run first as a plan and change files only when you press Confirm. Everything else reads, or writes only to wowlab's own data folder. See the [Command Reference](Command-Reference).
 - **Answers first.** Commands such as `doctor`, `char gear`, `char binds`, `char macros`, `macros check` and `binds coach` print their answer, then one line counting the standing notes. `--notes` prints the notes.
 - **Everything has `--json`.** Every command that reports something can print machine-readable JSON instead. When a `--json` run ends in an error, it still prints one JSON object with `kind`, `message`, `exit_code` and `notes`.
 - **Exit codes:** `0` ok, `1` error (and `explain` of a path that matches nothing), `2` usage, `3` refused by the write gate. A command piped into `head` exits with its own status, with no broken-pipe message.
@@ -168,6 +171,8 @@ In your platform's user data folder (`~/Library/Application Support/wowlab/` on 
 | game-table cache | tables downloaded from wago.tools, the name tables included, one copy per exact game version |
 | saved looks | your customization looks, as JSON |
 | generated pages | the local HTML page from `wowlab looks page` (the Looks tab in `wowlab ui` writes the same page) |
+| `casc/` | game files extracted with `wowlab casc cat`, and the 3D models `wowlab char model` writes, one folder per game version (`char model`: on the development branch; not in a release yet) |
+| `crew/` | wowlab's own crew database, one file per crew book, made by the first `wowlab crew sync`, `crew list` or `crew show` (on the development branch; not in a release yet) |
 
 ## Next
 

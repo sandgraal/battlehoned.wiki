@@ -41,7 +41,7 @@ For the character you log in on, the addon writes one table (`WowLabCharDB`, per
 
 `spellbook`, `actionbars` and `bindings` are read only out of combat. If combat blocks a read, the addon keeps what it read earlier in the session and reads again once combat ends. Where the client can say that a value is secret, that value is dropped and counted, never stored.
 
-**Never recorded:** any name (character, realm, guild), GUID, chat, text you typed, Battle.net identity, or wall-clock time. Every unit is recorded as `"player"`.
+**Never recorded:** any name (character, realm, guild), GUID, chat, text you typed, Battle.net identity, or wall-clock time. Every unit is recorded as `"player"`. The one exception is the [crew book](#the-crew-book), which is off until you turn it on.
 
 **Honest gaps.** Some sections can be `absent`, always with a reason, and the reason is what `char show` prints:
 
@@ -57,6 +57,8 @@ For the character you log in on, the addon writes one table (`WowLabCharDB`, per
 | `/wowlab skip <section>` | Switches one section off at once. `/reload` or log out to save the switch. |
 | `/wowlab unskip <section>` | Switches it back on from the next `/reload` or login. |
 | `/wowlab skip` | Lists the sections switched off, then every valid section key. |
+
+The crew book has its own commands, `/wowlab crew …`: see [The crew book](#the-crew-book).
 
 The section keys are `gear`, `spec`, `talents.class`, `talents.legacy`, `customization`, `collections.mounts`, `collections.toys`, `collections.pets`, `collections.appearances`, `currencies`, `professions`, `spellbook`, `actionbars`, `bindings` and `identity`. A switched-off section is recorded as absent with the reason "switched off by the owner".
 
@@ -128,6 +130,91 @@ Three more commands read the same record, each for one character (`--character`,
 - `wowlab char macros` lists the account's and the character's macros, each with the action slots it may sit at and the keys that reach them, then what `wowlab macros check` finds in it. A macro slot keeps a number only, and which macro that number names is not confirmed, so a slot is only ever "may sit at slot n (unconfirmed)". It exits 0 even without a record. The rule is in `wowlab_core.macroplace`.
 
 Related: `wowlab looks import-char` turns the recorded barber-shop choices into a saved look ([Customization Looks](Customization-Looks)), and `wowlab sv merge` uses the addon's load counter as a safety check ([SavedVariables and Merging](SavedVariables-and-Merging#the-loader-check)).
+
+### Your character as a 3D model
+
+> On the development branch; not in a release yet.
+
+```bash
+wowlab char model                         # the character whose WowLab.lua was written last
+wowlab char model --character NAME        # or pick one
+wowlab char model --no-held               # leave weapons, shields and off-hand items out
+```
+
+`char model` draws one character as a 3D model from what the lab-addon recorded and the game's own files on this computer: its body, its look and its gear. It writes a `.glb` file (glTF, which any glTF viewer opens) and its textures beside it as PNG files (body, hair, eyes) into wowlab's data folder, never your game folder, in a folder per realm: `casc/<product>-<version>/characters/<account>/<realm>/<character>.glb`. A re-run replaces them.
+
+- **The first run for a game version downloads the game tables it needs** from wago.tools, once. wowlab never downloads a game file: a part whose file is not on this computer is left out and listed, and a character whose body model is not on this computer exits 1.
+- **Weapons, shields and off-hand items are drawn sheathed**, on the back or hip, and the output says their placement is approximate (not yet confirmed). `--no-held` leaves them out.
+- **The look is a stand-in** (each option's first choice) until the lab-addon has a barber-shop record of this character: open the barber shop once with the lab-addon on, then log out or `/reload`. A record made for another race or body type is not used either. The output says when the look is a stand-in.
+- **The model is in its rest pose**, the pose the game's model file stores, not the stance the character takes in game.
+- **It is not a picture of how the character looks in game**: how the body texture's layers are painted and blended is not confirmed.
+
+## The crew book
+
+> On the development branch; not in a release yet.
+
+The crew book is the lab-addon's list of the players you group with. **It is off until you turn it on**, in game, with `/wowlab crew on`, and it is the only part of the lab-addon that ever reads another player's name. `wowlab crew --help` says what it keeps and where:
+
+> The crew book keeps, for each player in your party or raid, including your own side in a battleground or arena (never your opponents), their name, realm, guild, class, level and role, when you first and last grouped, how many times and in which instance, and your own rating and note. It keeps them in WowLab.lua (and probably the game's backup of it, WowLab.lua.bak) in this game account's SavedVariables folder, in wowlab's snapshots of it, and in wowlab's own crew database on this computer, which keeps them after the game's list drops them. Nothing is sent anywhere.
+
+### In game
+
+| Command | What it does |
+|---|---|
+| `/wowlab crew on` | Turns the book on (starting an empty one the first time) and prints what it keeps. |
+| `/wowlab crew off` | Stops recording. What is stored stays. |
+| `/wowlab crew` | Says whether it is on, how many players it keeps, when it was started, and what this client cannot give it. |
+| `/wowlab crew who` | Prints a line for everyone in your group the book already knows. |
+| `/wowlab crew good`, `bad`, `clear` | Rates a player good or bad, or drops the rating. Give the player as `Name-Realm`, or nothing to use your target when it is another player. A name without a `-` is refused, so a typo never lands on your target. |
+| `/wowlab crew note <text>` | Writes your note about a player (`Name-Realm` first, or your target). Empty text drops the note. |
+
+While it is on, the addon says so once after each login or `/reload`. When a player you rated or noted joins your group, one line in your own chat frame says who, your rating and your note. Nothing is ever sent: no chat message, whisper or addon message. A change is kept at your next logout or `/reload`; a crash loses it.
+
+**Its limits:**
+
+- At most **5,000 players**. When full, it drops the unrated, un-noted player you grouped with longest ago (wowlab's crew database keeps them); rated and noted players are never dropped.
+- **The book knows names, not people.** A player who renames or moves realm appears as a new entry, and someone else may later take a name you rated.
+- **Switching characters mid-group** (to an alt and back while still in the group) counts that group again.
+- **A realm with a space in its name.** A player from such a realm may appear twice, once with the space and once without, and you cannot type their name after `/wowlab crew good`: target them and type the command with nothing after it (not yet confirmed).
+- A note holds at most 200 bytes. There is one book per account folder in each game version folder.
+
+### Reading it with wowlab
+
+```bash
+wowlab crew list                           # every player, newest group first
+wowlab crew list --rated good --sort met   # only the ones you rated good, most groups first
+wowlab crew show Somename-Somerealm        # everything kept about one player
+wowlab crew sync                           # copy what is new into wowlab's crew database
+```
+
+The crew book lives in two places. **The game's list** is in `WowLab.lua`, as of your last logout or `/reload`, and it drops players when it is full. **wowlab's own crew database** is a file in wowlab's data folder on this computer, never in your game folder, and it keeps every player a sync has seen, even once the game's list has dropped them. `crew list` and `crew show` sync first, then answer from the database; `crew show` says when only the database still keeps a player. Neither changes anything in your game folder.
+
+When the book is not the one the database was filled from, or wowlab put `WowLab.lua` back since the last sync (a restore, undo or merge), the sync asks first, and it never lowers a count.
+
+Name a player as `crew list` shows them; case, spaces and apostrophes are ignored when no name matches exactly.
+
+### Changing it with wowlab
+
+```bash
+wowlab crew rate Somename-Somerealm good       # good, bad, or none to drop it
+wowlab crew note Somename-Somerealm "kind healer"
+wowlab crew forget Somename-Somerealm
+wowlab crew forget --all                       # every player; the book stays on or off
+```
+
+These make the same changes as the in-game commands, through the [write gate](Safety-and-Guarantees): game closed, plan shown, snapshot first, and `wowlab undo` puts back what was there.
+
+**What `crew forget` removes:** the player from `WowLab.lua`, from the game's backup of it (`WowLab.lua.bak`), and from wowlab's crew database and its copies. The history only the database held is gone for good. If the name is also in your note about another player, the forget is refused and says which note to change.
+
+**What it does not reach:**
+
+- **Snapshots.** The one taken just before the forget (so `wowlab undo` can bring the player back) and every earlier one hold the player until you remove them with `wowlab snap rm` and run `wowlab snap gc` ([Removing a snapshot](Snapshots-and-Undo#removing-a-snapshot)).
+- **Exported archives** you made with `wowlab snap export`.
+- **Backups your system made** of wowlab's folder (Time Machine, File History, a cloud-synced folder).
+
+### In the browser
+
+In `wowlab ui`, **Characters** has a **Crew** tab with the same list, each player's record, and rate, note and forget through a plan and **Confirm**. See [The Browser View](Browser-View#crew).
 
 ## What real captures showed on Forever
 

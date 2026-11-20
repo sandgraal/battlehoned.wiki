@@ -32,9 +32,9 @@ A first run that explains itself and offers a first snapshot, `wowlab doctor --r
 
 Every command that asks before changing files runs in `wowlab ui` as a plan first, then for real when you press Confirm. The Looks tab, the character's gear, keys and macros (`wowlab char gear`, `char binds`, `char macros`) and the dressing-room link.
 
-### Wave 6, in progress: the data half of a character studio
+### Wave 6: your character in 3D
 
-The lab-addon's record of your character's race, body type and class, and a read-only reader of the game's data archives. Paused on 2026-10-21 for v0.2 and resumed on 2026-11-17, after v0.3.0. On `main` since then: `wowlab casc stat` and `wowlab casc cat` (is one game file on this computer; extract it into wowlab's own data folder), and library pieces no command uses yet, which decode textures, read character models and work out which model, textures and item models draw a character in its gear. Still to come in this wave: the composed body texture, and a command that writes the character as a 3D file. The viewer in the browser view is a later wave.
+The lab-addon's record of your character's race, body type and class; a read-only reader of the game's data archives, with `wowlab casc stat` and `wowlab casc cat` (is one game file on this computer; extract it into wowlab's own data folder); and `wowlab char model`, which draws a character as a 3D file from the game's own files on this computer, its gear included, with weapons and shields drawn sheathed. Done, on `main`; not in a release yet. See [Your character as a 3D model](Lab-Addon-and-Characters#your-character-as-a-3d-model). A viewer in the browser view is a later step.
 
 ### The launch edition
 
@@ -48,9 +48,15 @@ Every character in one place, Take a backup now, the patch-day check, `wowlab ch
 
 `wowlab ui` redrawn around five sections (Characters, Backups, Addons, Keybinds, Advanced), character cards and a page for each character, `wowlab names fetch`, characters kept in a backup (`wowlab char kept`), and no false alarm about the game's own saved files. Released as v0.3.0 on 2026-11-17. See [The Browser View](Browser-View).
 
+### The crew book: built, waiting for the in-game check
+
+The lab-addon's crew book, off until you turn it on: the players you grouped with, your ratings and notes, `wowlab crew`, wowlab's own crew database, the Crew tab in `wowlab ui`, and `wowlab snap rm` so a forgotten player can leave your snapshots too. Built on `main`, not in a release yet; it waits for the owner's check in game. See [The crew book](Lab-Addon-and-Characters#the-crew-book).
+
 ## Next
 
-The owner picks the next step after reviewing the last one, and nothing is built between steps. `wowlab macros fix` (a misplaced `#showtooltip` line moved to the top, through the write gate) is on `main` since 2026-11-17, after an in-game test showed the game keeps a character's macro file edited while it is closed. One thing stays open:
+The next step is the PvP book.
+
+The owner picks each step after reviewing the last one, and nothing is built between steps. `wowlab macros fix` (a misplaced `#showtooltip` line moved to the top, through the write gate) is on `main` since 2026-11-17, after an in-game test showed the game keeps a character's macro file edited while it is closed. One thing stays open:
 
 | Open | Where it stands |
 |---|---|
@@ -65,7 +71,7 @@ The full list of ideas lives in [`docs/LAB_IDEAS.md`](https://github.com/sandgra
 - **Addons:** safe install and update with undo, provenance checks, a Forever-compatibility scan, developer tooling.
 - **Game data and the world:** SQL over the tables, build-to-build change reports, relationship graphs, lore answers with citations.
 - **Live and fun:** event feeds for stream overlays and smart-home triggers, combat-log visualizations, crash forensics.
-- **Social:** remembering good groups. This stores other players' names, so it waits for its own privacy decision (opt-in, local only, never exported).
+- **Social:** remembering good groups is built as the crew book (above).
 
 ## Out of scope, permanently
 

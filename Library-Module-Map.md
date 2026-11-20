@@ -52,6 +52,11 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.dressing` | The address of an outside dressing room for the recorded gear, or the item ids when it cannot build one. It requests nothing. |
 | `wowlab_core.keymap` | What each key does for one character: bindings files, the record's keys and action slots (`wowlab char binds`). `wowlab binds coach` uses its slot rule. |
 | `wowlab_core.macroplace` | Where each macro may sit on the action bars, always unconfirmed (`wowlab char macros`). |
+| `wowlab_core.crewbook` | Reads the lab-addon's crew book from the account's `WowLab.lua`, as data ([The crew book](Lab-Addon-and-Characters#the-crew-book)). |
+| `wowlab_core.crewdb` | wowlab's own crew database under the user data folder, which keeps every player a sync has seen (`wowlab crew sync`, `crew list`, `crew show`, `crew forget`). |
+| `wowlab_core.crewedit` | The bytes of a crew book after a forget, a rating or a note, every other byte kept; the write goes through the write gate (`wowlab crew forget`, `crew rate`, `crew note`). |
+| `wowlab_core.crewcount` | Whether files carry the crew book, and how many players, in counts only: what `snap export` and the plans of `snap restore`, `undo` and `sv merge` say about it. |
+| `wowlab_core.luaquote` | A string as a Lua literal, for the values `sv merge` and the crew book edits put into a SavedVariables file. It runs nothing. |
 
 ## Game data and looks
 
@@ -62,11 +67,13 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.looks` | Customization tables for one build, and looks checked against them ([Customization Looks](Customization-Looks)). |
 | `wowlab_core.lookstore` | Saved looks as JSON under the user data folder. |
 | `wowlab_core.lookspage` | The self-contained HTML page of `wowlab looks page`. |
-| `wowlab_core.blp` | Decodes a game texture (BLP2: DXT1, DXT3, DXT5, palette, BGRA) to RGBA, with its size bounded before anything is allocated. No command uses it yet. |
-| `wowlab_core.png` | Writes RGBA rows as a PNG, in memory. No command uses it yet. |
-| `wowlab_core.m2` | Reads a character model (M2) and its skin files as data: vertices, textures, attachments, sections and batches, each count checked against the file. No command uses it yet. |
-| `wowlab_core.renderplan` | From a character's recorded race, body type, look and gear, works out which model, geosets, textures and item models draw it, and whether each file is on this computer. No command uses it yet. |
-| `wowlab_core.compositor` | Composes a character's body texture from the plan's layers and item pieces, in memory. Its layer order and blend rules follow a community tool and are unconfirmed against the game. No command uses it yet. |
+| `wowlab_core.blp` | Decodes a game texture (BLP2: DXT1, DXT3, DXT5, palette, BGRA) to RGBA, with its size bounded before anything is allocated. `wowlab char model` uses it. |
+| `wowlab_core.png` | Writes RGBA rows as a PNG, in memory. `wowlab char model` uses it. |
+| `wowlab_core.m2` | Reads a character model (M2) and its skin files as data: vertices, textures, attachments, sections and batches, each count checked against the file. `wowlab char model` uses it. |
+| `wowlab_core.renderplan` | From a character's recorded race, body type, look and gear, works out which model, geosets, textures and item models draw it, and whether each file is on this computer. `wowlab char model` uses it. |
+| `wowlab_core.compositor` | Composes a character's body texture from the plan's layers and item pieces, in memory. Its layer order and blend rules follow a community tool and are unconfirmed against the game. |
+| `wowlab_core.charmodel` | Draws a render plan as one 3D scene from the game's own files on this computer: body, look, gear, held items sheathed (`wowlab char model`). It writes nothing itself. |
+| `wowlab_core.gltf` | A scene as glTF binary (`.glb`) bytes, with its PNG textures inside. |
 
 ## The doctor and the command line
 

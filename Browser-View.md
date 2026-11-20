@@ -52,6 +52,16 @@ Click a card to open the character:
 
 The saves come from your backups plus the file in your game folder, so the page fills in as you take backups after you log out or `/reload`. **About this data** lists every save, the files the page read and the commands it ran. The character picker at the top shows names only. The page only reads.
 
+### Crew
+
+> On the development branch; not in a release yet.
+
+The third tab under Characters, after **All characters** and **Character**: the lab-addon's [crew book](Lab-Addon-and-Characters#the-crew-book), the players you grouped with, as of your last logout or `/reload`. When you have never turned the book on, the tab says how to turn it on in game and what it would keep.
+
+- **The list**, with **Find** (part of a name, realm, guild or note), a **Rating** filter and an **Order**: the same list as `wowlab crew list`, answered from wowlab's own crew database, so players the game's list has dropped are still there.
+- **One player**: pick a row for everything the book keeps about them, as `wowlab crew show` prints it. Names, guilds, notes and instance names are other people's text, shown as plain text and never as a link.
+- **Your rating**, **Your note** and **Forget this player…** run `wowlab crew rate`, `crew note` and `crew forget`. Each shows its plan first and changes nothing until you press **Confirm**; the game must be closed, a snapshot is taken first, and `wowlab undo` puts back what was there. If the crew book's files changed after the plan, Confirm is refused and nothing is written.
+
 ## Backups
 
 The backup of each game version you have installed, one line each: how old the last backup is, and "The game updated since your last backup" after a patch. Each line has **Take a backup now** and **Restore this backup…**.
@@ -92,10 +102,10 @@ Commands that read, and the ones that save only to wowlab's own data (snapshots,
 A command that asks before changing anything runs first as a **plan that changes nothing**. It runs for real only when you press **Confirm** under the plan:
 
 - `snap gc` and `doctor` change only wowlab's own store.
-- `snap restore`, `undo`, `profile apply`, `sv merge`, `addon install` and `addon remove` change your game folder through the same write gate as on the command line. The gate takes a snapshot first, so `wowlab undo` reverses them.
-- `undo` refuses when a newer change was recorded after the plan, and `sv merge` when its target file or what it merges from changed. The others apply what is there when you confirm.
+- `snap restore`, `undo`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate` and `crew note` change your game folder through the same write gate as on the command line. The gate takes a snapshot first, so `wowlab undo` reverses them. (The three `crew` commands are on the development branch; not in a release yet.)
+- `undo` refuses when a newer change was recorded after the plan; `sv merge`, `macros fix`, `crew rate` and `crew note` when the file they change changed; and `crew forget` when the crew book's file or the game's backup of it changed. The others apply what is there when you confirm.
 
-Not offered from the page: `ui` itself, `log tail --follow`, `looks page --out`, `casc cat --out` and `snap export`.
+Not offered from the page: `ui` itself, `log tail --follow`, `looks page --out`, `casc cat --out`, `char model --out`, `snap export` and `snap rm` (removing a snapshot is offered on the command line only). So `casc cat` and `char model` write only to their default places in wowlab's data folder. (`char model` and `snap rm` are on the development branch; not in a release yet.)
 
 ## Shared computers
 

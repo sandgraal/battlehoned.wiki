@@ -105,7 +105,7 @@ wowlab snap import ~/wowlab-backup.zip                # on the other one
 wowlab undo
 ```
 
-Undoes the **most recent** change wowlab made to your game files (a `snap restore`, `profile apply`, `sv merge`, `addon install` or `addon remove`, or an earlier undo), from the snapshot taken before it. It shows you the change it is about to undo, with the bindings, macros, settings and SavedVariables lines by name, and asks first.
+Undoes the **most recent** change wowlab made to your game files (a `snap restore`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate` or `crew note`, or an earlier undo), from the snapshot taken before it. It shows you the change it is about to undo, with the bindings, macros, settings and SavedVariables lines by name, and asks first.
 
 - **One step only.** An undo is itself a change, so running `wowlab undo` a second time redoes what the first undid. To go further back, pick an older snapshot with `snap list` and put it back with `snap restore`.
 - **Strict.** The journal is read again after you answer, and the undo is refused if another change was recorded in the meantime. Only the change you were shown is undone. `--expect` does the same across two runs.
@@ -118,12 +118,33 @@ Undoes the **most recent** change wowlab made to your game files (a `snap restor
 |---|---|
 | `wowlab snap verify` | Re-hashes every stored object and checks every manifest. Exits 1 on any problem. Says when other accounts on this computer can read the store (`--notes` for the details). |
 | `wowlab snap gc --dry-run` | Lists what garbage collection would remove: stored objects that no snapshot refers to and that are older than an hour. |
-| `wowlab snap gc` | Removes them, after asking. Holds the store lock for the whole run, so nothing else changes the store meanwhile. |
+| `wowlab snap gc` | Removes them, after asking. Holds the store lock for the whole run, so nothing else changes the store meanwhile. It says how many objects it kept only because they are under an hour old; a run after that hour removes them. |
 | `wowlab snap list` | Names any damaged manifest it finds and exits 1. A manifest whose numbers use non-ASCII digits, or whose date is not the one in its id, counts as damaged. |
 
 Some objects that writes made through the gate depend on are kept even when no snapshot refers to them, because the loader check in `sv merge` compares against them (see [SavedVariables and Merging](SavedVariables-and-Merging#the-loader-check)). `wowlab snap gc --help` says exactly what is kept.
 
-Snapshots are immutable and do not expire, and there is no command that deletes a single snapshot. `snap gc` only reclaims *objects* that no snapshot refers to. (A deleted **profile** keeps its snapshot too, relabelled.)
+Snapshots are immutable and do not expire. `snap gc` only reclaims *objects* that no snapshot refers to. (A deleted **profile** keeps its snapshot too, relabelled.)
+
+### Removing a snapshot
+
+> On the development branch; not in a release yet.
+
+```bash
+wowlab snap rm 20260101T120000.000000Z-1a2b3c4d --dry-run   # what would be removed
+wowlab snap rm 20260101T120000.000000Z-1a2b3c4d             # plan, ask, remove
+wowlab snap gc                                              # then reclaim the files
+```
+
+`snap rm` removes snapshots from wowlab's store, on the command line only (`wowlab ui` does not offer it). It shows the plan and asks first. Every ID must name a snapshot, or nothing is removed; your game folder is not touched. The files stay in the store until `snap gc` removes the ones no other snapshot needs.
+
+- **`--break-undo`.** A snapshot taken just before one of your changes is refused without it. With it, the files can no longer be put back as they were before that change, and for your most recent change `wowlab undo` can no longer reverse it.
+- **A damaged snapshot**, whose record wowlab cannot read, is removed only by its full id, with `--break-undo`.
+
+This is how a player removed with `wowlab crew forget` leaves your snapshots too.
+
+### The crew book in plans and archives
+
+On the development branch; not in a release yet. When the plan of `snap restore`, `undo` or `sv merge` would bring back the lab-addon's [crew book](Lab-Addon-and-Characters#the-crew-book), it says so, with whether the book is on and how many players it keeps. `snap export` says the same of an archive that holds one.
 
 ## Recipes
 
