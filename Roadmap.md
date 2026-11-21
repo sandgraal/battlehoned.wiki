@@ -50,11 +50,11 @@ Every character in one place, Take a backup now, the patch-day check, `wowlab ch
 
 ### The crew book: built, waiting for the in-game check
 
-The lab-addon's crew book, off until you turn it on: the players you grouped with, your ratings and notes, `wowlab crew`, wowlab's own crew database, the Crew tab in `wowlab ui`, and `wowlab snap rm` so a forgotten player can leave your snapshots too. Built on `main`, not in a release yet; it waits for the owner's check in game. See [The crew book](Lab-Addon-and-Characters#the-crew-book).
+The lab-addon's crew book, off until you turn it on: the players you grouped with, the battlegrounds and arenas you played with both teams (`wowlab crew matches`), a line in a player's tooltip, your ratings and notes, `wowlab crew`, wowlab's own crew database, the Crew tab in `wowlab ui`, and `wowlab snap rm` so a forgotten player can leave your snapshots too. Built on `main`, not in a release yet; it waits for the owner's check in game. See [The crew book](Lab-Addon-and-Characters#the-crew-book).
 
 ## Next
 
-The next step is the PvP book.
+The step under way is the PvP book: the matches, the tooltip line and the crew database above are its first parts, on `main` and waiting for the in-game check.
 
 The owner picks each step after reviewing the last one, and nothing is built between steps. `wowlab macros fix` (a misplaced `#showtooltip` line moved to the top, through the write gate) is on `main` since 2026-11-17, after an in-game test showed the game keeps a character's macro file edited while it is closed. One thing stays open:
 

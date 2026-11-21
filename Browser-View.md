@@ -58,9 +58,10 @@ The saves come from your backups plus the file in your game folder, so the page 
 
 The third tab under Characters, after **All characters** and **Character**: the lab-addon's [crew book](Lab-Addon-and-Characters#the-crew-book), the players you grouped with, as of your last logout or `/reload`. When you have never turned the book on, the tab says how to turn it on in game and what it would keep.
 
-- **The list**, with **Find** (part of a name, realm, guild or note), a **Rating** filter and an **Order**: the same list as `wowlab crew list`, answered from wowlab's own crew database, so players the game's list has dropped are still there.
-- **One player**: pick a row for everything the book keeps about them, as `wowlab crew show` prints it. Names, guilds, notes and instance names are other people's text, shown as plain text and never as a link.
-- **Your rating**, **Your note** and **Forget this player…** run `wowlab crew rate`, `crew note` and `crew forget`. Each shows its plan first and changes nothing until you press **Confirm**; the game must be closed, a snapshot is taken first, and `wowlab undo` puts back what was there. If the crew book's files changed after the plan, Confirm is refused and nothing is written.
+- **The list**, with **Find** (part of a name, realm, guild or note), a **Rating** filter, an **Order** (most matches against you or with you among them), **Matches** (everyone, against you in a match, or with you in a match), **Map** and **Since**: the same list as `wowlab crew list`, answered from wowlab's own crew database, so players the game's list has dropped are still there. Each row shows the player's spec, and the other names the same character is kept under ("also seen as").
+- **Show the match history**: the battlegrounds and arenas kept, newest first, as `wowlab crew matches` prints them. Until the in-game book records a match, it is empty.
+- **One player**: pick a row for everything the book keeps about them, as `wowlab crew show` prints it, and **Show their matches** for the matches they were in. Names, guilds, notes, instance and map names are other people's text, shown as plain text and never as a link.
+- **Your rating**, **Your note** and **Forget this player…** run `wowlab crew rate`, `crew note` and `crew forget`. Each shows its plan first and changes nothing until you press **Confirm**; the game must be closed, a snapshot is taken first, and `wowlab undo` puts back what was there. If the crew book's files changed after the plan, Confirm is refused and nothing is written. A note may be up to 2,000 bytes. For a player only wowlab's crew database keeps, a rating or note changes that database alone: the plan says so, and it cannot be undone.
 
 ## Backups
 

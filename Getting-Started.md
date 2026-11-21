@@ -114,6 +114,7 @@ The offer comes back on every run until the store holds a snapshot of this insta
 - **Names**: when race, class, spec and profession names are not downloaded yet, the `wowlab names fetch` command that gets them.
 - **The lab-addon**: whether it is installed and made for this game version. When the version is unknown, it says the install has to wait until the version is known, instead of offering one.
 - **The crew book**, for each account folder that has one: on, with how many players it keeps, or off, with how many it still keeps, or why it could not be read. Never a name or a note. (On the development branch; not in a release yet.)
+- **wowlab's crew database**, for each account folder that has one: how many players it keeps and how many of them the game's list no longer holds, how many matches, its size and where it is. Never a record. After a battleground or arena with the book on, one **Battleground scoreboard check** line for each check the addon ran there, with what the game offered: names of calls and types, and counts, never a player. (On the development branch; not in a release yet.)
 - **Server sync**: your `synchronizeBindings`, `synchronizeMacros` and `synchronizeConfig` settings. When those are on, the server can replace your local keybinds, macros or settings at login.
 - **The game**: running or not.
 - **Which wowlab is running**: its version, how it was installed and where it runs from, and a line when the current folder is a different wowlab checkout.
@@ -128,7 +129,7 @@ Standing notes (what the figures mean, what wowlab cannot tell) are behind `--no
 
 A redacted run skips the first run: no snapshot is offered, and `--yes` or `--flavor` with `--redact` is a usage error (exit 2).
 
-Paste no other output, and attach no file from your `WTF/` folder: those carry your account name, your characters' names and your home folder. If you turned the lab-addon's [crew book](Lab-Addon-and-Characters#the-crew-book) on, they also carry the names, realms and guilds of the players you grouped with, and your ratings and notes about them: never paste `wowlab crew` output, and never attach `WowLab.lua`, `WowLab.lua.bak`, a snapshot or an exported archive. Describe the problem in words, and write any name or path as a placeholder (`<CHARACTER>`, `<REALM>`, `<ACCOUNT>`, `<HOME>`).
+Paste no other output, and attach no file from your `WTF/` folder: those carry your account name, your characters' names and your home folder, and, with the lab-addon from the development branch, your macros and the game's id for your character. If you turned the lab-addon's [crew book](Lab-Addon-and-Characters#the-crew-book) on, they also carry what the book keeps of the players you grouped with and played against (names, realms, guilds, the game's ids for their characters, their scoreboard lines), and your ratings and notes about them: never paste `wowlab crew` output, and never attach `WowLab.lua`, `WowLab.lua.bak`, a snapshot or an exported archive. Describe the problem in words, and write any name or path as a placeholder (`<CHARACTER>`, `<REALM>`, `<ACCOUNT>`, `<HOME>`).
 
 ## Your first five minutes
 

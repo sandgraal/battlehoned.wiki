@@ -56,7 +56,11 @@ On the development branch (not in a release yet), the first `wowlab char model` 
 
 ## Does the lab-addon keep other players' names?
 
-Only if you turn its crew book on in game with `/wowlab crew on`; it is off until then, and it sends nothing anywhere. On the development branch; not in a release yet. See [The crew book](Lab-Addon-and-Characters#the-crew-book).
+On the development branch; not in a release yet. Only if you turn its crew book on in game with `/wowlab crew on`; it is off until then, and it sends nothing anywhere. Once on, it keeps what the game shows of the players you group with and of both teams in your battlegrounds and arenas: name, realm, guild, class, race, faction, spec, level, role, honor level, the game's id for the character and their scoreboard line from the latest match, with your own rating and note. `wowlab crew forget` removes a player. See [The crew book](Lab-Addon-and-Characters#the-crew-book).
+
+## Does the lab-addon keep my macros and my character's name?
+
+On the development branch; not in a release yet. Yes: it keeps your macros (name, icon and body), the commands on your keys, your character's name, realm and guild and the game's id for it, and when each part was read, all in your own `WowLab.lua`. It sends nothing and reads nothing in combat. The release (v0.3.0) keeps none of these. See [What the development branch keeps](Lab-Addon-and-Characters#what-the-development-branch-keeps).
 
 ## Where is my data?
 
@@ -66,7 +70,7 @@ In your user data folder, never inside your install: `~/Library/Application Supp
 
 Be careful. Snapshots contain your settings and addon data, combat logs contain other players' names, and crash reports contain your character name, GUID, BattleTag and guild roster. Don't post any of them publicly. For a bug report, paste the output of `wowlab doctor --redact` instead.
 
-With the crew book on, `WowLab.lua`, its `.bak`, your snapshots and `wowlab crew` output also hold the names and notes of the players you grouped with: attach none of them. See [Reporting a bug](Getting-Started#reporting-a-bug).
+With the crew book on, `WowLab.lua`, its `.bak`, your snapshots and `wowlab crew` output also hold the names and notes of the players you grouped with and played against, and on the development branch your own macros and your character's name: attach none of them. `wowlab doctor` shows counts only, never a record. See [Reporting a bug](Getting-Started#reporting-a-bug).
 
 ## Is there an installer or a hosted version?
 
