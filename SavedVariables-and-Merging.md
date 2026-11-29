@@ -72,7 +72,7 @@ wowlab sv merge SomeAddon.lua --into <target-char> --key 'SomeAddonDB.profiles.O
 
 **Every removal is shown.** The plan lists everything the merge removes: list entries the list it takes drops or changes, keys under a table that the source's value replaces, and the keys `--replace` drops. In `--json`, each one is under `removed`, with its `entries`.
 
-**The crew book.** When a merge would bring back the lab-addon's [crew book](Lab-Addon-and-Characters#the-crew-book) (it lives in the account's `WowLab.lua`), the plan says so, with whether the book is on and how many players it keeps. On the development branch; not in a release yet.
+**The crew book.** When a merge would bring back the lab-addon's [crew book](Crew) (it lives in the account's `WowLab.lua`), the plan says so, with whether the book is on and how many players it keeps.
 
 ### Account-wide files
 

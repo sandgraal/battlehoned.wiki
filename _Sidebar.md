@@ -8,6 +8,11 @@
 **Use it**
 - [The Browser View](Browser-View)
 - [Command Reference](Command-Reference)
+- [Character](Character)
+- [Crew](Crew)
+- [Live](Live)
+- [Lookup](Lookup)
+- [Addons](Addons)
 - [Snapshots and Undo](Snapshots-and-Undo)
 - [Profiles](Profiles)
 - [SavedVariables and Merging](SavedVariables-and-Merging)

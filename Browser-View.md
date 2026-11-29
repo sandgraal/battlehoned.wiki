@@ -1,6 +1,6 @@
 # The Browser View
 
-`wowlab ui` opens wowlab in your web browser: your characters, your backups, your addons and your keybinds, with the explorer of the whole install one click further in. It runs on your own computer and nowhere else.
+`wowlab ui` opens wowlab in your web browser: your characters and the players you met, your backups, your addons and your keybinds, a Live view for a second screen, and the explorer of the whole install one click further in. It runs on your own computer and nowhere else.
 
 ```bash
 wowlab ui
@@ -14,7 +14,7 @@ It opens your browser on a page only this computer can reach, and keeps working 
 
 ## The page at a glance
 
-Along the top are five sections: **Characters**, **Backups**, **Addons**, **Keybinds** and **Advanced**. On the right, a dot and the game being read, named the way players say it, for example "WoW Forever · 1.60.1". With more than one game version installed, that name is a picker: choose the game version and every section reads that one.
+Along the top are six sections: **Characters**, **Backups**, **Addons**, **Keybinds**, **Live** and **Advanced**. On the right, a dot and the game being read, named the way players say it, for example "WoW Forever · 1.60.1". With more than one game version installed, that name is a picker: choose the game version and every section reads that one.
 
 Each screen answers its question first, in plain words. Where a figure comes from, which command produced it and what wowlab cannot tell sit under **About this data**, a closed line at the bottom of the screen. Open it when you want the detail.
 
@@ -22,7 +22,7 @@ If one part of a screen fails, that part says "This part of the page could not b
 
 ## Characters
 
-The home screen.
+The home screen. Its four tabs are **All characters** (the cards below), **Character** (one character's page), **[Crew](#crew)** and **[Look up](#look-up)**.
 
 **Names need a one-time download.** Race, class, spec and profession names come from the game's own tables. Until wowlab has them for your game version, a line at the top says so and offers **Download names**. That downloads the public name tables from wago.tools, once per game version, the same as `wowlab names fetch`. Until then, races and professions show as numbers and the class by its English name.
 
@@ -41,27 +41,39 @@ The home screen.
 
 ### A character's page
 
-Click a card to open the character:
+Click a card to open the character on the **Character** tab:
 
-- **Gear** in two columns, in item-quality colours, with empty slots shown.
+- **Gear** in two columns, in item-quality colours, with empty slots shown. Each item's name links to its Wowhead page, and its **Details** button opens the rest.
+- **Profiles**: links to the character's page on Blizzard's armory, the Journey Companion and Raider.IO, and to the ForeverTwinking page you saved. The guild's name links to its armory page.
+- **Your links**: ForeverTwinking pages and builds and Warcraft Logs reports you pasted for this character. **Add a link** and **Forget** show their plan first and change only wowlab's own data folder, after you press **Confirm**.
+- **See it dressed** on Wowhead, **See my look** on Purist, and **Open my talents** in WoW Forever Builds' talent calculator (with **Download the talent tables** until the tables it needs are here).
+- **Copy for WoWSims**: the character as the text WoWSims' Addon Import reads, with a Copy button.
 - **Progress**: its level and item level over your saves.
 - **What changed** between saves: gear and currencies.
 - **Professions**.
 - **Action bar**: the keys on its main bar. Every key is under Keybinds.
-- **See it dressed on Wowhead**: opens an outside dressing room in your own browser, and only when you click it. wowlab makes no request to it.
+- **Twink**: for a battleground level bracket, each slot's worn item beside the best ones the character could wear there, with a bracket picker and a weights picker.
+- **Blizzard profile**: **Show the saved profile**, then **Fetch from Blizzard**, with an API client of your own.
 
-The saves come from your backups plus the file in your game folder, so the page fills in as you take backups after you log out or `/reload`. **About this data** lists every save, the files the page read and the commands it ran. The character picker at the top shows names only. The page only reads.
+Every link opens in your own browser, and only when you click it; the page makes no request to those sites. A link that cannot be made says why. What each of these does, and what is not yet confirmed about it, is on [Character](Character).
+
+The saves come from your backups plus the file in your game folder, so the page fills in as you take backups after you log out or `/reload`. **About this data** lists every save, the files the page read and the commands it ran. The character picker at the top shows names only. The page only reads, except **Your links**, and the downloads you ask for: the talent tables, and the item tables the Twink panel's first run for a game version downloads from wago.tools.
 
 ### Crew
 
-> On the development branch; not in a release yet.
+The players you grouped with and met in battlegrounds, arenas and the open world, as of your last logout or `/reload`: the lab-addon's crew book, wowlab's own crew database, and what the Spy addon saw. When you have never turned the book on, the tab says how to turn it on in game and what it would keep.
 
-The third tab under Characters, after **All characters** and **Character**: the lab-addon's [crew book](Lab-Addon-and-Characters#the-crew-book), the players you grouped with, as of your last logout or `/reload`. When you have never turned the book on, the tab says how to turn it on in game and what it would keep.
+- **The list**, with **Find**, a **Rating** filter, an **Order**, **Matches** (everyone, against you in a match, with you in a match, met in the open world, your nemeses, rival teams), **Map** and **Since**: the same list as `wowlab crew list`. A player can carry a **Nemesis** or **Rival team** badge.
+- **Show the match history**, **Show the open-world fights** and **Read the combat logs not read before**, with **Download the game's map table** until it is here.
+- **One player**: everything kept about them, their profile links, and their Blizzard profile panel. Names, guilds, notes, instance and map names are other people's text, shown exactly as text and never as a link.
+- **Your rating**, **Your note** and **Forget this player…**, each as a plan first and for real only when you press **Confirm**.
+- **Seen by Spy**: **Show what Spy saw** lists the players the Spy addon saved, with their profile links.
 
-- **The list**, with **Find** (part of a name, realm, guild or note), a **Rating** filter, an **Order** (most matches against you or with you among them), **Matches** (everyone, against you in a match, or with you in a match), **Map** and **Since**: the same list as `wowlab crew list`, answered from wowlab's own crew database, so players the game's list has dropped are still there. Each row shows the player's spec, and the other names the same character is kept under ("also seen as").
-- **Show the match history**: the battlegrounds and arenas kept, newest first, as `wowlab crew matches` prints them. Until the in-game book records a match, it is empty.
-- **One player**: pick a row for everything the book keeps about them, as `wowlab crew show` prints it, and **Show their matches** for the matches they were in. Names, guilds, notes, instance and map names are other people's text, shown as plain text and never as a link.
-- **Your rating**, **Your note** and **Forget this player…** run `wowlab crew rate`, `crew note` and `crew forget`. Each shows its plan first and changes nothing until you press **Confirm**; the game must be closed, a snapshot is taken first, and `wowlab undo` puts back what was there. If the crew book's files changed after the plan, Confirm is refused and nothing is written. A note may be up to 2,000 bytes. For a player only wowlab's crew database keeps, a rating or note changes that database alone: the plan says so, and it cannot be undone.
+All of it in detail: [Crew](Crew).
+
+### Look up
+
+Where an item drops or which quest gives it, who sells it, and where an NPC, object or quest is, from the QuestieDB addon and the game's item and zone tables: a **Find** box, a **Kind** filter, and **Download zone and item names** until those tables are here. The same as `wowlab lookup`; see [Lookup](Lookup).
 
 ## Backups
 
@@ -83,9 +95,15 @@ The patch-day check, grouped so the expected noise is one line:
 
 Pick a line to see its file in the Explorer. The same checks on the command line are `wowlab addons check`, `wowlab sv list --orphans` and `wowlab sv list --unreadable`.
 
+**Where they came from**: for each addon folder, which app installed it (the WowUp app or the CurseForge app), from which site, its version, and an update the app knew of when it last checked; a folder in neither list, or in both, is marked. The same as `wowlab addons list`; see [Addons](Addons#where-each-addon-came-from).
+
 ## Keybinds
 
-For the character you picked: **Keys**, every key and what it does, with a filter and a "Disagreements only" switch for keys where the bindings files and the lab-addon's record disagree; then **Macros**, with the macro checker's findings and a "Findings only" switch. Both only read: nothing here changes a binding or a macro. On the command line: `wowlab char binds` and `wowlab char macros`.
+For the character you picked: **Keys**, every key and what it does, with a filter and a "Disagreements only" switch for keys where the bindings files and the lab-addon's record disagree; then **Macros**, with the macro checker's findings and a "Findings only" switch. Keys are named by the game's own English name for their command, and a command that belongs to an addon is marked; a macro line with a `/command` the game does not know is marked too ([Addons](Addons#commands-the-game-does-not-know)). Both only read: nothing here changes a binding or a macro. On the command line: `wowlab char binds` and `wowlab char macros`.
+
+## Live
+
+For a second screen while you play: the latest battleground or arena from the combat log, and your last save against an earlier one your backups hold. It refreshes by itself while it is open, and reads only. The same as `wowlab live recap`; see [Live](Live).
 
 ## Advanced
 
@@ -103,10 +121,11 @@ Commands that read, and the ones that save only to wowlab's own data (snapshots,
 A command that asks before changing anything runs first as a **plan that changes nothing**. It runs for real only when you press **Confirm** under the plan:
 
 - `snap gc` and `doctor` change only wowlab's own store.
-- `snap restore`, `undo`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate` and `crew note` change your game folder through the same write gate as on the command line. The gate takes a snapshot first, so `wowlab undo` reverses them. (The three `crew` commands are on the development branch; not in a release yet.)
+- `snap restore`, `undo`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate` and `crew note` change your game folder through the same write gate as on the command line. The gate takes a snapshot first, so `wowlab undo` reverses them.
+- `char link set` and `char link forget` change only wowlab's own `links.json`.
 - `undo` refuses when a newer change was recorded after the plan; `sv merge`, `macros fix`, `crew rate` and `crew note` when the file they change changed; and `crew forget` when the crew book's file or the game's backup of it changed. The others apply what is there when you confirm.
 
-Not offered from the page: `ui` itself, `log tail --follow`, `looks page --out`, `casc cat --out`, `char model --out`, `snap export` and `snap rm` (removing a snapshot is offered on the command line only). So `casc cat` and `char model` write only to their default places in wowlab's data folder. (`char model` and `snap rm` are on the development branch; not in a release yet.)
+Not offered from the page: `ui` itself, `log tail --follow`, `looks page --out`, `casc cat --out`, `char model --out`, `char sim-export --out`, `crew scan-log` with a file name, `snap export`, `snap rm` (removing a snapshot is offered on the command line only), and `blizzard login` and `blizzard logout` (an API client is added and removed in a terminal). So `casc cat` and `char model` write only to their default places in wowlab's data folder, and `char sim-export` writes no file.
 
 ## Shared computers
 

@@ -22,7 +22,11 @@ wowlab searches the usual locations only, and `wowlab doctor` lists every folder
 
 ## Does it work on retail, or only on Forever?
 
-wowlab discovers flavor folders, product codes and versions from your install instead of assuming them, so nothing in the library is tied to one flavor. It was built and graded against real captures from the Forever beta on macOS, so that is where it has been proven. Other platforms and flavors follow the same rules but have had less real-world testing. CI runs the test suite on macOS, Windows and Linux, but nobody has yet run the first run on a real Windows install.
+wowlab discovers flavor folders, product codes and versions from your install instead of assuming them, so nothing in the library is tied to one flavor. It was built and graded against real captures from the Forever beta on macOS, so that is where it has been proven. Other flavors follow the same rules but have had less real-world testing. Some features are WoW Forever only for now, such as [public profiles from Blizzard](Character#public-profiles-from-blizzard).
+
+## Does it run on Windows?
+
+Not for now. Windows is not supported: the test suite no longer runs on Windows, and v0.4.0 comes with no Windows app (the Windows build is paused). The wheel may still install there, untested. On a Mac, use the Mac app or install from PyPI with uv. Linux is untested.
 
 ## Why does my edit disappear when I log out?
 
@@ -50,17 +54,23 @@ Not from wowlab. The customization sandbox is data only: it explores options, ch
 
 ## Does it upload anything?
 
-Never. There are no accounts, no server and no telemetry. wowlab makes a network request only when you ask for public game data from wago.tools: `wowlab doctor --check-builds`, `wowlab db2`, `wowlab looks` and `wowlab names fetch`. Plain `wowlab doctor` makes none. A dressing-room link opens in your own browser, and only when you click it.
+Never. There are no accounts, no server and no telemetry. wowlab makes a network request only when you ask for it: public game data from wago.tools (`wowlab doctor --check-builds`, `wowlab db2`, `wowlab looks`, `wowlab names fetch`, the first `wowlab char model` or `wowlab char twink` for a game version, and `wowlab lookup --fetch`), and a character's public profile from Blizzard's API with an API client you created yourself (`wowlab blizzard fetch`). Plain `wowlab doctor` makes none. A link to another site opens in your own browser, and only when you click it. The full list: [What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine).
 
-On the development branch (not in a release yet), the first `wowlab char model` for a game version also downloads the tables it needs. The full list: [What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine).
+## Why does wowlab need my own Blizzard API client?
+
+Blizzard's API answers only a registered client, and wowlab has no server to hold one for you. With a client you create at develop.battle.net, `wowlab blizzard fetch` asks Blizzard for one character's public profile, only when you run it. Without one, nothing is asked, and every other part of wowlab works. See [Public profiles from Blizzard](Character#public-profiles-from-blizzard).
 
 ## Does the lab-addon keep other players' names?
 
-On the development branch; not in a release yet. Only if you turn its crew book on in game with `/wowlab crew on`; it is off until then, and it sends nothing anywhere. Once on, it keeps what the game shows of the players you group with and of both teams in your battlegrounds and arenas: name, realm, guild, class, race, faction, spec, level, role, honor level, the game's id for the character and their scoreboard line from the latest match, with your own rating and note. `wowlab crew forget` removes a player. See [The crew book](Lab-Addon-and-Characters#the-crew-book).
+Only if you turn its crew book on in game with `/wowlab crew on`; it is off until then, and it sends nothing anywhere. Once on, it keeps what the game shows of the players you group with and of both teams in your battlegrounds and arenas: name, realm, guild, class, race, faction, spec, level, role, honor level, the game's id for the character and their scoreboard line from the latest match, with your own rating and note, and the full name the game gives for each of them. `wowlab crew forget` removes a player. See [Crew](Crew).
 
 ## Does the lab-addon keep my macros and my character's name?
 
-On the development branch; not in a release yet. Yes: it keeps your macros (name, icon and body), the commands on your keys, your character's name, realm and guild and the game's id for it, and when each part was read, all in your own `WowLab.lua`. It sends nothing and reads nothing in combat. The release (v0.3.0) keeps none of these. See [What the development branch keeps](Lab-Addon-and-Characters#what-the-development-branch-keeps).
+Yes: it keeps your macros (name, icon and body), the commands on your keys, your character's name, realm and guild and the game's id for it, and when each part was read, all in your own `WowLab.lua`. It sends nothing and reads nothing in combat. See [What it records](Lab-Addon-and-Characters#what-it-records).
+
+## Why does a player's profile link use my region?
+
+The game does not say which region another player is in. wowlab uses the region a combat log gave for them, else your own region, and assumes every player is in your region; that is not yet confirmed. A player with no region known gets no armory link, and the reason is shown instead. See [Profile links](Crew#profile-links).
 
 ## Where is my data?
 
@@ -70,11 +80,11 @@ In your user data folder, never inside your install: `~/Library/Application Supp
 
 Be careful. Snapshots contain your settings and addon data, combat logs contain other players' names, and crash reports contain your character name, GUID, BattleTag and guild roster. Don't post any of them publicly. For a bug report, paste the output of `wowlab doctor --redact` instead.
 
-With the crew book on, `WowLab.lua`, its `.bak`, your snapshots and `wowlab crew` output also hold the names and notes of the players you grouped with and played against, and on the development branch your own macros and your character's name: attach none of them. `wowlab doctor` shows counts only, never a record. See [Reporting a bug](Getting-Started#reporting-a-bug).
+With the crew book on, `WowLab.lua`, its `.bak`, your snapshots and `wowlab crew` output also hold the names and notes of the players you grouped with and played against, and your own macros and your character's name: attach none of them. `wowlab doctor` shows counts only, never a record. See [Reporting a bug](Getting-Started#reporting-a-bug).
 
 ## Is there an installer or a hosted version?
 
-There is no hosted version, by design: wowlab runs on your own computer. You can install it from PyPI (`uv tool install --python 3.12 wowlab`), or download the Mac app (Apple silicon) or the Windows app (untested) from the release page. See [Getting Started](Getting-Started#install).
+There is no hosted version, by design: wowlab runs on your own computer. You can install it from PyPI with uv (`uv tool install --python 3.12 wowlab`), or download the Mac app (Apple silicon) from the release page. v0.4.0 has no Windows app. See [Getting Started](Getting-Started#install).
 
 ## I installed v0.1.0. How do I upgrade?
 

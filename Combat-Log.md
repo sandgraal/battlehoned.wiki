@@ -27,6 +27,12 @@ A line wowlab cannot parse is kept as raw text and marked unparsed, with the rea
 
 Lines are kept byte for byte. One owner-granted exception exists for safety: a single line longer than 1 MiB keeps only its first 1 MiB, flagged as truncated with its true length, so a crafted file cannot exhaust memory.
 
+## What else reads it
+
+- **`wowlab crew scan-log`** reads your logs for the players who fought you in the open world, and keeps them in wowlab's crew database ([Crew](Crew#matches-and-open-world-fights)).
+- **The Live section** of `wowlab ui`, and `wowlab live recap`, read the latest battleground or arena from the newest log ([Live](Live)).
+- **The lab-addon switches the log for you**: on in the open world, off in an instance, in a raid group and after a while with no combat. To log a battleground, type `/combatlog` once WowLab says the log is off; `/wowlab combatlog off` pauses the switch ([Logging a battleground](Live#logging-a-battleground)).
+
 ## Coaching your key bindings
 
 ```bash
@@ -40,7 +46,7 @@ wowlab binds coach --character <Character> --log <FILE>   # FILE: a log's file n
 - **The log is that character's.** Without `--log`, it picks a recent log whose casts carry that character's name, falling back to the newest log, and says how it chose and whether the log's caster matches the character.
 - **Keys never used need a real sample.** "Bound to spells you did not cast" is held back until the log has at least 200 of your casts (the `never_cast_min_casts` line of the cost table): a short log would list every spell you cast once a fight or less.
 - **Bindings it cannot see.** When the record says some keys or binding commands were left out (an action-bar addon binds through its own commands), the coach says so before any finding, and the findings that key could change say "cannot judge".
-- **Your casts are picked by their source flags**: yours, and a player. Pets, guardians, group members and NPCs are left out. Only combat-log version 22 is counted; casts under another version are reported, not counted.
+- **Your casts are picked by their source flags**: yours, and a player. With a lab-addon record that keeps the game's id for the character, by that id too, so another of your characters with the same name is not counted. Pets, guardians, group members and NPCs are left out. Only combat-log version 22 is counted; casts under another version are reported, not counted.
 - **What a key costs is an opinion.** The shipped table assumes a QWERTY keyboard, the left hand on W A S D and a mouse with two side buttons. Defaults: a key costing 4 or more is high-cost; a spell is frequent at 5% of your casts and at least 5 casts. To use your own, copy the shipped `binds_coach_costs.toml` into wowlab's config folder and edit it; the text output prints both paths. A table wowlab cannot use exits 1 and names the file.
 - Paging of the main bar, forms and stances, pet and stance bars, addon buttons, items and macros are not followed; the notes say so.
 - It prints its answer first; `--notes` adds what the figures mean and what it cannot tell. Findings alone exit 0. A `--character` that names no folder exits 2.

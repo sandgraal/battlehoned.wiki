@@ -1,15 +1,15 @@
 # Getting Started
 
-wowlab runs on your own computer. There is no hosted version, by design. Install it from PyPI or the release page, use the Mac or Windows app, or run it from source.
+wowlab runs on your own computer. There is no hosted version, by design. Install it from PyPI or the release page, use the Mac app, or run it from source.
 
-This wiki describes `main`. A release can lag behind it: a command named here may only be in a source checkout until the next release.
+This wiki describes the current release, **v0.4.0** (2026-11-29). A source checkout of `main` may have more.
 
 ## What you need
 
-- [uv](https://docs.astral.sh/uv/), which brings Python 3.12 with it. (The Mac and Windows apps need nothing else.)
+- [uv](https://docs.astral.sh/uv/), which brings Python 3.12 with it. (The Mac app needs nothing else.)
 - A World of Warcraft install, to *use* the tools.
 
-wowlab is developed on macOS. Windows and Linux are untested: CI runs the test suite on both, but nobody has yet run the first run on a real Windows install, and there is no native Linux client, so a Linux install means Wine, Lutris or Proton, and wowlab finds it only when you point it there.
+wowlab is developed on macOS. **Windows is not supported for now**: the test suite no longer runs on Windows, and v0.4.0 has no Windows app. The wheel may still install there, untested. Linux is untested: CI runs the test suite on Linux, but there is no native Linux client, so a Linux install means Wine, Lutris or Proton, and wowlab finds it only when you point it there.
 
 ## Install
 
@@ -30,31 +30,27 @@ uv tool install --python 3.12 wowlab
 
 `uv tool upgrade wowlab` updates it later.
 
-**From the release page**, if you want the file the release built, named by its fingerprint. The current release is [v0.3.0](https://github.com/sandgraal/wowlab/releases/tag/v0.3.0):
+**From the release page**, if you want the file the release built, named by its fingerprint. The current release is [v0.4.0](https://github.com/sandgraal/wowlab/releases/tag/v0.4.0):
 
 ```bash
-uv tool install --python 3.12 https://github.com/sandgraal/wowlab/releases/download/v0.3.0/wowlab-0.3.0-py3-none-any.whl#sha256=cd4cabd31711918a43f5394355af4ddaeeadd593cdd0d792bc142e0ab89292e5
+uv tool install --python 3.12 https://github.com/sandgraal/wowlab/releases/download/v0.4.0/wowlab-0.4.0-py3-none-any.whl#sha256=d0a892531aa7f1d5fe275da2df2219f530ec0641c98ab5cc224e86d1da929ba0
 ```
 
-The `#sha256=` part is the wheel's fingerprint, the same as its line in the release's `SHA256SUMS`. `uv tool install` does not check it for you. PyPI holds the release's own two files, byte for byte: the SHA-256 PyPI lists at `https://pypi.org/pypi/wowlab/0.3.0/json` equals the lines in `SHA256SUMS`. To check a download yourself (`sha256sum -c SHA256SUMS --ignore-missing`, or `gh attestation verify`, which proves the release workflow built it) and install that very file, follow [the install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#getting-wowlab).
+The `#sha256=` part is the wheel's fingerprint, the same as its line in the release's `SHA256SUMS`. `uv tool install` does not check it for you. PyPI holds the release's own two files, byte for byte: the SHA-256 PyPI lists at `https://pypi.org/pypi/wowlab/0.4.0/json` equals the lines in `SHA256SUMS`. To check a download yourself (`sha256sum -c SHA256SUMS --ignore-missing`, or `gh attestation verify`, which proves the release workflow built it) and install that very file, follow [the install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#getting-wowlab).
 
 If `wowlab` is not found after `uv tool install` said it worked, run `uv tool update-shell` and open a new terminal.
 
 ### The Mac app (Apple silicon)
 
-No terminal and no uv needed. Download [`wowlab-0.3.0-macos-arm64.zip`](https://github.com/sandgraal/wowlab/releases/download/v0.3.0/wowlab-0.3.0-macos-arm64.zip), double-click it to get `wowlab.app`, and drag that into Applications. Intel Macs use the install lines above.
+No terminal and no uv needed. Download [`wowlab-0.4.0-macos-arm64.zip`](https://github.com/sandgraal/wowlab/releases/download/v0.4.0/wowlab-0.4.0-macos-arm64.zip), double-click it to get `wowlab.app`, and drag that into Applications. Intel Macs use the install lines above.
 
 The app is not signed by an Apple developer account, so the first time macOS refuses to open it. On macOS 15 and later: click **Done**, open **System Settings → Privacy & Security**, click **Open Anyway** beside the line about `wowlab`, then open the app again and choose **Open Anyway**. macOS remembers this.
 
 The app opens a Terminal window that runs `wowlab ui`, and your browser opens. Closing that window stops wowlab. The app never updates itself; for a newer version, download the newer zip. [The install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#the-mac-app-apple-silicon-no-terminal-needed) has every step and how to check the zip.
 
-### The Windows app (64-bit, untested)
+### No Windows app
 
-**Untested:** CI builds it and starts it, but nobody has yet run it on a real Windows install. If you try it, please report what happens, with the output of `wowlab doctor --redact`.
-
-Download [`wowlab-0.3.0-windows-x64.zip`](https://github.com/sandgraal/wowlab/releases/download/v0.3.0/wowlab-0.3.0-windows-x64.zip), right-click it and choose **Extract All…**, and keep `wowlab.exe` and the `_internal` folder beside it together. Double-click `wowlab.exe`. The app is not signed, so Windows may show "Windows protected your PC": click **More info**, check that the app is `wowlab.exe`, then **Run anyway**.
-
-A console window opens and runs `wowlab ui`, and your browser opens. Closing that window stops wowlab. [The install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#the-windows-app-64-bit-no-terminal-needed) has every step and how to check the zip.
+Windows is not supported for now, and the Windows build is paused: v0.4.0 comes with no Windows app. The v0.2.1 to v0.3.0 Windows apps stay on their release pages as they were, never run by anyone on a real Windows install and no longer tested. [The install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#the-windows-app-64-bit-no-terminal-needed) says more.
 
 ### From source
 
@@ -113,8 +109,9 @@ The offer comes back on every run until the store holds a snapshot of this insta
 - **Each game version**: its product and version. When the version is unknown it says why in words: the folder names no product, `.build.info` has no row for it (usually a folder a beta left behind, or a game version you uninstalled), or the row has no version. wowlab still reads that folder's settings and addons; lookups that need the version cannot run.
 - **Names**: when race, class, spec and profession names are not downloaded yet, the `wowlab names fetch` command that gets them.
 - **The lab-addon**: whether it is installed and made for this game version. When the version is unknown, it says the install has to wait until the version is known, instead of offering one.
-- **The crew book**, for each account folder that has one: on, with how many players it keeps, or off, with how many it still keeps, or why it could not be read. Never a name or a note. (On the development branch; not in a release yet.)
-- **wowlab's crew database**, for each account folder that has one: how many players it keeps and how many of them the game's list no longer holds, how many matches, its size and where it is. Never a record. After a battleground or arena with the book on, one **Battleground scoreboard check** line for each check the addon ran there, with what the game offered: names of calls and types, and counts, never a player. (On the development branch; not in a release yet.)
+- **The crew book**, for each account folder that has one: on, with how many players it keeps, or off, with how many it still keeps, or why it could not be read. Never a name or a note.
+- **wowlab's crew database**, for each account folder that has one: how many players it keeps and how many of them the game's list no longer holds, how many matches, its size and where it is. Never a record. After a battleground or arena with the book on, one **Battleground scoreboard check** line for each check the addon ran there, with what the game offered: names of calls and types, and counts, never a player.
+- **The hotfix cache**: the game version of the game's own [hotfix cache](Character#your-games-hotfix-cache), and how many item and talent rows it adds, replaces and removes, or why it is not used.
 - **Server sync**: your `synchronizeBindings`, `synchronizeMacros` and `synchronizeConfig` settings. When those are on, the server can replace your local keybinds, macros or settings at login.
 - **The game**: running or not.
 - **Which wowlab is running**: its version, how it was installed and where it runs from, and a line when the current folder is a different wowlab checkout.
@@ -129,7 +126,7 @@ Standing notes (what the figures mean, what wowlab cannot tell) are behind `--no
 
 A redacted run skips the first run: no snapshot is offered, and `--yes` or `--flavor` with `--redact` is a usage error (exit 2).
 
-Paste no other output, and attach no file from your `WTF/` folder: those carry your account name, your characters' names and your home folder, and, with the lab-addon from the development branch, your macros and the game's id for your character. If you turned the lab-addon's [crew book](Lab-Addon-and-Characters#the-crew-book) on, they also carry what the book keeps of the players you grouped with and played against (names, realms, guilds, the game's ids for their characters, their scoreboard lines), and your ratings and notes about them: never paste `wowlab crew` output, and never attach `WowLab.lua`, `WowLab.lua.bak`, a snapshot or an exported archive. Describe the problem in words, and write any name or path as a placeholder (`<CHARACTER>`, `<REALM>`, `<ACCOUNT>`, `<HOME>`).
+Paste no other output, and attach no file from your `WTF/` folder: those carry your account name, your characters' names and your home folder, and the lab-addon's record of your macros and the game's id for your character. If you turned the lab-addon's [crew book](Crew) on, they also carry what the book keeps of the players you grouped with and played against (names, realms, guilds, the game's ids for their characters, their scoreboard lines), and your ratings and notes about them: never paste `wowlab crew` or `wowlab spy` output, and never attach `WowLab.lua`, `WowLab.lua.bak`, a snapshot or an exported archive. Describe the problem in words, and write any name or path as a placeholder (`<CHARACTER>`, `<REALM>`, `<ACCOUNT>`, `<HOME>`).
 
 ## Your first five minutes
 
@@ -147,7 +144,7 @@ wowlab addons check            # which addons load on this game version
 ## Things worth knowing up front
 
 - **Close the game before anything that writes.** The write gate refuses while the game is running. The game rewrites its settings and SavedVariables files when you log out or `/reload`, so an outside edit made while the game runs is lost.
-- **Only ten commands change your install:** `snap restore`, `undo`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, and `crew forget`, `crew rate` and `crew note` (those three on the development branch; not in a release yet). Every one goes through the write gate, shows a plan and asks first unless you pass `--yes` (most also take `--dry-run`). In [`wowlab ui`](Browser-View#running-commands-from-the-page) they run first as a plan and change files only when you press Confirm. Everything else reads, or writes only to wowlab's own data folder. See the [Command Reference](Command-Reference).
+- **Only ten commands change your install:** `snap restore`, `undo`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, and `crew forget`, `crew rate` and `crew note`. Every one goes through the write gate, shows a plan and asks first unless you pass `--yes` (most also take `--dry-run`). In [`wowlab ui`](Browser-View#running-commands-from-the-page) they run first as a plan and change files only when you press Confirm. Everything else reads, or writes only to wowlab's own data folder. See the [Command Reference](Command-Reference).
 - **Answers first.** Commands such as `doctor`, `char gear`, `char binds`, `char macros`, `macros check` and `binds coach` print their answer, then one line counting the standing notes. `--notes` prints the notes.
 - **Everything has `--json`.** Every command that reports something can print machine-readable JSON instead. When a `--json` run ends in an error, it still prints one JSON object with `kind`, `message`, `exit_code` and `notes`.
 - **Exit codes:** `0` ok, `1` error (and `explain` of a path that matches nothing), `2` usage, `3` refused by the write gate. A command piped into `head` exits with its own status, with no broken-pipe message.
@@ -172,8 +169,13 @@ In your platform's user data folder (`~/Library/Application Support/wowlab/` on 
 | game-table cache | tables downloaded from wago.tools, the name tables included, one copy per exact game version |
 | saved looks | your customization looks, as JSON |
 | generated pages | the local HTML page from `wowlab looks page` (the Looks tab in `wowlab ui` writes the same page) |
-| `casc/` | game files extracted with `wowlab casc cat`, and the 3D models `wowlab char model` writes, one folder per game version (`char model`: on the development branch; not in a release yet) |
-| `crew/` | wowlab's own crew database, one file per crew book, made by the first `wowlab crew sync`, `crew list` or `crew show` (on the development branch; not in a release yet) |
+| `casc/` | game files extracted with `wowlab casc cat`, and the 3D models `wowlab char model` writes, one folder per game version |
+| `crew/` | wowlab's own crew database, one file per crew book, made by the first `wowlab crew sync`, `crew list` or `crew show`; it also keeps the open-world fights `wowlab crew scan-log` read |
+| `links.json` | the addresses you pasted for your characters with `wowlab char link set` or **Your links** |
+| `blizzard/` | the public profiles `wowlab blizzard fetch` saved, the newest 20 fetches per character |
+| `sim-exports/` | the files `wowlab char sim-export --out` writes |
+
+Two things live in wowlab's settings folder instead (`~/Library/Application Support/wowlab/` on macOS too, `~/.config/wowlab/` on Linux): the Blizzard API client `wowlab blizzard login` keeps, readable by you only, and a `twink.toml` of your own for `wowlab char twink`, if you make one. `wowlab blizzard status` prints where the API client is.
 
 ## Next
 

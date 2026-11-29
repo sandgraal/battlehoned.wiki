@@ -34,7 +34,7 @@ Every command that asks before changing files runs in `wowlab ui` as a plan firs
 
 ### Wave 6: your character in 3D
 
-The lab-addon's record of your character's race, body type and class; a read-only reader of the game's data archives, with `wowlab casc stat` and `wowlab casc cat` (is one game file on this computer; extract it into wowlab's own data folder); and `wowlab char model`, which draws a character as a 3D file from the game's own files on this computer, its gear included, with weapons and shields drawn sheathed. Done, on `main`; not in a release yet. See [Your character as a 3D model](Lab-Addon-and-Characters#your-character-as-a-3d-model). A viewer in the browser view is a later step.
+The lab-addon's record of your character's race, body type and class; a read-only reader of the game's data archives, with `wowlab casc stat` and `wowlab casc cat` (is one game file on this computer; extract it into wowlab's own data folder); and `wowlab char model`, which draws a character as a 3D file from the game's own files on this computer, its gear included, with weapons and shields drawn sheathed. Released in v0.4.0. See [Your character as a 3D model](Lab-Addon-and-Characters#your-character-as-a-3d-model). A viewer in the browser view is a later step.
 
 ### The launch edition
 
@@ -42,25 +42,29 @@ Hardening across the board for the Forever launch: restoring into a renamed game
 
 ### The companion
 
-Every character in one place, Take a backup now, the patch-day check, `wowlab char history`, the Mac app and the Windows app, and wowlab on PyPI as `wowlab`. This step and the launch edition shipped together as v0.2.1, on 2026-11-14.
+Every character in one place, Take a backup now, the patch-day check, `wowlab char history`, the Mac app and a Windows app, and wowlab on PyPI as `wowlab`. This step and the launch edition shipped together as v0.2.1, on 2026-11-14.
 
 ### Making the companion worth opening: v0.3.0
 
 `wowlab ui` redrawn around five sections (Characters, Backups, Addons, Keybinds, Advanced), character cards and a page for each character, `wowlab names fetch`, characters kept in a backup (`wowlab char kept`), and no false alarm about the game's own saved files. Released as v0.3.0 on 2026-11-17. See [The Browser View](Browser-View).
 
-### The crew book: built, waiting for the in-game check
+### The crew book, the PvP book, links out, and the twink and PvP companion: v0.4.0
 
-The lab-addon's crew book, off until you turn it on: the players you grouped with, the battlegrounds and arenas you played with both teams (`wowlab crew matches`), a line in a player's tooltip, your ratings and notes, `wowlab crew`, wowlab's own crew database, the Crew tab in `wowlab ui`, and `wowlab snap rm` so a forgotten player can leave your snapshots too. Built on `main`, not in a release yet; it waits for the owner's check in game. See [The crew book](Lab-Addon-and-Characters#the-crew-book).
+Released as v0.4.0 on 2026-11-29, with no Windows app:
+
+- **The crew book**, off until you turn it on: the players you grouped with, the battlegrounds and arenas you played with both teams, a line in a player's tooltip, your ratings and notes, wowlab's own crew database, and the Crew tab in `wowlab ui`. See [Crew](Crew).
+- **The PvP book**: open-world fights read from your combat logs (`wowlab crew scan-log`), told from dungeons by the game's map table; nemeses and rival teams; what the Spy addon saw (`wowlab spy`); and the [Live](Live) section for a second screen.
+- **Links out**: your character's and each player's armory, Journey Companion and Raider.IO pages, with full names and region; your own ForeverTwinking and Warcraft Logs links; Open my talents, See my look and Copy for WoWSims. See [Character](Character).
+- **The twink and PvP companion, first parts**: twink gaps (`wowlab char twink`), [Lookup](Lookup) from QuestieDB, the game's hotfix cache, public profiles from Blizzard with your own API client, where each [addon](Addons) came from, commands the game does not know, and keys by the game's names.
+- Also: `wowlab macros fix`, `wowlab snap rm`, and a lab-addon that keeps your macros, the commands on your keys and your character's name, realm and guild, and switches the combat log by place.
 
 ## Next
 
-The step under way is the PvP book: the matches, the tooltip line and the crew database above are its first parts, on `main` and waiting for the in-game check.
-
-The owner picks each step after reviewing the last one, and nothing is built between steps. `wowlab macros fix` (a misplaced `#showtooltip` line moved to the top, through the write gate) is on `main` since 2026-11-17, after an in-game test showed the game keeps a character's macro file edited while it is closed. One thing stays open:
+The step under way is the rest of the twink and PvP companion. The owner picks each step after reviewing the last one, and nothing is built between steps. One thing stays open:
 
 | Open | Where it stands |
 |---|---|
-| **Windows, tested** | Not planned for now (owner, 2026-11-18): no person has run wowlab on a real Windows install, so Windows stays "untested". The CI suite still runs on Windows. |
+| **Windows** | Not supported for now: since 2026-11-24 the test suite no longer runs on Windows, and the Windows build is paused, so v0.4.0 has no Windows app. Windows support may come back later. |
 
 ## The wider menu
 
@@ -68,10 +72,10 @@ The full list of ideas lives in [`docs/LAB_IDEAS.md`](https://github.com/sandgra
 
 - **Your character, offline:** build planning, alt dashboards, collection routing, bag triage, class flashcards, a printable character book, look-from-image.
 - **Your UI and settings:** your whole setup as a file (plan, apply, roll back, detect drift), keybind coaching and a macro linter (their read-only halves are built), skin packs, a map of your install.
-- **Addons:** safe install and update with undo, provenance checks, a Forever-compatibility scan, developer tooling.
+- **Addons:** safe install and update with undo, a Forever-compatibility scan, developer tooling (where each addon came from is built: [Addons](Addons)).
 - **Game data and the world:** SQL over the tables, build-to-build change reports, relationship graphs, lore answers with citations.
 - **Live and fun:** event feeds for stream overlays and smart-home triggers, combat-log visualizations, crash forensics.
-- **Social:** remembering good groups is built as the crew book (above).
+- **Social:** remembering good groups is built as the crew book ([Crew](Crew)).
 
 ## Out of scope, permanently
 

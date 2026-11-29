@@ -127,8 +127,6 @@ Snapshots are immutable and do not expire. `snap gc` only reclaims *objects* tha
 
 ### Removing a snapshot
 
-> On the development branch; not in a release yet.
-
 ```bash
 wowlab snap rm 20260101T120000.000000Z-1a2b3c4d --dry-run   # what would be removed
 wowlab snap rm 20260101T120000.000000Z-1a2b3c4d             # plan, ask, remove
@@ -140,11 +138,11 @@ wowlab snap gc                                              # then reclaim the f
 - **`--break-undo`.** A snapshot taken just before one of your changes is refused without it. With it, the files can no longer be put back as they were before that change, and for your most recent change `wowlab undo` can no longer reverse it.
 - **A damaged snapshot**, whose record wowlab cannot read, is removed only by its full id, with `--break-undo`.
 
-This is how a player removed with `wowlab crew forget` leaves your snapshots too.
+This is how a player removed with `wowlab crew forget` leaves your snapshots too ([Crew](Crew#changing-it-with-wowlab)).
 
 ### The crew book in plans and archives
 
-On the development branch; not in a release yet. When the plan of `snap restore`, `undo` or `sv merge` would bring back the lab-addon's [crew book](Lab-Addon-and-Characters#the-crew-book), it says so, with whether the book is on and how many players it keeps. `snap export` says the same of an archive that holds one.
+When the plan of `snap restore`, `undo` or `sv merge` would bring back the lab-addon's [crew book](Crew), it says so: "This brings back the crew book: on, 3 players.", or "turned off, 3 players kept". `snap export` says when the archive it writes holds the crew book and how many players it keeps ("This archive includes the crew book: on, 3 players."). A book wowlab cannot read is said as such. None of these names a player.
 
 ## Recipes
 

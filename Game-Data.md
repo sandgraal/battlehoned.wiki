@@ -46,6 +46,9 @@ wowlab makes a network request only when you ask for public game data from wago.
 - `wowlab doctor --check-builds` downloads the public list of game versions and looks for yours in it. Plain `wowlab doctor` makes no network request.
 - `wowlab db2` and `wowlab looks` download the list of versions and tables for one version at a time; a table request names that version.
 - `wowlab names fetch` downloads the four name tables the same way, for each installed version, and only the ones not already downloaded.
+- The first `wowlab char model` and `wowlab char twink` for a game version download the tables they need, once.
+- `wowlab lookup --fetch`, and **Download zone and item names** on the Look up tab, download the item and zone tables (`ItemSparse` and `AreaTable`); without `--fetch`, `wowlab lookup` makes no request.
+- **Download the talent tables** on the Character tab, and **Download the game's map table** on the Crew tab, download those tables the same way (on the command line, `wowlab db2 fetch TraitNodeEntry` and `wowlab db2 fetch Map`).
 
 Once a table is cached, everything that needs it works offline.
 
@@ -56,3 +59,7 @@ wago.tools is community-run, so wowlab is careful not to lean on it: the test su
 - **Names** of races, classes, specs and professions in `wowlab char list --summary`, `wowlab char gear` and the Characters section of `wowlab ui`.
 - **[Customization Looks](Customization-Looks)** — races, options and choices come straight from these tables.
 - **`wowlab doctor --check-builds`**, which checks whether wago.tools lists each game version.
+- **[Twink gaps](Character#twink-gaps)** and **[Copy for WoWSims](Character#copy-for-wowsims)**: the item and talent tables, with the rows of your game's own [hotfix cache](Character#your-games-hotfix-cache) laid over them when the cache is of the same game version. The cache holds rows the server sent your game, which wago.tools' tables lack; wowlab only reads it.
+- **Open my talents**: three talent tables place each talent in the calculator's address.
+- **[Lookup](Lookup)**: item and zone names.
+- **The open world**: the `Map` table tells it from dungeons, raids and battlegrounds for `wowlab crew scan-log` and the Live view ([Crew](Crew#the-open-world-by-the-games-map-table)).
