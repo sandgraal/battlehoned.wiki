@@ -17,7 +17,7 @@ These are hard rules in the code, checked by tests on every change. A violation 
 
 ## What the write gate does
 
-Ten commands can change your install: `snap restore`, `undo`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate` and `crew note`. Every one follows the same path:
+Ten commands can change your install: `snap restore`, `undo`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate` and `crew note`. On main (not yet in a release; next: v0.5), `crew send` makes eleven. Every one follows the same path:
 
 1. **Plan.** It works out exactly which files would be written or deleted and shows you.
 2. **Ask.** You confirm (or you passed `--yes`). `--dry-run` stops here.
@@ -71,6 +71,8 @@ The same list the README carries:
 ## Why a change made while the game is running is refused
 
 SavedVariables and many settings files are written by the client when you log out, `/reload` or exit cleanly, and the client overwrites whatever is on disk at that moment. An offline tool therefore always sees the *previous* session, and an edit made while the game runs would be silently lost, or worse, half-applied. The gate refuses instead of letting that happen.
+
+Another app can write these files too. If the CurseForge app's addon sync backs up your SavedVariables, it may write its own copy over an addon's saved file, and so undo a change wowlab made; which files it writes, and when, is not yet confirmed. **On main, not yet in a release (next: v0.5).** `wowlab explain` and the Explorer say so for each such file.
 
 ## When something goes wrong
 

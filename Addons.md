@@ -1,6 +1,6 @@
 # Addons
 
-wowlab reads your addons, macros and keys and tells you what will break, where each addon came from, and what a command on a key or in a macro is. Everything on this page only reads, except `wowlab macros fix`, which goes through the [write gate](Safety-and-Guarantees).
+wowlab reads your addons, macros and keys and tells you what will break, where each addon came from, and what a command on a key or in a macro is. Everything on this page only reads, except `wowlab macros fix`, which goes through the [write gate](Safety-and-Guarantees), and `wowlab share save`, which keeps a copy in wowlab's own data folder.
 
 ## Your addons
 
@@ -27,9 +27,37 @@ A folder in neither app's list is marked, and so is one both apps list. A record
 
 That CurseForge's latest file counts as an update only when it is dated later than the installed one is not yet confirmed.
 
+**On main, not yet in a release (next: v0.5).** **CurseForge's addon sync.** If the CurseForge app's addon sync backs up your SavedVariables, the app may write its own copy over an addon's saved file. `wowlab explain`, `wowlab tree --explain` and the Explorer say so for each SavedVariables file wowlab can edit: "yes, through wowlab's write gate only, with the client closed; if the CurseForge app's addon sync backs up your SavedVariables, it may write its own copy over this file". A change wowlab made may then be undone by the app. Which files the app writes, and when, is not yet confirmed.
+
 ### Very large addon files
 
 An addon whose TOC file is larger than wowlab reads whole (QuestieDB's is about 19 MB) is still listed. wowlab reads the lines before its file list (the addon's interface, title, version and the addons it needs) and says, in `addons list`, in `addons check` and on the Addons page, that the rest was not seen.
+
+## Share strings
+
+**On main, not yet in a release (next: v0.5).** Players on v0.4.0 do not have it.
+
+Many addons export their settings as one long string to paste into another copy of the addon. `wowlab share` reads such a string as data: what it is, every value it holds, how two compare, and a dated copy to keep.
+
+```bash
+wowlab share show '<string>'              # what it is, and what it holds
+wowlab share show --file <PATH>           # the same, from a text file
+wowlab share diff '<string>' '<string>'   # what the second adds, removes and changes
+wowlab share diff --config '<string>'     # a GRIP-EMS CVar profile against your Config.wtf
+wowlab share save '<string>'              # keep a dated copy in wowlab's data folder
+```
+
+Each command takes the string as an argument, `-` to read it from stdin, or `--file PATH`. `--rows` sets how many values or differences are listed (200 by default); the rest are counted.
+
+- **What it reads.** An ElvUI profile, or its private, global or filters settings; a GSE sequence; a GRIP-EMS sequence or CVar profile; an EllesmereUI profile, or one of its features' own strings. A WeakAuras export, an ElvUI export in its earlier format, a GRIP forge export and EllesmereUI's retired cooldown bar layout are named but not read. A string of a kind wowlab does not know is said to be unknown.
+- **Protected content.** A GSE sequence sealed by gse.tools is shown as protected and never decrypted. So is a plain GSE export holding a sequence, variable or macro GSE marks as not for export.
+- **`share diff --config`** compares one GRIP-EMS CVar profile with the CVars your game version's `Config.wtf` sets: the same, different, or not set, with line numbers. `Config.wtf` is only read.
+- **`share save`** keeps a copy named by today's date, the string's kind and its hash, in wowlab's own data folder (under `shares/`), never in your game folder. A string of a kind wowlab reads is checked first, and one it does not recognise is not kept. To use a kept copy again, paste it into the addon's import box in game.
+- **Read as data.** Nothing in a string is run, and nothing in your game folder or any addon's settings changes. A string that is too large, too deep or damaged is refused with the reason, and the refusal never quotes the string.
+
+Each kind is read as its addon wrote it in November 2026; a later version of an addon may write it another way. No real exported string has been checked yet: the formats were read from the addons' own sources.
+
+In `wowlab ui`, the **Share strings** panel in the Addons section does the same: paste a string, then **What is this?**, **Keep a copy**, **Compare with another string**, or, once **What is this?** has shown a GRIP-EMS CVar profile, **Compare with my game settings**. From the page a string is always pasted, never read from a file.
 
 ## Your macros
 

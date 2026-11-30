@@ -106,17 +106,17 @@ Usage: `wowlab ui [OPTIONS]`
 
 Open the local UI in your browser and serve it until Ctrl-C.
 
-Reading never changes anything. Ten commands can change game files; each shows a plan and runs only when you confirm, after a snapshot.
+Reading never changes anything. Eleven commands can change game files; each shows a plan and runs only when you confirm, after a snapshot.
 
-The server listens on 127.0.0.1 only, at a port the system picks, and answers only requests that carry its link's random key, or the session your browser got from that link. The link, a reload and a second tab keep working until you stop wowlab ui; a new wowlab ui makes a new link, and the old one stops working. The page has five sections. Characters lists every character and shows one as the lab-addon last saved it. Backups shows your backups and takes one. Addons lists the addons the game may skip. Keybinds shows a character's key bindings and macros. Advanced holds Explorer (the whole install's files, each with whether wowlab may edit it, and what a picked file is and who writes it), Gaps (the paths the file map does not describe), Commands (this wowlab's commands, run with --json) and Looks (the page that `wowlab looks page` writes).
+The server listens on 127.0.0.1 only, at a port the system picks, and answers only requests that carry its link's random key, or the session your browser got from that link. The link, a reload and a second tab keep working until you stop wowlab ui; a new wowlab ui makes a new link, and the old one stops working. The page has five sections. Characters lists every character and shows one as the lab-addon last saved it. Backups shows your backups and takes one. Addons lists the addons the game may skip, and reads a pasted share string (Share strings). Keybinds shows a character's key bindings and macros. Advanced holds Explorer (the whole install's files, each with whether wowlab may edit it, and what a picked file is and who writes it), Gaps (the paths the file map does not describe), Commands (this wowlab's commands, run with --json) and Looks (the page that `wowlab looks page` writes).
 
-On the Commands tab, a command that asks first (--yes) runs as a plan that changes nothing, and runs for real only when you press Confirm under it. snap gc and doctor change only wowlab's own store. The commands that change game files are snap restore, undo, profile apply, sv merge, macros fix, addon install, addon remove, crew forget, crew rate and crew note, and `wowlab undo` reverses each of them. Of these, undo, sv merge, macros fix, crew forget, crew rate and crew note refuse when something changed after the plan; the others apply what is there when you confirm. ui itself, log tail --follow, looks page --out, casc cat --out, char model --out, char sim-export --out, crew scan-log PATH, snap export, snap rm, blizzard login and blizzard logout are not offered, so casc cat and char model write only to their default places, char sim-export writes no file, crew scan-log reads only the newest combat log and a Blizzard API client is added and removed in a terminal. If no browser opens, the URL is printed once on stdout.
+On the Commands tab, a command that asks first (--yes) runs as a plan that changes nothing, and runs for real only when you press Confirm under it. snap gc and doctor change only wowlab's own store. The commands that change game files are snap restore, undo, profile apply, sv merge, macros fix, addon install, addon remove, crew forget, crew rate, crew note and crew send, and `wowlab undo` reverses each of them. Of these, undo, sv merge, macros fix, crew forget, crew rate, crew note and crew send refuse when something changed after the plan; the others apply what is there when you confirm. ui itself, log tail --follow, looks page --out, casc cat --out, char model --out, char sim-export --out, crew scan-log PATH, share show --file, share diff --file, share save --file, snap export, snap rm, blizzard login and blizzard logout are not offered, so casc cat and char model write only to their default places, char sim-export writes no file, crew scan-log reads only the newest combat log, a share string is pasted rather than read from a file and a Blizzard API client is added and removed in a terminal. If no browser opens, the URL is printed once on stdout.
 
 ### wowlab undo
 
 Usage: `wowlab undo [OPTIONS]`
 
-Undo the most recent change wowlab made to your game files: a `snap restore`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate` or `crew note`, or an earlier undo. It shows the plan and asks first, then puts your files back as they were before that change, from the snapshot taken before it; files it added are deleted.
+Undo the most recent change wowlab made to your game files: a `snap restore`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate`, `crew note` or `crew send`, or an earlier undo. It shows the plan and asks first, then puts your files back as they were before that change, from the snapshot taken before it; files it added are deleted.
 
 Undo steps back one change only. An undo is itself a change, so running `wowlab undo` a second time redoes what the first one undid. To go further back, pick an older snapshot with `snap list` and put it back with `snap restore`.
 
@@ -520,7 +520,7 @@ What the lab-addon recorded for one character, from its WowLab.lua. Without --ch
 
 Usage: `wowlab char sim-export [OPTIONS]`
 
-One character as the JSON WoWSims (wowsims/forever) reads in its Addon Import: class, race, level, talents, and each slot's item id, enchant and random suffix, from what the lab-addon recorded. Without --character, the character whose WowLab.lua was written last. Printed on its own on stdout, to paste or redirect; what the record holds that the export leaves out is listed on stderr. The talents need the game table TraitNodeEntry in wowlab's cache (wowlab db2 fetch TraitNodeEntry); nothing is fetched here and nothing is sent anywhere. Reads only, except the file --out writes in wowlab's data folder.
+One character as the JSON WoWSims (wowsims/forever) reads in its Addon Import: class, race, level, talents, and each slot's item id, enchant and random suffix, from what the lab-addon recorded. Without --character, the character whose WowLab.lua was written last. Printed on its own on stdout, to paste or redirect; what the record holds that the export leaves out is listed on stderr. With --link, the WoWSims address that opens this character's gear and talents, as far as the export has them, in the sim is printed instead; the browser opens it only when you do. The talents need the game table TraitNodeEntry in wowlab's cache (wowlab db2 fetch TraitNodeEntry); nothing is fetched here and nothing is sent anywhere. Reads only, except the file --out writes in wowlab's data folder.
 
 **`--json` output:** `CharSimExportReport`.
 
@@ -529,6 +529,7 @@ One character as the JSON WoWSims (wowsims/forever) reads in its Addon Import: c
 | `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--out` | text | none | Write the export to this file name in wowlab's sim-exports folder (under its data folder), replacing an earlier export of that name, instead of printing it. A plain file name only. |
+| `--link` | flag | off | Print the WoWSims address that opens this character's gear and talents, as far as the export has them, in the sim, instead of the text to paste. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
 | `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
@@ -627,13 +628,13 @@ The address is kept in a small file in wowlab's own data folder; nothing in the 
 
 ## wowlab crew
 
-The lab-addon's crew book: the players you grouped with, as of your last logout or /reload. It is off until you turn it on in game with /wowlab crew on. The crew book keeps, for each player in your party or raid and on either team in a battleground or arena, what the game shows of them: name, realm, guild, class, race, faction, spec, level, role, honor level and the game's ID for the character, when you first and last grouped, how many times and in which instance, how many matches with and against you and how they ended, their scoreboard line from the latest match, the teams of each match, and your own rating and note. It keeps them in WowLab.lua (and probably the game's backup of it, WowLab.lua.bak) in this game account's SavedVariables folder, in wowlab's snapshots of it, and in wowlab's own crew database on this computer, which keeps them after the game's list drops them. Nothing is sent anywhere. The book knows names, not people: a player who renames or moves realm appears as a new entry, and someone else may later take a name you rated.
+The lab-addon's crew book: the players you grouped with, as of your last logout or /reload. It is off until you turn it on in game with /wowlab crew on. The crew book keeps, for each player in your party or raid and on either team in a battleground or arena, what the game shows of them: name, realm, guild, class, race, faction, spec, level, role, honor level and the game's ID for the character, when you first and last grouped, how many times and in which instance, how many matches with and against you and how they ended, their scoreboard line from the latest match, the teams of each match, and your own rating and note. It keeps them in WowLab.lua (and probably the game's backup of it, WowLab.lua.bak) in this game account's SavedVariables folder, in wowlab's snapshots of it, and in wowlab's own crew database on this computer, which keeps them after the game's list drops them. While the book is on, that database also keeps what the Spy addon saved for your characters: each player Spy saw, when and where, its kill-on-sight list, its counts and its list of fights. Nothing is sent anywhere. The book knows names, not people: a player who renames or moves realm appears as a new entry, and someone else may later take a name you rated.
 
 ### wowlab crew forget
 
 Usage: `wowlab crew forget [OPTIONS] [NAME-REALM]`
 
-Remove a player (or every player, with --all) from the crew book: from WowLab.lua and from the game's backup of it, WowLab.lua.bak, so the name is in neither file afterwards. Whether the book is on, and when it was started, stay as they are.
+Remove a player (or every player, with --all) from the crew book: from WowLab.lua and from the game's backup of it, WowLab.lua.bak, and from the records crew send wrote there for the in-game tooltip, so the name is in neither file afterwards. Whether the book is on, and when it was started, stay as they are.
 
 Shows the plan and asks first, then writes through the write gate: the game must be closed, a snapshot is taken first, and `wowlab undo` brings the player back. That snapshot and the earlier ones still hold the player until you remove them with snap rm and run snap gc; archives made with snap export keep theirs.
 
@@ -675,7 +676,8 @@ The players the crew book keeps, one line each, newest group first, as of your l
 | `--world` | flag | off | Only players met in the open world, from the combat logs crew scan-log read; latest encounter first unless --sort says otherwise. |
 | `--nemeses` | flag | off | Only your nemeses, most killed by them first unless --sort says otherwise. A nemesis is a player who has killed you at least 3 times, and more often than you have killed them. |
 | `--rivals` | flag | off | Only rival teams, most team losses to them first unless --sort says otherwise. A rival team is a player whose side has beaten yours in at least 3 battleground or arena matches, and more often than your side has beaten theirs. |
-| `--sort` | one of `last`, `met`, `name`, `faced`, `allied`, `world`, `deaths`, `team_losses` | none | last: newest group first (the default, except with --nemeses, --rivals or --world, which have their own); met: most groups first; name: by name; faced: most matches against you first; allied: most matches with you first; world: latest open-world encounter first; deaths: most killed by them first; team\_losses: most team losses to them first. |
+| `--spy` | flag | off | Only players the Spy addon saw, latest seen first unless --sort says otherwise. |
+| `--sort` | one of `last`, `met`, `name`, `faced`, `allied`, `world`, `deaths`, `team_losses`, `spy` | none | last: newest group first (the default, except with --nemeses, --rivals, --world or --spy, which have their own); met: most groups first; name: by name; faced: most matches against you first; allied: most matches with you first; world: latest open-world encounter first; deaths: most killed by them first; team\_losses: most team losses to them first; spy: latest seen by the Spy addon first. |
 | `--no-links` | flag | off | With --json, leave out each player's profile links (a shorter list; crew show still gives them). |
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
@@ -777,6 +779,28 @@ Read a combat log (turn it on in game with /combatlog) for the players who fough
 | `--json` | flag | off | Print JSON instead of text. |
 | `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
 
+### wowlab crew send
+
+Usage: `wowlab crew send [OPTIONS]`
+
+Write each player's record into this game account's WowLab.lua, for the line the WowLab addon adds when you hover a player in game: how often you fought them, the killing blows each way, the matches your side won, and the Nemesis, Rival team and kill-on-sight marks. The game reads them when you next log in; until you send them again, the line adds only the matches the crew book records in game. The WowLab addon must be the one this wowlab installs (`wowlab addon install lab`), or the send is refused.
+
+Syncs the crew book into wowlab's crew database first, and reads the Spy addon's kill-on-sight lists. Shows the plan and asks first, then writes through the write gate: the game must be closed, a snapshot is taken first, and `wowlab undo` takes the records out again. Nothing leaves this computer.
+
+**Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
+
+**`--json` output:** `CrewSendReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--expect` | text | none | Write only if WowLab.lua is still as an earlier run's --json read it and the records would be the same bytes (its target\_sha256 and written\_sha256, joined by ':'): else refused, exit 3, nothing written. For a plan shown by one run and confirmed by another. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--yes`, `-y` | flag | off | Do not ask before changing files. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
+
 ### wowlab crew show
 
 Usage: `wowlab crew show [OPTIONS] {NAME-REALM}`
@@ -801,15 +825,19 @@ Everything the crew book keeps about one player, as of your last logout or /relo
 
 Usage: `wowlab crew sync [OPTIONS]`
 
-Copy what is new in the crew book (WowLab.lua, as of your last logout or /reload) into wowlab's own crew database, which keeps every player for good, even once the game's list has dropped them. Nothing in the game folder is changed. crew list and crew show do this first.
+Copy what is new in the crew book (WowLab.lua, as of your last logout or /reload) into wowlab's own crew database, which keeps every player for good, even once the game's list has dropped them, and with it what the Spy addon saved for each of the account's characters: each sighting (when, where, level, guild, hostile or not), its kill-on-sight list and its counts, while the book is on. Nothing in the game folder is changed, Spy's files included. crew list and crew show do this first.
 
-When the book is not the one the database was filled from, or wowlab put WowLab.lua back since the last sync (a snapshot restore, an undo or a merge), the sync shows what it would change and asks first (type y to sync), and it never lowers a count.
+When the book is not the one the database was filled from, or wowlab put WowLab.lua back since the last sync (a snapshot restore, an undo or a merge), the sync shows what it would change and asks first (type y to sync, or give --yes), and it never lowers a count. A book that is not held syncs as crew list's does, --yes or not.
+
+**Asks before changing files.** It shows what it will change and asks first; `-y`, `--yes` answers yes. The help above says which files.
 
 **`--json` output:** `CrewSyncReport`.
 
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--adopt` | flag | off | First make this game account's crew database, kept for a flavor folder since renamed or for another install folder, this install's. It is moved, never merged with another. |
+| `--expect` | text | none | Sync a held book only if WowLab.lua is still as an earlier run's --json read it and the sync would change the same counts (its target\_sha256 and plan\_sha256, joined by ':'): else refused, exit 3, nothing synced. For a plan shown by one run and confirmed by another. |
+| `--yes`, `-y` | flag | off | Do not ask before syncing a held book. |
 | `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
 | `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
 | `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
@@ -971,6 +999,26 @@ The latest battleground or arena the combat log shows: who you fought, your kill
 ## wowlab log
 
 The combat log (read only).
+
+### wowlab log practice
+
+Usage: `wowlab log practice [OPTIONS]`
+
+Your casts per spell, how busy your global cooldown kept you, how often you used each cooldown and how long each buff was on you, for one stretch of play in a combat log, such as a session at a training dummy.
+
+Without --segment, lists the log's segments: runs of your casts and of your and your pets' damage. Reads the log only; nothing is written.
+
+**`--json` output:** `PracticeReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--file` | text | none | The combat log's file name under Logs/. Default: the newest. |
+| `--segment` | integer, at least 1 | none | The segment to summarize, by its number in the list. Without it, the segments are listed. |
+| `--gap` | number, 1.0 to 600.0 | `10.0` | Seconds without a cast or a hit of yours that end a segment. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
 
 ### wowlab log tail
 
@@ -1305,6 +1353,69 @@ One profile and every file in it, with the notes `save` gave (a saved subtree th
 | Option | Type | Default | Help |
 |---|---|---|---|
 | `--json` | flag | off | Print JSON instead of text. |
+
+## wowlab share
+
+Addon share strings (an ElvUI profile, a GSE sequence, a GRIP-EMS CVar profile, an EllesmereUI profile and others): say what a pasted string is, show what it holds, compare two, and keep a dated copy in wowlab's data folder. Read as data: nothing in a string is run, and no addon's settings change.
+
+### wowlab share diff
+
+Usage: `wowlab share diff [OPTIONS] [[STRING]...]...`
+
+Compare two share strings value by value: what the second adds, removes and changes. With --config, compare one GRIP-EMS CVar profile with the CVars this game version's Config.wtf sets.
+
+**`--json` output:** `ShareDiffReport`.
+
+| Argument | Type | Default | Help |
+|---|---|---|---|
+| `[STRING]...` | text, repeatable | none | The strings to compare, as pasted; - reads one from stdin. |
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--file` | path, repeatable | none | Read a share string from this text file (a copy `share save` kept, say). |
+| `--config` | flag | off | Compare one GRIP-EMS CVar profile with this game version's Config.wtf (read only) instead. |
+| `--rows` | integer, 0 to 5000 | `200` | How many values or differences to list; the rest are counted. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
+
+### wowlab share save
+
+Usage: `wowlab share save [OPTIONS] [[STRING]]`
+
+Keep a copy of a share string, named by today's date, its kind and its hash, in wowlab's own data folder. A string of a kind wowlab reads is checked first; one it does not recognise is not kept. Nothing in your game folder or any addon's settings changes.
+
+**`--json` output:** `ShareSaveReport`.
+
+| Argument | Type | Default | Help |
+|---|---|---|---|
+| `[STRING]` | text | none | The share string as pasted, or - to read it from stdin. |
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--file` | path, repeatable | none | Read a share string from this text file (a copy `share save` kept, say). |
+| `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
+
+### wowlab share show
+
+Usage: `wowlab share show [OPTIONS] [[STRING]]`
+
+What a pasted share string is (ElvUI, GSE, GRIP-EMS, EllesmereUI, WeakAuras and others) and, for the kinds wowlab reads, every value it holds. A sealed GSE sequence is shown as protected and never decrypted.
+
+**`--json` output:** `ShareShowReport`.
+
+| Argument | Type | Default | Help |
+|---|---|---|---|
+| `[STRING]` | text | none | The share string as pasted, or - to read it from stdin. |
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--file` | path, repeatable | none | Read a share string from this text file (a copy `share save` kept, say). |
+| `--rows` | integer, 0 to 5000 | `200` | How many values or differences to list; the rest are counted. |
+| `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
 
 ## wowlab snap
 

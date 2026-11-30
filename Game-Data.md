@@ -49,10 +49,14 @@ wowlab makes a network request only when you ask for public game data from wago.
 - The first `wowlab char model` and `wowlab char twink` for a game version download the tables they need, once.
 - `wowlab lookup --fetch`, and **Download zone and item names** on the Look up tab, download the item and zone tables (`ItemSparse` and `AreaTable`); without `--fetch`, `wowlab lookup` makes no request.
 - **Download the talent tables** on the Character tab, and **Download the game's map table** on the Crew tab, download those tables the same way (on the command line, `wowlab db2 fetch TraitNodeEntry` and `wowlab db2 fetch Map`).
+- **On main, not yet in a release (next: v0.5).** **Download spell timings** on the Practice tab downloads the spell table `SpellCooldowns` the same way (`wowlab db2 fetch SpellCooldowns`).
 
 Once a table is cached, everything that needs it works offline.
 
 wago.tools is community-run, so wowlab is careful not to lean on it: the test suite replays recorded responses and never calls it live.
+
+> [!WARNING]
+> **Table downloads fail in v0.4.0.** Since 2026-11-29, wago.tools names the file in its reply without quotes, and v0.4.0 refuses every table as an unexpected reply. So `db2 fetch`, `names fetch`, `lookup --fetch`, `char model`, `char twink` and the Download buttons in `wowlab ui` fail there. **On main, not yet in a release (next: v0.5).** The fix keeps the check that the file is exactly the table and game version asked for.
 
 ## What it powers today
 

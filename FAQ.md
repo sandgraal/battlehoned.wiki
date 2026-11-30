@@ -30,11 +30,15 @@ Not for now. Windows is not supported: the test suite no longer runs on Windows,
 
 ## Why does my edit disappear when I log out?
 
-The client rewrites SavedVariables and many settings files when you log out, `/reload` or exit cleanly, so an edit made while the game runs is overwritten. That is why wowlab's write gate refuses while the client runs.
+The client rewrites SavedVariables and many settings files when you log out, `/reload` or exit cleanly, so an edit made while the game runs is overwritten. That is why wowlab's write gate refuses while the client runs. If the CurseForge app's addon sync backs up your SavedVariables, the app may also write its own copy over an addon's saved file ([Safety and Guarantees](Safety-and-Guarantees#why-a-change-made-while-the-game-is-running-is-refused)).
 
 ## Why do my characters show my previous session?
 
 Because the lab-addon's data is written at logout, `/reload` or a clean exit, an offline tool always sees the last saved session, in `wowlab ui` and `wowlab char show` alike. Log out (or `/reload`) after changing something you want reflected. A crash writes nothing.
+
+## Downloading a game table fails in v0.4.0.
+
+In v0.4.0, every table download from wago.tools fails since 2026-11-29, when wago.tools changed how it names the file in its reply: the error says it asked for one file name and got a `Content-Disposition` it did not expect. That stops `db2 fetch`, `names fetch`, `lookup --fetch`, `char model`, `char twink` and the Download buttons in `wowlab ui`. The fix is on main, not yet in a release (next: v0.5). A table already downloaded keeps working. See [Game Data](Game-Data#network-access).
 
 ## My characters show numbers instead of race and profession names.
 
@@ -62,7 +66,7 @@ Blizzard's API answers only a registered client, and wowlab has no server to hol
 
 ## Does the lab-addon keep other players' names?
 
-Only if you turn its crew book on in game with `/wowlab crew on`; it is off until then, and it sends nothing anywhere. Once on, it keeps what the game shows of the players you group with and of both teams in your battlegrounds and arenas: name, realm, guild, class, race, faction, spec, level, role, honor level, the game's id for the character and their scoreboard line from the latest match, with your own rating and note, and the full name the game gives for each of them. `wowlab crew forget` removes a player. See [Crew](Crew).
+Only if you turn its crew book on in game with `/wowlab crew on`; it is off until then, and it sends nothing anywhere. Once on, it keeps what the game shows of the players you group with and of both teams in your battlegrounds and arenas: name, realm, guild, class, race, faction, spec, level, role, honor level, the game's id for the character and their scoreboard line from the latest match, with your own rating and note, and the full name the game gives for each of them. `wowlab crew forget` removes a player. **On main, not yet in a release (next: v0.5).** If you run `wowlab crew send`, `WowLab.lua` also holds your record against each player, under their name, for the tooltip line; `crew forget` takes a player out of it too. See [Crew](Crew).
 
 ## Does the lab-addon keep my macros and my character's name?
 

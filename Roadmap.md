@@ -60,6 +60,18 @@ Released as v0.4.0 on 2026-11-29, with no Windows app:
 
 ## Next
 
+### On main, not yet in a release (next: v0.5)
+
+- **Your record on the tooltip**: `wowlab crew send` writes your record against each player for a line on their tooltip in game; it needs the new lab-addon. See [Crew](Crew#your-record-on-the-tooltip).
+- **Spy feeds the PvP book**: what the Spy addon saw goes into wowlab's crew database, the crew list (`crew list --spy`, Seen by Spy, Kill on sight) and the record against you. See [Crew](Crew#seen-by-spy).
+- **A practice session**: `wowlab log practice` and the Practice tab. See [Combat Log](Combat-Log#a-practice-session-log-practice).
+- **Share strings**: `wowlab share show`, `share diff` and `share save`, and the Share strings panel. See [Addons](Addons#share-strings).
+- **Open in WoWSims**: `wowlab char sim-export --link`. See [Character](Character#open-in-wowsims).
+- **The page reaches every command**: `crew sync --yes` and the held-sync panel, and Backups' **Undo the last change…**. See [The Browser View](Browser-View).
+- **Fixed**: table downloads from wago.tools, which fail in v0.4.0. And `wowlab explain` names the CurseForge app's addon sync as a possible writer of saved files.
+
+### After that
+
 The step under way is the rest of the twink and PvP companion. The owner picks each step after reviewing the last one, and nothing is built between steps. One thing stays open:
 
 | Open | Where it stands |

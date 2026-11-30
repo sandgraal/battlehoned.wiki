@@ -1,6 +1,6 @@
 # Character
 
-A character's page in `wowlab ui` (Characters, then **Character**) starts from what the lab-addon recorded at your last logout or `/reload` ([Lab-Addon and Characters](Lab-Addon-and-Characters)). This page covers what v0.4.0 added to it: links to the character's pages on other sites, links you paste yourself, its public profile from Blizzard, its talents in a talent calculator, its look on Purist, its gear for WoWSims, its twink gaps, and the game's own hotfix cache that some of these read.
+A character's page in `wowlab ui` (Characters, then **Character**) starts from what the lab-addon recorded at your last logout or `/reload` ([Lab-Addon and Characters](Lab-Addon-and-Characters)). This page covers what v0.4.0 added to it: links to the character's pages on other sites, links you paste yourself, its public profile from Blizzard, its talents in a talent calculator, its look on Purist, its gear for WoWSims, its twink gaps, and the game's own hotfix cache that some of these read. It also covers [Open in WoWSims](#open-in-wowsims), which is on main and not yet in a release (next: v0.5).
 
 Every link on this page opens in your own browser, and only when you click it. wowlab fetches nothing from any of these sites, with one exception you have to set up yourself: a [public profile from Blizzard](#public-profiles-from-blizzard).
 
@@ -89,6 +89,24 @@ wowlab char sim-export --out NAME         # into wowlab's sim-exports folder ins
 `char sim-export` prints one character as the text WoWSims' Addon Import reads: class, race, level, talents, and each slot's item, enchant and random suffix. Paste it into the WoWSims sim for that class. The export is printed on its own; what it leaves out (a shirt or tabard, gems, a bonus id that is not one of WoWSims' random suffixes) is listed beside it. `--out` takes a plain file name and replaces an earlier export of that name.
 
 The talents need one game table, downloaded once with `wowlab db2 fetch TraitNodeEntry`. The export itself fetches nothing and sends nothing. In `wowlab ui`, **Copy for WoWSims** on the Character tab shows the text with a Copy button. Whether WoWSims imports it is not yet confirmed.
+
+### Open in WoWSims
+
+**On main, not yet in a release (next: v0.5).** Players on v0.4.0 do not have it.
+
+```bash
+wowlab char sim-export --link             # the WoWSims address instead of the text to paste
+```
+
+With `--link`, `char sim-export` prints the WoWSims address that opens this character in the sim, so you do not paste anything. In `wowlab ui`, an **Open in WoWSims** link appears under the export, with a note under it.
+
+- **What it carries.** The class, the talents and the gear (each slot's item, random suffix and enchant), as far as the export has them. It opens the sim page of the spec whose talent tree has the most points, or the class's default page when the export has no talents.
+- **What it leaves out.** The race: a link can set it only by also resetting the spec's options, reaction time and distance from the target, so choose it on the sim's page, or paste the text. The level: the link has no place for it. Each is listed on stderr as `Not in the link: <what>: <why>`, and on the page under the link.
+- **What opening it changes on the sim's page.** It replaces the page's gear and talents with this character's, resets its bonus stats and turns its item swap off, and the page saves that over its own saved settings for that page. An item or enchant WoWSims does not know is left empty there without a warning; the pasted text's import names it.
+- **Nothing is sent by wowlab.** The character's settings are after the `#` of the address, which your browser does not send to the site; the sim's page reads them there. The link opens only when you click it.
+- `--link` cannot be used with `--out`. When no link can be made, it exits 1 and says why.
+
+Whether WoWSims opens the link as built is not yet confirmed.
 
 ## Twink gaps
 

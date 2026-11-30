@@ -31,7 +31,37 @@ Lines are kept byte for byte. One owner-granted exception exists for safety: a s
 
 - **`wowlab crew scan-log`** reads your logs for the players who fought you in the open world, and keeps them in wowlab's crew database ([Crew](Crew#matches-and-open-world-fights)).
 - **The Live section** of `wowlab ui`, and `wowlab live recap`, read the latest battleground or arena from the newest log ([Live](Live)).
+- **On main, not yet in a release (next: v0.5).** **`wowlab log practice`** sums up one practice session ([below](#a-practice-session-log-practice)).
 - **The lab-addon switches the log for you**: on in the open world, off in an instance, in a raid group and after a while with no combat. To log a battleground, type `/combatlog` once WowLab says the log is off; `/wowlab combatlog off` pauses the switch ([Logging a battleground](Live#logging-a-battleground)).
+
+## A practice session: `log practice`
+
+**On main, not yet in a release (next: v0.5).** Players on v0.4.0 do not have it.
+
+```bash
+wowlab log practice                       # the newest log's segments
+wowlab log practice --segment 2           # the summary of segment 2
+wowlab log practice --file <FILE> --gap 20   # FILE: a log's file name under Logs/
+```
+
+`wowlab log practice` sums up one stretch of your play in a combat log, such as a session at a training dummy. Without `--segment`, it lists the log's segments: runs of your casts and of your and your pets' damage, with no pause longer than `--gap` seconds (10 by default). A new log header, or another of your characters, starts a new segment. With `--segment N`, it prints for that segment:
+
+- your casts of each spell;
+- how much of the time your global cooldown kept you busy;
+- how often you used each spell with a cooldown, out of the most times you could have;
+- how long each buff was on you;
+- the damage you, your pets and your summons did. Other players' hits on the same targets are left out.
+
+It reads the log only; nothing is written. In `wowlab ui` it is the **Practice** tab under Characters: pick a log, **Read the log**, then **Show** beside a segment for its summary ([The Browser View](Browser-View#practice)).
+
+What to know (`--notes` prints these):
+
+- **Spell timings need a one-time download.** Global cooldowns and cooldowns come from the game's spell table for your game version: `wowlab db2 fetch SpellCooldowns`, or **Download spell timings** on the Practice tab. Until then every cast, auto-repeat shots included, is taken as a 1.5 s global cooldown, and cooldown use is not shown.
+- Haste and talents that shorten a cooldown are not read, and a log recorded before a patch may not match the table.
+- Cooldown use counts at most the cooldown's length into the segment, plus one. A cooldown several spells share, one already running when the segment starts, and one that starts only when the effect ends each allow fewer.
+- A channelled spell counts only its global cooldown; wowlab reads no channel's end.
+- A buff refreshed or removed with no applied line before it was on you when logging began.
+- As always, only what the game wrote while `/combatlog` was on, and only what it showed you.
 
 ## Coaching your key bindings
 

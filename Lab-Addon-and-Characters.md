@@ -52,6 +52,8 @@ It is quiet, too: the "recording in 15 s" line is printed once for each version 
 
 A record from an earlier lab-addon is still read as before. The first logout or `/reload` with the v0.4.0 lab-addon rewrites the file; run `wowlab addon install lab` after you upgrade wowlab to get it.
 
+**On main, not yet in a release (next: v0.5).** The lab-addon on main declares one more saved variable, `WowLabDeskDB`, account-wide in the same `WowLab.lua`. The addon never writes it: `wowlab crew send` puts your record against other players there, through the write gate with the game closed, and the addon only reads it, for a line on a player's tooltip ([Your record on the tooltip](Crew#your-record-on-the-tooltip)). Run `wowlab addon install lab` again when you move to a wowlab that has it: an older lab-addon does not keep these records, and `crew send` refuses until it is updated.
+
 **Honest gaps.** Some sections can be `absent`, always with a reason, and the reason is what `char show` prints:
 
 - `collections.appearances` is **always absent**. Asking the Forever client for the appearance collection crashed it once, and a Lua `pcall` cannot catch a C++ assertion in the client, so the addon no longer calls anything in `C_TransmogCollection`.
@@ -163,7 +165,7 @@ wowlab char model --no-held               # leave weapons, shields and off-hand 
 
 The crew book is the lab-addon's list of the players you group with and play with or against in battlegrounds and arenas. **It is off until you turn it on**, in game, with `/wowlab crew on`, and it is the only part of the lab-addon that ever reads another player. With it on, the lab-addon also asks the game for the full name of each player it keeps, and records your game's region once.
 
-Everything about it, from the in-game commands to `wowlab crew`, the open-world fights read from your combat logs, nemeses and rival teams, profile links and what the Spy addon saw, is on **[Crew](Crew)**.
+Everything about it, from the in-game commands to `wowlab crew`, the open-world fights read from your combat logs, nemeses and rival teams, profile links and what the Spy addon saw, is on **[Crew](Crew)**. **On main, not yet in a release (next: v0.5).** So is the record line on a player's tooltip that `wowlab crew send` feeds.
 
 ## What real captures showed on Forever
 

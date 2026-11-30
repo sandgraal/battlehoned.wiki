@@ -21,6 +21,7 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.toc` | Reads addon manifests (`.toc` files) for `wowlab addons list`. |
 | `wowlab_core.addoncheck` | The patch-day check: each addon's game version against yours, missing dependencies, which characters have it on, and the saved data no addon declares (`wowlab addons check`, `wowlab sv list --orphans`). |
 | `wowlab_core.addonsource` | Where each addon came from, as the WowUp app and the CurseForge app recorded it, read from the apps' own files and never changed (`wowlab addons list`, [Addons](Addons#where-each-addon-came-from)). |
+| `wowlab_core.sharestring` | (on main, not yet in a release; next: v0.5) What a pasted addon share string is and what it holds, read as data within fixed limits; compares two, and keeps a dated copy in wowlab's data folder (`wowlab share`, [Addons](Addons#share-strings)). Nothing in a string is run or decrypted. |
 | `wowlab_core.clientlists` | The game's own slash commands and key-binding commands, read from Blizzard's interface code for one game version and shipped with wowlab: the lists `wowlab macros check` and `wowlab char binds` judge by ([Addons](Addons#commands-the-game-does-not-know)). |
 | `wowlab_core.luadata` | Parses and writes SavedVariables as data, never running Lua (`wowlab sv dump`). |
 | `wowlab_core.wtfconfig` | Reads the WTF text files: `Config.wtf`, `config-cache.wtf`, `bindings-cache.wtf` and macros (`wowlab cvar list`, `wowlab binds list`, `wowlab macros list`). |
@@ -28,6 +29,7 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.combatlog` | Tokenizes and follows the combat log, and counts your own casts ([Combat Log](Combat-Log)). |
 | `wowlab_core.macrocheck` | The rules `wowlab macros check` applies, over macros and the lab-addon's record. |
 | `wowlab_core.macrofix` | The one fix `wowlab macros fix` makes (a `#showtooltip` line moved to the top), written through the write gate. |
+| `wowlab_core.practice` | (on main, not yet in a release; next: v0.5) One stretch of your play read from the combat log: casts, global cooldown, cooldown use, buffs and damage (`wowlab log practice`, [Combat Log](Combat-Log#a-practice-session-log-practice)). It writes nothing. |
 | `wowlab_core.bindscoach` | The reports `wowlab binds coach` makes, and its key-cost table ([Combat Log](Combat-Log#coaching-your-key-bindings)). |
 | `wowlab_core.casc` | Reads the build config, the local index and the archives' records under `Data/`, read-only. `wowlab casc stat` and `wowlab casc cat` read one file through it; `wowlab explain` names it for paths under `Data/config/`, `Data/data/` and `Data/indices/`. |
 | `wowlab_core.cascfiles` | Where `wowlab casc cat` puts an extracted game file under the user data folder, and the checks that keep it there: never the install, never over a file that is already there. |
@@ -65,6 +67,7 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.maptable` | The game's map table as the open-world rule reads it, from the game-table cache; it never fetches ([Crew](Crew#the-open-world-by-the-games-map-table)). |
 | `wowlab_core.nemesis` | The record against each opponent, added up from the fights alone, and who is a nemesis and who is a rival team ([Crew](Crew#nemeses-and-rival-teams)). |
 | `wowlab_core.spy` | Reads what the Spy addon saved, as data, and never changes it (`wowlab spy list`, `wowlab spy show`). |
+| `wowlab_core.desktable` | (on main, not yet in a release; next: v0.5) The records `wowlab crew send` writes for the lab-addon's tooltip line, built from wowlab's crew database; the write goes through the write gate ([Crew](Crew#your-record-on-the-tooltip)). |
 | `wowlab_core.live` | What the Live view watches and recaps: whether your saved data or the newest combat log changed, the latest match and your last save against an earlier one (`wowlab live recap`, [Live](Live)). It writes nothing. |
 
 ## Your character on other sites
@@ -76,6 +79,7 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.linkstore` | The addresses you pasted for your characters, checked when they are kept and every time they are read (`wowlab char link`, [Character](Character#your-own-links)). |
 | `wowlab_core.talentlink` | The **Open my talents** address in WoW Forever Builds' talent calculator, from the recorded talents and the game's talent tables. |
 | `wowlab_core.simexport` | One character as the text WoWSims' Addon Import reads (`wowlab char sim-export`). |
+| `wowlab_core.simlink` | (on main, not yet in a release; next: v0.5) The **Open in WoWSims** address, built from the same export (`wowlab char sim-export --link`). It requests nothing ([Character](Character#open-in-wowsims)). |
 | `wowlab_core.twink` | The gap between what a character wears and the best gear it could wear in a battleground level bracket (`wowlab char twink`). |
 | `wowlab_core.bnet` | Public character profiles from Blizzard's own API, with your own API client, asked only when you run a command or press a button (`wowlab blizzard`, [Character](Character#public-profiles-from-blizzard)). |
 | `wowlab_core.questiedb` | Reads the QuestieDB addon's data as data, never running it. |
