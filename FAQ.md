@@ -26,7 +26,7 @@ wowlab discovers flavor folders, product codes and versions from your install in
 
 ## Does it run on Windows?
 
-Not for now. Windows is not supported: the test suite no longer runs on Windows, and v0.5.0 comes with no Windows app (the Windows build is paused). The wheel may still install there, untested. On a Mac, use the Mac app or install from PyPI with uv. Linux is untested.
+Not for now. Windows is not supported: the test suite no longer runs on Windows, and there is no Windows app. The wheel may still install there, untested. On a Mac, install from PyPI with uv. Linux is untested.
 
 ## Why does my edit disappear when I log out?
 
@@ -38,7 +38,7 @@ Because the lab-addon's data is written at logout, `/reload` or a clean exit, an
 
 ## Downloading a game table fails in v0.4.0.
 
-In v0.4.0, every table download from wago.tools fails since 2026-11-29, when wago.tools changed how it names the file in its reply: the error says it asked for one file name and got a `Content-Disposition` it did not expect. That stops `db2 fetch`, `names fetch`, `lookup --fetch`, `char model`, `char twink` and the Download buttons in `wowlab ui`. v0.5.0 fixes it: update with `uv tool upgrade wowlab`, or download the v0.5.0 Mac app. A table already downloaded keeps working. See [Game Data](Game-Data#network-access).
+In v0.4.0, every table download from wago.tools fails since 2026-11-29, when wago.tools changed how it names the file in its reply: the error says it asked for one file name and got a `Content-Disposition` it did not expect. That stops `db2 fetch`, `names fetch`, `lookup --fetch`, `char model`, `char twink` and the Download buttons in `wowlab ui`. v0.5.0 fixes it: update with `uv tool upgrade wowlab`. A table already downloaded keeps working. See [Game Data](Game-Data#network-access).
 
 ## My characters show numbers instead of race and profession names.
 
@@ -92,7 +92,7 @@ With the crew book on, `WowLab.lua`, its `.bak`, your snapshots and `wowlab crew
 
 ## Is there an installer or a hosted version?
 
-There is no hosted version, by design: wowlab runs on your own computer. You can install it from PyPI with uv (`uv tool install --python 3.12 wowlab`), or download the Mac app (Apple silicon) from the release page. v0.5.0 has no Windows app. See [Getting Started](Getting-Started#install).
+There is no hosted version, by design: wowlab runs on your own computer. You can install it from PyPI with uv (`uv tool install --python 3.12 wowlab`), or with pipx, or from the wheel on the release page. On main, not yet in a release (next: v0.6), there is no Mac app and no Windows app any more; older releases keep their downloads. See [Getting Started](Getting-Started#install).
 
 ## I installed v0.1.0. How do I upgrade?
 

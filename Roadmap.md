@@ -78,6 +78,7 @@ Released as v0.5.0 on 2026-11-30, with no Windows app:
 
 ### On main, not yet in a release (next: v0.6)
 
+- **Releases ship PyPI only**: wowlab on PyPI, with the wheel, the sdist and `SHA256SUMS` on the release page. There is no Mac app and no Windows app any more (owner decision, 2026-11-30); older releases keep their downloads. See [Getting Started](Getting-Started#no-mac-app-and-no-windows-app).
 - **`wowlab doctor` reports your art**: whether a SteamGridDB key is kept, and whether its file is readable by you only, never the key itself, and how many pictures the art folder holds and their size. A key file other users of your computer can read is not used, and `doctor` lists it as a problem until `wowlab art key set` keeps it again.
 
 ### After that
@@ -86,7 +87,7 @@ The steps under way are the rest of the twink and PvP companion, and more of the
 
 | Open | Where it stands |
 |---|---|
-| **Windows** | **Paused.** Not supported for now: since 2026-11-24 the test suite no longer runs on Windows, and the Windows build is paused, so v0.4.0 and v0.5.0 have no Windows app. Windows support may come back later. |
+| **Windows** | **Paused.** Not supported for now: since 2026-11-24 the test suite no longer runs on Windows, and there is no Windows app any more (v0.4.0 and v0.5.0 had none either). Windows support may come back later. |
 
 ## The wider menu
 

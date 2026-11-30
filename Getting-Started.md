@@ -1,15 +1,15 @@
 # Getting Started
 
-wowlab runs on your own computer. There is no hosted version, by design. Install it from PyPI or the release page, use the Mac app, or run it from source.
+wowlab runs on your own computer. There is no hosted version, by design. Install it from PyPI or the release page, or run it from source.
 
 This wiki describes the current release, **v0.5.0** (2026-11-30). A source checkout of `main` may have more.
 
 ## What you need
 
-- [uv](https://docs.astral.sh/uv/), which brings Python 3.12 with it. (The Mac app needs nothing else.)
+- [uv](https://docs.astral.sh/uv/), which brings Python 3.12 with it.
 - A World of Warcraft install, to *use* the tools.
 
-wowlab is developed on macOS. **Windows is not supported for now**: the test suite no longer runs on Windows, and v0.5.0 has no Windows app. The wheel may still install there, untested. Linux is untested: CI runs the test suite on Linux, but there is no native Linux client, so a Linux install means Wine, Lutris or Proton, and wowlab finds it only when you point it there.
+wowlab is developed on macOS. **Windows is not supported for now**: the test suite no longer runs on Windows. The wheel may still install there, untested. Linux is untested: CI runs the test suite on Linux, but there is no native Linux client, so a Linux install means Wine, Lutris or Proton, and wowlab finds it only when you point it there.
 
 ## Install
 
@@ -28,7 +28,9 @@ For a quick check in the terminal instead: `uvx --python 3.12 wowlab doctor`. To
 uv tool install --python 3.12 wowlab
 ```
 
-`uv tool upgrade wowlab` updates it later. After updating to v0.5.0, run `wowlab addon install lab` once, with the game closed: the record on a player's tooltip, the crew book's whisper, invite and Trade-channel switches, and the combat log in battlegrounds and arenas are in the new lab-addon.
+`uv tool upgrade wowlab` updates it later. With [pipx](https://pipx.pypa.io/) instead of uv, `pipx install --python python3.12 wowlab`, and `pipx upgrade wowlab` later. pipx does not download Python: wowlab needs Python 3.12, so `python3.12` has to be installed already.
+
+After updating to v0.5.0, run `wowlab addon install lab` once, with the game closed: the record on a player's tooltip, the crew book's whisper, invite and Trade-channel switches, and the combat log in battlegrounds and arenas are in the new lab-addon.
 
 **From the release page**, if you want the file the release built, named by its fingerprint. The current release is [v0.5.0](https://github.com/sandgraal/wowlab/releases/tag/v0.5.0):
 
@@ -40,17 +42,9 @@ The `#sha256=` part is the wheel's fingerprint, the same as its line in the rele
 
 If `wowlab` is not found after `uv tool install` said it worked, run `uv tool update-shell` and open a new terminal.
 
-### The Mac app (Apple silicon)
+### No Mac app and no Windows app
 
-No terminal and no uv needed. Download [`wowlab-0.5.0-macos-arm64.zip`](https://github.com/sandgraal/wowlab/releases/download/v0.5.0/wowlab-0.5.0-macos-arm64.zip), double-click it to get `wowlab.app`, and drag that into Applications. Intel Macs use the install lines above.
-
-The app is not signed by an Apple developer account, so the first time macOS refuses to open it. On macOS 15 and later: click **Done**, open **System Settings → Privacy & Security**, click **Open Anyway** beside the line about `wowlab`, then open the app again and choose **Open Anyway**. macOS remembers this.
-
-The app opens a Terminal window that runs `wowlab ui`, and your browser opens. Closing that window stops wowlab. The app never updates itself; for a newer version, download the newer zip. [The install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#the-mac-app-apple-silicon-no-terminal-needed) has every step and how to check the zip.
-
-### No Windows app
-
-Windows is not supported for now, and the Windows build is paused: v0.5.0 comes with no Windows app, and neither did v0.4.0. The v0.2.1 to v0.3.0 Windows apps stay on their release pages as they were, never run by anyone on a real Windows install and no longer tested. [The install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#the-windows-app-64-bit-no-terminal-needed) says more.
+**On main, not yet in a release (next: v0.6):** there is no Mac app and no Windows app any more. From v0.6 on, a release is wowlab on PyPI, with the wheel, the sdist and `SHA256SUMS` on its release page, and you install it with one of the lines above, on every platform. Older releases keep their downloads: v0.2.1 to v0.5.0 also came with a Mac app, and v0.2.1 to v0.3.0 with a Windows app; those stay on their release pages, unsupported, and no newer one is built. Windows is not supported for now.
 
 ### From source
 

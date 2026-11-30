@@ -328,7 +328,7 @@ Show IMAGE, an image in wowlab's art folder, in one slot of a character (--chara
 
 Usage: `wowlab art show [OPTIONS]`
 
-The picture each slot (background, hero banner, logo, crest, class, spec and race icon) of a character shows in wowlab ui, and each one it passed over first, with why: your pins, art from your game folder, wowlab's picks from SteamGridDB, SteamGridDB's top picture, then a gradient in the colours of the character's side. The race icon comes only from your game folder, and the hero banner never does. Reads wowlab's art folder, the character's WowLab.lua (as of your last logout or /reload) and the race table wowlab has downloaded for your game version; nothing is downloaded and nothing changes. Without --character, the character whose lab-addon record was written last; --all shows every one.
+The picture each slot (background, hero banner, logo, crest, class, spec and race icon) of a character shows in wowlab ui, and each one it passed over first, with why: your pins, art from your game folder, wowlab's picks from SteamGridDB, SteamGridDB's top picture, then a gradient in the colours of the character's side. The race icon comes only from your game folder, and the hero banner never does. Reads wowlab's art folder, the character's WowLab.lua (as of your last logout or /reload) and the race table wowlab has downloaded for your game version; nothing is downloaded and nothing changes. Without --character, the character whose lab-addon record was written last; --all shows one line for every one.
 
 **`--json` output:** `ArtShowReport`.
 
