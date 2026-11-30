@@ -105,7 +105,7 @@ wowlab snap import ~/wowlab-backup.zip                # on the other one
 wowlab undo
 ```
 
-Undoes the **most recent** change wowlab made to your game files (a `snap restore`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate` or `crew note`, and on main (not yet in a release; next: v0.5) `crew send`, or an earlier undo), from the snapshot taken before it. It shows you the change it is about to undo, with the bindings, macros, settings and SavedVariables lines by name, and asks first.
+Undoes the **most recent** change wowlab made to your game files (a `snap restore`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate`, `crew note` or `crew send`, or an earlier undo), from the snapshot taken before it. It shows you the change it is about to undo, with the bindings, macros, settings and SavedVariables lines by name, and asks first.
 
 - **One step only.** An undo is itself a change, so running `wowlab undo` a second time redoes what the first undid. To go further back, pick an older snapshot with `snap list` and put it back with `snap restore`.
 - **Strict.** The journal is read again after you answer, and the undo is refused if another change was recorded in the meantime. Only the change you were shown is undone. `--expect` does the same across two runs.

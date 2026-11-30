@@ -29,14 +29,14 @@ Lines are kept byte for byte. One owner-granted exception exists for safety: a s
 
 ## What else reads it
 
-- **`wowlab crew scan-log`** reads your logs for the players who fought you in the open world, and keeps them in wowlab's crew database ([Crew](Crew#matches-and-open-world-fights)). **On main, not yet in a release (next: v0.5).** It also reads your killing blows on players and your deaths to them in battlegrounds and arenas ([Battleground killing blows](Crew#battleground-killing-blows)).
+- **`wowlab crew scan-log`** reads your logs for the players who fought you in the open world, and keeps them in wowlab's crew database ([Crew](Crew#matches-and-open-world-fights)). **New in v0.5.0.** It also reads your killing blows on players and your deaths to them in battlegrounds and arenas ([Battleground killing blows](Crew#battleground-killing-blows)).
 - **The Live section** of `wowlab ui`, and `wowlab live recap`, read the latest battleground or arena from the newest log ([Live](Live)).
-- **On main, not yet in a release (next: v0.5).** **`wowlab log practice`** sums up one practice session ([below](#a-practice-session-log-practice)).
-- **The lab-addon switches the log for you**: on in the open world, off in an instance, in a raid group and after a while with no combat. To log a battleground, type `/combatlog` once WowLab says the log is off; `/wowlab combatlog off` pauses the switch ([Logging a battleground](Live#logging-a-battleground)). **On main, not yet in a release (next: v0.5).** The lab-addon on main turns the log on in battlegrounds and arenas too, so no `/combatlog` is needed there.
+- **New in v0.5.0.** **`wowlab log practice`** sums up one practice session ([below](#a-practice-session-log-practice)).
+- **The lab-addon switches the log for you**: on in the open world and, since v0.5.0, in battlegrounds and arenas; off in dungeons, raids, a raid group outside a battleground and after a while with no combat. Do not type `/combatlog` in a battleground: it would switch the log off. `/wowlab combatlog off` pauses the switch ([Logging a battleground](Live#logging-a-battleground)).
 
 ## A practice session: `log practice`
 
-**On main, not yet in a release (next: v0.5).** Players on v0.4.0 do not have it.
+**New in v0.5.0.**
 
 ```bash
 wowlab log practice                       # the newest log's segments

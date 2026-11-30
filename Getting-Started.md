@@ -2,14 +2,14 @@
 
 wowlab runs on your own computer. There is no hosted version, by design. Install it from PyPI or the release page, use the Mac app, or run it from source.
 
-This wiki describes the current release, **v0.4.0** (2026-11-29). A source checkout of `main` may have more.
+This wiki describes the current release, **v0.5.0** (2026-11-30). A source checkout of `main` may have more.
 
 ## What you need
 
 - [uv](https://docs.astral.sh/uv/), which brings Python 3.12 with it. (The Mac app needs nothing else.)
 - A World of Warcraft install, to *use* the tools.
 
-wowlab is developed on macOS. **Windows is not supported for now**: the test suite no longer runs on Windows, and v0.4.0 has no Windows app. The wheel may still install there, untested. Linux is untested: CI runs the test suite on Linux, but there is no native Linux client, so a Linux install means Wine, Lutris or Proton, and wowlab finds it only when you point it there.
+wowlab is developed on macOS. **Windows is not supported for now**: the test suite no longer runs on Windows, and v0.5.0 has no Windows app. The wheel may still install there, untested. Linux is untested: CI runs the test suite on Linux, but there is no native Linux client, so a Linux install means Wine, Lutris or Proton, and wowlab finds it only when you point it there.
 
 ## Install
 
@@ -28,21 +28,21 @@ For a quick check in the terminal instead: `uvx --python 3.12 wowlab doctor`. To
 uv tool install --python 3.12 wowlab
 ```
 
-`uv tool upgrade wowlab` updates it later.
+`uv tool upgrade wowlab` updates it later. After updating to v0.5.0, run `wowlab addon install lab` once, with the game closed: the record on a player's tooltip, the crew book's whisper, invite and Trade-channel switches, and the combat log in battlegrounds and arenas are in the new lab-addon.
 
-**From the release page**, if you want the file the release built, named by its fingerprint. The current release is [v0.4.0](https://github.com/sandgraal/wowlab/releases/tag/v0.4.0):
+**From the release page**, if you want the file the release built, named by its fingerprint. The current release is [v0.5.0](https://github.com/sandgraal/wowlab/releases/tag/v0.5.0):
 
 ```bash
-uv tool install --python 3.12 https://github.com/sandgraal/wowlab/releases/download/v0.4.0/wowlab-0.4.0-py3-none-any.whl#sha256=d0a892531aa7f1d5fe275da2df2219f530ec0641c98ab5cc224e86d1da929ba0
+uv tool install --python 3.12 https://github.com/sandgraal/wowlab/releases/download/v0.5.0/wowlab-0.5.0-py3-none-any.whl#sha256=c136c18d40876b54d9196fcd8531225e8e8349263f4ecd566eb208aa5c749421
 ```
 
-The `#sha256=` part is the wheel's fingerprint, the same as its line in the release's `SHA256SUMS`. `uv tool install` does not check it for you. PyPI holds the release's own two files, byte for byte: the SHA-256 PyPI lists at `https://pypi.org/pypi/wowlab/0.4.0/json` equals the lines in `SHA256SUMS`. To check a download yourself (`sha256sum -c SHA256SUMS --ignore-missing`, or `gh attestation verify`, which proves the release workflow built it) and install that very file, follow [the install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#getting-wowlab).
+The `#sha256=` part is the wheel's fingerprint, the same as its line in the release's `SHA256SUMS`. `uv tool install` does not check it for you. PyPI holds the release's own two files, byte for byte: the SHA-256 PyPI lists at `https://pypi.org/pypi/wowlab/0.5.0/json` equals the lines in `SHA256SUMS`. To check a download yourself (`sha256sum -c SHA256SUMS --ignore-missing`, or `gh attestation verify`, which proves the release workflow built it) and install that very file, follow [the install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#getting-wowlab).
 
 If `wowlab` is not found after `uv tool install` said it worked, run `uv tool update-shell` and open a new terminal.
 
 ### The Mac app (Apple silicon)
 
-No terminal and no uv needed. Download [`wowlab-0.4.0-macos-arm64.zip`](https://github.com/sandgraal/wowlab/releases/download/v0.4.0/wowlab-0.4.0-macos-arm64.zip), double-click it to get `wowlab.app`, and drag that into Applications. Intel Macs use the install lines above.
+No terminal and no uv needed. Download [`wowlab-0.5.0-macos-arm64.zip`](https://github.com/sandgraal/wowlab/releases/download/v0.5.0/wowlab-0.5.0-macos-arm64.zip), double-click it to get `wowlab.app`, and drag that into Applications. Intel Macs use the install lines above.
 
 The app is not signed by an Apple developer account, so the first time macOS refuses to open it. On macOS 15 and later: click **Done**, open **System Settings → Privacy & Security**, click **Open Anyway** beside the line about `wowlab`, then open the app again and choose **Open Anyway**. macOS remembers this.
 
@@ -50,7 +50,7 @@ The app opens a Terminal window that runs `wowlab ui`, and your browser opens. C
 
 ### No Windows app
 
-Windows is not supported for now, and the Windows build is paused: v0.4.0 comes with no Windows app. The v0.2.1 to v0.3.0 Windows apps stay on their release pages as they were, never run by anyone on a real Windows install and no longer tested. [The install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#the-windows-app-64-bit-no-terminal-needed) says more.
+Windows is not supported for now, and the Windows build is paused: v0.5.0 comes with no Windows app, and neither did v0.4.0. The v0.2.1 to v0.3.0 Windows apps stay on their release pages as they were, never run by anyone on a real Windows install and no longer tested. [The install guide](https://github.com/sandgraal/wowlab/blob/main/docs/INSTALL.md#the-windows-app-64-bit-no-terminal-needed) says more.
 
 ### From source
 
@@ -144,7 +144,7 @@ wowlab addons check            # which addons load on this game version
 ## Things worth knowing up front
 
 - **Close the game before anything that writes.** The write gate refuses while the game is running. The game rewrites its settings and SavedVariables files when you log out or `/reload`, so an outside edit made while the game runs is lost.
-- **Only ten commands change your install:** `snap restore`, `undo`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, and `crew forget`, `crew rate` and `crew note`; on main (not yet in a release; next: v0.5), `crew send` makes eleven. Every one goes through the write gate, shows a plan and asks first unless you pass `--yes` (most also take `--dry-run`). In [`wowlab ui`](Browser-View#running-commands-from-the-page) they run first as a plan and change files only when you press Confirm. Everything else reads, or writes only to wowlab's own data folder. See the [Command Reference](Command-Reference).
+- **Only eleven commands change your install:** `snap restore`, `undo`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, and `crew forget`, `crew rate`, `crew note` and `crew send`. Every one goes through the write gate, shows a plan and asks first unless you pass `--yes` (most also take `--dry-run`). In [`wowlab ui`](Browser-View#running-commands-from-the-page) they run first as a plan and change files only when you press Confirm. Everything else reads, or writes only to wowlab's own data folder. See the [Command Reference](Command-Reference).
 - **Answers first.** Commands such as `doctor`, `char gear`, `char binds`, `char macros`, `macros check` and `binds coach` print their answer, then one line counting the standing notes. `--notes` prints the notes.
 - **Everything has `--json`.** Every command that reports something can print machine-readable JSON instead. When a `--json` run ends in an error, it still prints one JSON object with `kind`, `message`, `exit_code` and `notes`.
 - **Exit codes:** `0` ok, `1` error (and `explain` of a path that matches nothing), `2` usage, `3` refused by the write gate. A command piped into `head` exits with its own status, with no broken-pipe message.
@@ -174,8 +174,9 @@ In your platform's user data folder (`~/Library/Application Support/wowlab/` on 
 | `links.json` | the addresses you pasted for your characters with `wowlab char link set` or **Your links** |
 | `blizzard/` | the public profiles `wowlab blizzard fetch` saved, the newest 20 fetches per character |
 | `sim-exports/` | the files `wowlab char sim-export --out` writes |
+| `art/` | the pictures `wowlab ui` shows for your characters, each kept once, with your pins and the art level, up to 200 MB ([Art](Art)) |
 
-Two things live in wowlab's settings folder instead (`~/Library/Application Support/wowlab/` on macOS too, `~/.config/wowlab/` on Linux): the Blizzard API client `wowlab blizzard login` keeps, readable by you only, and a `twink.toml` of your own for `wowlab char twink`, if you make one. `wowlab blizzard status` prints where the API client is.
+Three things live in wowlab's settings folder instead (`~/Library/Application Support/wowlab/` on macOS too, `~/.config/wowlab/` on Linux): the Blizzard API client `wowlab blizzard login` keeps and the SteamGridDB key `wowlab art key set` keeps, each readable by you only, and a `twink.toml` of your own for `wowlab char twink`, if you make one. `wowlab blizzard status` prints where the API client is.
 
 ## Next
 

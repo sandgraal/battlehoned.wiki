@@ -6,7 +6,7 @@ Nothing in the crew book is ever sent anywhere. `wowlab crew --help` says what i
 
 > The crew book keeps, for each player in your party or raid and on either team in a battleground or arena, what the game shows of them: name, realm, guild, class, race, faction, spec, level, role, honor level and the game's ID for the character, when you first and last grouped, how many times and in which instance, how many matches with and against you and how they ended, their scoreboard line from the latest match, the teams of each match, and your own rating and note. It keeps them in WowLab.lua (and probably the game's backup of it, WowLab.lua.bak) in this game account's SavedVariables folder, in wowlab's snapshots of it, and in wowlab's own crew database on this computer, which keeps them after the game's list drops them. Nothing is sent anywhere.
 
-**On main, not yet in a release (next: v0.5).** The help adds two sentences before the last, and the last says more:
+**New in v0.5.0.** The help adds two sentences before the last, and the last says more:
 
 > While the book is on, that database also keeps what the Spy addon saved for your characters: each player Spy saw, when and where, its kill-on-sight list, its counts and its list of fights. With its chat switches on in game, each off until you turn it on (/wowlab crew whispers on, invites on, trade on), it also keeps the whispers you get and send, the group invites you get and the Trade-channel lines that link an item, each with the time, the other player's name and the game's ID for the character, and what was said. WowLab and wowlab send nothing; an app that backs up SavedVariables (the CurseForge app's addon sync, if it is on) copies this file with the rest.
 
@@ -20,7 +20,7 @@ Nothing in the crew book is ever sent anywhere. `wowlab crew --help` says what i
 | `/wowlab crew who` | Prints a line for everyone in your group the book already knows. |
 | `/wowlab crew good`, `bad`, `clear` | Rates a player good or bad, or drops the rating. Give the player as `Name-Realm`, or nothing to use your target when it is another player. A name without a `-` is refused, so a typo never lands on your target. |
 | `/wowlab crew note <text>` | Writes your note about a player (`Name-Realm` first, or your target). Empty text drops the note. |
-| `/wowlab crew whispers on`, `invites on`, `trade on` | *On main, not yet in a release (next: v0.5).* Keeps your whispers, the group invites you get, or Trade-channel lines that link an item. Each is off until you turn it on; `off` stops it. See [Whispers, invites and Trade lines](#whispers-invites-and-trade-lines). |
+| `/wowlab crew whispers on`, `invites on`, `trade on` | *New in v0.5.0.* Keeps your whispers, the group invites you get, or Trade-channel lines that link an item. Each is off until you turn it on; `off` stops it. See [Whispers, invites and Trade lines](#whispers-invites-and-trade-lines). |
 
 While it is on, the addon says so once after each login or `/reload`. When a player you rated or noted joins your group, one line in your own chat frame says who, your rating and your note. Nothing is ever sent: no chat message, whisper or addon message. A change is kept at your next logout or `/reload`; a crash loses it.
 
@@ -34,7 +34,7 @@ Which scoreboard fields the game gives, and that its side and winner numbers mea
 
 Out of combat, while the book is on, the game's tooltip for a player the book holds gains one line: your rating, how many matches they were with you and against you, and the start of your note (the stored note is not shortened). Each part shows only when there is one, and there is no line when there is none of the three. Nothing is shown in combat or after `/wowlab crew off`. That the game offers the tooltip hook this needs, and that the line appears both in the world and on unit frames, are not yet confirmed; a client without the hook shows no line, and `/wowlab crew` says so.
 
-**On main, not yet in a release (next: v0.5).** A second line can follow it: your record against the player, sent from wowlab. See [Your record on the tooltip](#your-record-on-the-tooltip).
+**New in v0.5.0.** A second line can follow it: your record against the player, sent from wowlab. See [Your record on the tooltip](#your-record-on-the-tooltip).
 
 ### Full names and region
 
@@ -42,7 +42,7 @@ With the book on, the lab-addon also asks the game, out of combat and a limited 
 
 ### Whispers, invites and Trade lines
 
-**On main, not yet in a release (next: v0.5).** Players on v0.4.0 do not have it.
+**New in v0.5.0.**
 
 With the book on, the lab-addon can keep three more things. Each has its own switch, and each is off until you turn it on:
 
@@ -82,7 +82,7 @@ wowlab crew sync                           # copy what is new into wowlab's crew
 
 `crew list`, `crew show` and `crew matches` sync first, then answer from the database; `crew show` says when only the database still keeps a player. None of them changes anything in your game folder. When the book is not the one the database was filled from, or wowlab put `WowLab.lua` back since the last sync (a restore, undo or merge), the sync shows what it would change and asks first, and it never lowers a count.
 
-**On main, not yet in a release (next: v0.5).** `crew sync` also does this:
+**New in v0.5.0.** `crew sync` also does this:
 
 - **It takes what the Spy addon saved**, for every character of the book's game account, while the book is on: each sighting (when, where, level, guild, hostile or not), its kill-on-sight list, its counts and the fights it recorded. Every value keeps Spy as its source. Spy's files are never changed. When the book is off, nothing is taken, and the sync says so. A player only Spy saw is kept in the database too.
 - **A held sync takes `--yes`**, and `--expect` with the two pins an earlier `--json` run printed (`target_sha256:plan_sha256`): the sync goes ahead only if `WowLab.lua` and the plan are still the same, else it is refused (exit 3) and nothing is synced. A book that is not held syncs as `crew list`'s sync does, with `--yes` or without.
@@ -99,8 +99,8 @@ wowlab crew show Somename-Somerealm        # everything kept about one player
 Both read only, as of your last logout or `/reload`, and say so when the book was never turned on. Name a player as `crew list` shows them; case, spaces and apostrophes are ignored when no name matches exactly.
 
 - **`crew list`** takes `--rated`, `--noted`, `--search`, `--faced` (only players who were against you in a match), `--allied` (only players who were with you), `--map TEXT`, `--since YYYY-MM-DD` (in this computer's time), `--world` (only players met in the open world), `--nemeses` and `--rivals` ([below](#nemeses-and-rival-teams)), and `--sort` with `last`, `met`, `name`, `faced`, `allied`, `world`, `deaths` or `team_losses`. Each line shows the player's class, level and spec, how many matches with and against you, and the other names the same character is kept under.
-- **On main, not yet in a release (next: v0.5).** **`crew list --spy`** keeps only the players the Spy addon saw, latest seen first, and `--sort spy` puts the latest seen by Spy first. Their lines say "seen by Spy DATE; you were in PLACE when Spy last placed them", and "kill on sight in Spy" when one of your characters' Spy has them on its kill-on-sight list. A level Spy only guessed says "(a guess)".
-- **`crew show`** prints everything kept about one player: race, faction, spec in their latest match, honor level and the game's id for the character; matches with and against you and how many your side won; their latest match and their scoreboard line from it; **Also seen as**, the other names the book keeps for the same character (renamed or moved realm), found by the game's id; their name in game, with the date the game gave it; their record against you and the fights it is added up from; and their [profile links](#profile-links). **On main, not yet in a release (next: v0.5).** On main it also prints their **Messages** (how many whispers, invites and Trade-channel lines wowlab keeps from them, and the latest of each, with the price a Trade line asks), their battleground and arena killing blows ([below](#nemeses-and-rival-teams)), what Spy saw of them (when it last saw them, where you were when Spy last placed them, whether they are on Spy's kill-on-sight list, the fights Spy recorded, and whether Spy still lists them), and "In the game's list: never" for a player only wowlab's database keeps, such as one only Spy or a combat log saw.
+- **New in v0.5.0.** **`crew list --spy`** keeps only the players the Spy addon saw, latest seen first, and `--sort spy` puts the latest seen by Spy first. Their lines say "seen by Spy DATE; you were in PLACE when Spy last placed them", and "kill on sight in Spy" when one of your characters' Spy has them on its kill-on-sight list. A level Spy only guessed says "(a guess)".
+- **`crew show`** prints everything kept about one player: race, faction, spec in their latest match, honor level and the game's id for the character; matches with and against you and how many your side won; their latest match and their scoreboard line from it; **Also seen as**, the other names the book keeps for the same character (renamed or moved realm), found by the game's id; their name in game, with the date the game gave it; their record against you and the fights it is added up from; and their [profile links](#profile-links). **New in v0.5.0.** It also prints their **Messages** (how many whispers, invites and Trade-channel lines wowlab keeps from them, and the latest of each, with the price a Trade line asks), their battleground and arena killing blows ([below](#nemeses-and-rival-teams)), what Spy saw of them (when it last saw them, where you were when Spy last placed them, whether they are on Spy's kill-on-sight list, the fights Spy recorded, and whether Spy still lists them), and "In the game's list: never" for a player only wowlab's database keeps, such as one only Spy or a combat log saw.
 
 ## Matches and open-world fights
 
@@ -113,7 +113,7 @@ wowlab crew matches --world                # the open-world fights those logs he
 
 - **`crew matches`** lists the battlegrounds and arenas the crew database keeps, newest first: when, on which map, whether your side won, and who was with you and against you. A solo shuffle is shown as a shuffle, with everyone in it and no one result. With you and against you are the teams of that match, not factions.
 - **`crew scan-log`** reads your combat logs (the game writes one while `/combatlog` is on) for the players who fought you outside dungeons, raids, battlegrounds and arenas, and keeps them in the crew database with who fought beside you and how each fight ended. Without a path, it reads every log in the game's `Logs/` folder it has not read before (the newest 1,000), oldest first; a log that grew is read on from where the last read stopped, and one that cannot be read is skipped and named. Nothing in your game folder changes.
-- **On main, not yet in a release (next: v0.5).** In battlegrounds and arenas, `crew scan-log` also reads your killing blows on players and your deaths to them ([below](#battleground-killing-blows)), and says how many it found.
+- **New in v0.5.0.** In battlegrounds and arenas, `crew scan-log` also reads your killing blows on players and your deaths to them ([below](#battleground-killing-blows)), and says how many it found.
 - **`crew matches --world`** lists those fights: when, where, who was against you and with you, and how each ended.
 
 What the log can show: only what the game wrote while `/combatlog` was on, and only what it showed you (your own hits always, other players' only near you). Only damage counts so far: a player who only stunned, feared or missed you is not counted. A duel cannot be told from the log, so one fought in the open world counts as a fight. The game writes the log in chunks, so a read while you play lags behind.
@@ -138,9 +138,9 @@ Each player you fought has a record against you: the fights, the killing blows e
 
 The two are kept apart: a lost match never makes a nemesis. On the command line: `wowlab crew list --nemeses` (most killed by them first) and `--rivals` (most team losses to them first); `wowlab crew show` lists the fights a record is added up from. On the Crew tab, a player gets a **Nemesis** or **Rival team** badge, the Matches filter has **Your nemeses** and **Rival teams**, each with its rule above the table, and the Order box can put **Most killed by them** or **Most team losses to them** first.
 
-In v0.4.0, killing blows come from the open-world fights `crew scan-log` read, and a battleground's own killing blows and Spy's counts are not part of the record.
+In v0.4.0, killing blows came only from the open-world fights `crew scan-log` read; a battleground's own killing blows and Spy's fights were not part of the record.
 
-**On main, not yet in a release (next: v0.5).** The fights the Spy addon recorded count too:
+**New in v0.5.0.** The fights the Spy addon recorded count too:
 
 - A fight Spy recorded as your own or your pet's kill counts as your killing blow, and one it recorded as your death as theirs. Spy guesses some of those from who had you targeted.
 - A kill Spy credits to your group, and a win it only guesses, count as neither.
@@ -149,7 +149,7 @@ In v0.4.0, killing blows come from the open-world fights `crew scan-log` read, a
 
 ### Battleground killing blows
 
-**On main, not yet in a release (next: v0.5).** A battleground's and an arena's own killing blows count toward the record too, read from your combat logs by `crew scan-log`:
+**New in v0.5.0.** A battleground's and an arena's own killing blows count toward the record too, read from your combat logs by `crew scan-log`:
 
 - **The log is on there.** The lab-addon's combat-log switch now turns the log on when you enter a battleground or an arena ([Logging a battleground](Live#logging-a-battleground)).
 - **What is read**: only your killing blows on players and your deaths to them. A death goes to the player whose hit killed you. When the log shows no killing hit and nothing but a player hit you just before, it goes to the one who last hurt you in the 30 seconds before ("they hit you last"). A death to a creature, a guard or a fall goes to no one.
@@ -162,7 +162,7 @@ No battleground's combat log has been checked yet, so how the game writes killin
 
 ## Your record on the tooltip
 
-**On main, not yet in a release (next: v0.5).** Players on v0.4.0 do not have it.
+**New in v0.5.0.**
 
 Hovering a player in game adds a line under the crew book's line, for example:
 
@@ -187,7 +187,7 @@ That the line shows as described in game is not yet confirmed.
 
 ## Trade-channel prices
 
-**On main, not yet in a release (next: v0.5).** Players on v0.4.0 do not have it.
+**New in v0.5.0.**
 
 ```bash
 wowlab crew prices                         # the newest 500 Trade lines and what they ask
@@ -202,7 +202,7 @@ A player you open on the Crew tab (from the list, the match history or the open-
 
 - **The region.** An address uses the player's region: the one a combat log gave for them, else your own region, as the crew book recorded it or your game's settings name it. **wowlab assumes every player is in your region; that is not yet confirmed.** `crew show` says where the region came from. When the crew book and your settings name different regions, wowlab names both and uses neither.
 - **No link, and why.** A player with no second name, or no region known, gets no armory or Journey Companion link, and the reason is shown instead. Raider.IO's link waits until wowlab knows the player's ruleset.
-- **On main, not yet in a release (next: v0.5).** **A portrait.** A Crew row shows the player's portrait only when you fetched their Blizzard profile: your browser loads it from Blizzard's picture site, the address Blizzard's API gave. See [What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine).
+- **New in v0.5.0.** **A portrait.** A Crew row shows the player's portrait only when you fetched their Blizzard profile: your browser loads it from Blizzard's picture site, the address Blizzard's API gave. See [What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine).
 
 ## Seen by Spy
 
@@ -218,7 +218,7 @@ wowlab spy show First-Second         # everything Spy saved about one player
 - **`spy list`** lists the players Spy saw, with the character that saw them, as of your last logout or `/reload`: class, race, level, guild, when and where Spy last recorded them, and the killing blows and deaths it counted. `--enemies` keeps the players Spy marked as enemies, and `--character` one character's list.
 - **`spy show`** shows everything Spy saved about one player: what each of your characters saw, kill on sight, ignored, the fights it counted, and your notes and tags.
 - On the Crew tab, the **Seen by Spy** panel shows the same list (press **Show what Spy saw**), with each player's [profile links](#profile-links).
-- **On main, not yet in a release (next: v0.5).** `crew sync` also takes what Spy saw into wowlab's crew database, while the crew book is on ([above](#the-crew-database-and-crew-sync)), so Spy's players are in the crew list too: `crew list --spy`, the **Seen by Spy** choice of the Matches filter, a **Last seen by Spy** column and a **Kill on sight** badge. Their fights count in the [record against you](#nemeses-and-rival-teams).
+- **New in v0.5.0.** `crew sync` also takes what Spy saw into wowlab's crew database, while the crew book is on ([above](#the-crew-database-and-crew-sync)), so Spy's players are in the crew list too: `crew list --spy`, the **Seen by Spy** choice of the Matches filter, a **Last seen by Spy** column and a **Kill on sight** badge. Their fights count in the [record against you](#nemeses-and-rival-teams).
 
 What to know about Spy's data: it keeps hostile players only, and drops one it has not seen for 90 days by default (Spy's purge setting, which `spy list --notes` names for each character). Its place and time for a player can be from different moments, since it records the place when it first notices a player. Some of its counts are guesses. Each of your characters has its own Spy list, so a player two of them saw is listed once for each, and a character whose Spy takes the lists other Spy users share is named.
 
@@ -235,7 +235,7 @@ These make the same changes as the in-game commands, through the [write gate](Sa
 
 **What `crew forget` removes:** the player from `WowLab.lua`, from the game's backup of it (`WowLab.lua.bak`), and from wowlab's crew database and its copies, every match included. The history only the database held is gone for good. If the name is also in your note about another player, the forget is refused and says which note to change. When wowlab keeps the same character under another name too (found by the game's id), the forget says so and names it: forget those names too to remove the character.
 
-**On main, not yet in a release (next: v0.5).** A forget also takes the player out of the records `crew send` wrote for the tooltip, and takes their whispers, invites and Trade lines out of the book, its backup, wowlab's crew database and its copies, with any kept whisper or Trade line that names them. `crew forget --all` empties the three lists and leaves the switches as they are. When the Spy addon still keeps the player, the forget says so: wowlab never changes Spy's files, so the next sync takes what Spy holds of them again; remove them in Spy to keep them out.
+**New in v0.5.0.** A forget also takes the player out of the records `crew send` wrote for the tooltip, and takes their whispers, invites and Trade lines out of the book, its backup, wowlab's crew database and its copies, with any kept whisper or Trade line that names them. `crew forget --all` empties the three lists and leaves the switches as they are. When the Spy addon still keeps the player, the forget says so: wowlab never changes Spy's files, so the next sync takes what Spy holds of them again; remove them in Spy to keep them out.
 
 **What it does not reach:**
 
@@ -255,7 +255,7 @@ In `wowlab ui`, **Characters** has a **Crew** tab beside All characters and Char
 - **One player**: pick a row for everything kept about them, as `wowlab crew show` prints it, with their profile links and the Blizzard profile panel. Names, guilds, notes, instance and map names are other people's text, shown exactly as text and never as a link.
 - **Your rating**, **Your note** and **Forget this player…** run `crew rate`, `crew note` and `crew forget`. Each shows its plan first and changes nothing until you press **Confirm**, and Confirm is refused if the crew book's files changed after the plan.
 - **Seen by Spy**: the panel [above](#seen-by-spy).
-- **On main, not yet in a release (next: v0.5).**
+- **New in v0.5.0.**
   - **Matches** has a **Seen by Spy** choice, **Order** has **Latest seen by Spy first**, the list has a **Last seen by Spy** column, and a player on a Spy kill-on-sight list gets a **Kill on sight** badge.
   - **The record on the in-game tooltip**: **Send records to the game** runs `crew send`, as a plan first and for real only when you press **Confirm**.
   - **A sync waits for you** appears when the sync is held: **Show the plan**, then **Confirm**.

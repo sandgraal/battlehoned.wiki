@@ -13,6 +13,7 @@
 - [Live](Live)
 - [Lookup](Lookup)
 - [Addons](Addons)
+- [Art](Art)
 - [Snapshots and Undo](Snapshots-and-Undo)
 - [Profiles](Profiles)
 - [SavedVariables and Merging](SavedVariables-and-Merging)

@@ -26,7 +26,7 @@ wowlab discovers flavor folders, product codes and versions from your install in
 
 ## Does it run on Windows?
 
-Not for now. Windows is not supported: the test suite no longer runs on Windows, and v0.4.0 comes with no Windows app (the Windows build is paused). The wheel may still install there, untested. On a Mac, use the Mac app or install from PyPI with uv. Linux is untested.
+Not for now. Windows is not supported: the test suite no longer runs on Windows, and v0.5.0 comes with no Windows app (the Windows build is paused). The wheel may still install there, untested. On a Mac, use the Mac app or install from PyPI with uv. Linux is untested.
 
 ## Why does my edit disappear when I log out?
 
@@ -38,7 +38,7 @@ Because the lab-addon's data is written at logout, `/reload` or a clean exit, an
 
 ## Downloading a game table fails in v0.4.0.
 
-In v0.4.0, every table download from wago.tools fails since 2026-11-29, when wago.tools changed how it names the file in its reply: the error says it asked for one file name and got a `Content-Disposition` it did not expect. That stops `db2 fetch`, `names fetch`, `lookup --fetch`, `char model`, `char twink` and the Download buttons in `wowlab ui`. The fix is on main, not yet in a release (next: v0.5). A table already downloaded keeps working. See [Game Data](Game-Data#network-access).
+In v0.4.0, every table download from wago.tools fails since 2026-11-29, when wago.tools changed how it names the file in its reply: the error says it asked for one file name and got a `Content-Disposition` it did not expect. That stops `db2 fetch`, `names fetch`, `lookup --fetch`, `char model`, `char twink` and the Download buttons in `wowlab ui`. v0.5.0 fixes it: update with `uv tool upgrade wowlab`, or download the v0.5.0 Mac app. A table already downloaded keeps working. See [Game Data](Game-Data#network-access).
 
 ## My characters show numbers instead of race and profession names.
 
@@ -58,7 +58,11 @@ Not from wowlab. The customization sandbox is data only: it explores options, ch
 
 ## Does it upload anything?
 
-Never. There are no accounts, no server and no telemetry. wowlab makes a network request only when you ask for it: public game data from wago.tools (`wowlab doctor --check-builds`, `wowlab db2`, `wowlab looks`, `wowlab names fetch`, the first `wowlab char model` or `wowlab char twink` for a game version, and `wowlab lookup --fetch`), and a character's public profile from Blizzard's API with an API client you created yourself (`wowlab blizzard fetch`). Plain `wowlab doctor` makes none. A link to another site opens in your own browser, and only when you click it. On main (not yet in a release; next: v0.5), `wowlab ui` also shows item icons and, for a player whose Blizzard profile you fetched, a portrait: your browser loads them from Wowhead's icon site and Blizzard's picture site. The full list: [What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine).
+Never. There are no accounts, no server and no telemetry. wowlab makes a network request only when you ask for it: public game data from wago.tools (`wowlab doctor --check-builds`, `wowlab db2`, `wowlab looks`, `wowlab names fetch`, the first `wowlab char model` or `wowlab char twink` for a game version, and `wowlab lookup --fetch`), and a character's public profile from Blizzard's API with an API client you created yourself (`wowlab blizzard fetch`). Plain `wowlab doctor` makes none. A link to another site opens in your own browser, and only when you click it. `wowlab ui` also shows item icons and, for a player whose Blizzard profile you fetched, a portrait: your browser loads them from Wowhead's icon site and Blizzard's picture site. And at art level `full` (the default), only once you have kept a SteamGridDB key of your own with `wowlab art key set`, `wowlab art fill` and the Character tab ask SteamGridDB for the pictures your game folder could not fill; without a key nothing is asked of it, and nothing from your game folder or about your characters is sent ([Art](Art)). The full list: [What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine).
+
+## Where do the pictures in `wowlab ui` come from?
+
+The character art (background, hero banner, crest, logo, race, class and spec icons) comes from wowlab's own art folder: first from the game's own files on your computer, read only, then, only at art level `full` and with a SteamGridDB key of your own, from SteamGridDB, for the slots your game folder could not fill. Until a picture is there, its box shows a gradient in the side's colours. `wowlab art level install` keeps it to your game folder, and `wowlab art level off` to gradients. The page does not name the SteamGridDB pictures' authors yet; `wowlab art show` does. See [Art](Art).
 
 ## Why does wowlab need my own Blizzard API client?
 
@@ -66,7 +70,7 @@ Blizzard's API answers only a registered client, and wowlab has no server to hol
 
 ## Does the lab-addon keep other players' names?
 
-Only if you turn its crew book on in game with `/wowlab crew on`; it is off until then, and it sends nothing anywhere. Once on, it keeps what the game shows of the players you group with and of both teams in your battlegrounds and arenas: name, realm, guild, class, race, faction, spec, level, role, honor level, the game's id for the character and their scoreboard line from the latest match, with your own rating and note, and the full name the game gives for each of them. `wowlab crew forget` removes a player. **On main, not yet in a release (next: v0.5).** If you run `wowlab crew send`, `WowLab.lua` also holds your record against each player, under their name, for the tooltip line; `crew forget` takes a player out of it too. See [Crew](Crew).
+Only if you turn its crew book on in game with `/wowlab crew on`; it is off until then, and it sends nothing anywhere. Once on, it keeps what the game shows of the players you group with and of both teams in your battlegrounds and arenas: name, realm, guild, class, race, faction, spec, level, role, honor level, the game's id for the character and their scoreboard line from the latest match, with your own rating and note, and the full name the game gives for each of them. `wowlab crew forget` removes a player. **New in v0.5.0.** If you run `wowlab crew send`, `WowLab.lua` also holds your record against each player, under their name, for the tooltip line; `crew forget` takes a player out of it too. See [Crew](Crew).
 
 ## Does the lab-addon keep my macros and my character's name?
 
@@ -88,7 +92,7 @@ With the crew book on, `WowLab.lua`, its `.bak`, your snapshots and `wowlab crew
 
 ## Is there an installer or a hosted version?
 
-There is no hosted version, by design: wowlab runs on your own computer. You can install it from PyPI with uv (`uv tool install --python 3.12 wowlab`), or download the Mac app (Apple silicon) from the release page. v0.4.0 has no Windows app. See [Getting Started](Getting-Started#install).
+There is no hosted version, by design: wowlab runs on your own computer. You can install it from PyPI with uv (`uv tool install --python 3.12 wowlab`), or download the Mac app (Apple silicon) from the release page. v0.5.0 has no Windows app. See [Getting Started](Getting-Started#install).
 
 ## I installed v0.1.0. How do I upgrade?
 

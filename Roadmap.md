@@ -58,28 +58,35 @@ Released as v0.4.0 on 2026-11-29, with no Windows app:
 - **The twink and PvP companion, first parts**: twink gaps (`wowlab char twink`), [Lookup](Lookup) from QuestieDB, the game's hotfix cache, public profiles from Blizzard with your own API client, where each [addon](Addons) came from, commands the game does not know, and keys by the game's names.
 - Also: `wowlab macros fix`, `wowlab snap rm`, and a lab-addon that keeps your macros, the commands on your keys and your character's name, realm and guild, and switches the combat log by place.
 
-## Next
+### The record on the tooltip, the PvP book from Spy and battlegrounds, practice, share strings and art: v0.5.0
 
-### On main, not yet in a release (next: v0.5)
+Released as v0.5.0 on 2026-11-30, with no Windows app:
 
 - **Your record on the tooltip**: `wowlab crew send` writes your record against each player for a line on their tooltip in game; it needs the new lab-addon. See [Crew](Crew#your-record-on-the-tooltip).
 - **Spy feeds the PvP book**: what the Spy addon saw goes into wowlab's crew database, the crew list (`crew list --spy`, Seen by Spy, Kill on sight) and the record against you. See [Crew](Crew#seen-by-spy).
+- **Battleground killing blows**: the lab-addon turns the combat log on in battlegrounds and arenas, and `crew scan-log` counts the killing blows there toward Nemesis. See [Crew](Crew#battleground-killing-blows).
+- **The addon reads more**: whispers, group invites and Trade-channel lines, each behind its own switch and off until you turn it on; `crew show`'s Messages, `wowlab crew prices` and the Crew tab's Messages panel and price list. See [Crew](Crew#whispers-invites-and-trade-lines).
 - **A practice session**: `wowlab log practice` and the Practice tab. See [Combat Log](Combat-Log#a-practice-session-log-practice).
 - **Share strings**: `wowlab share show`, `share diff` and `share save`, and the Share strings panel. See [Addons](Addons#share-strings).
 - **Open in WoWSims**: `wowlab char sim-export --link`. See [Character](Character#open-in-wowsims).
-- **The page reaches every command**: `crew sync --yes` and the held-sync panel, and Backups' **Undo the last change…**. See [The Browser View](Browser-View).
-- **Battleground killing blows**: the lab-addon turns the combat log on in battlegrounds and arenas, and `crew scan-log` counts the killing blows there toward Nemesis. See [Crew](Crew#battleground-killing-blows).
-- **The addon reads more**: whispers, group invites and Trade-channel lines, each behind its own switch and off until you turn it on; `crew show`'s Messages, `wowlab crew prices` and the Crew tab's Messages panel and price list. It needs the new lab-addon. See [Crew](Crew#whispers-invites-and-trade-lines).
 - **Pictures**: item icons on the gear and Twink rows, and portraits on Crew rows for players whose Blizzard profile you fetched. See [What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine).
+- **Art**: the character's side, a background, a hero banner and class and spec icons in `wowlab ui`, from your game folder and, at art level `full` with a SteamGridDB key of your own, SteamGridDB, for the slots your game folder could not fill; the `wowlab art` commands and a 200 MB art folder. The page does not name the pictures' authors yet. See [Art](Art).
+- **The page reaches every command**: `crew sync --yes` and the held-sync panel, and Backups' **Undo the last change…**. See [The Browser View](Browser-View).
 - **Fixed**: table downloads from wago.tools, which fail in v0.4.0. And `wowlab explain` names the CurseForge app's addon sync as a possible writer of saved files, in its restore hint too.
+
+## Next
+
+### On main, not yet in a release (next: v0.6)
+
+- **`wowlab doctor` reports your art**: whether a SteamGridDB key is kept, and whether its file is readable by you only, never the key itself, and how many pictures the art folder holds and their size. A key file other users of your computer can read is not used, and `doctor` lists it as a problem until `wowlab art key set` keeps it again.
 
 ### After that
 
-The step under way is the rest of the twink and PvP companion. The owner picks each step after reviewing the last one, and nothing is built between steps. One thing stays open:
+The steps under way are the rest of the twink and PvP companion, and more of the art. The owner picks each step after reviewing the last one, and nothing is built between steps. One thing stays open:
 
 | Open | Where it stands |
 |---|---|
-| **Windows** | **Paused.** Not supported for now: since 2026-11-24 the test suite no longer runs on Windows, and the Windows build is paused, so v0.4.0 has no Windows app. Windows support may come back later. |
+| **Windows** | **Paused.** Not supported for now: since 2026-11-24 the test suite no longer runs on Windows, and the Windows build is paused, so v0.4.0 and v0.5.0 have no Windows app. Windows support may come back later. |
 
 ## The wider menu
 

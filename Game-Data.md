@@ -45,19 +45,21 @@ wowlab makes a network request only when you ask for public game data from wago.
 
 - `wowlab doctor --check-builds` downloads the public list of game versions and looks for yours in it. Plain `wowlab doctor` makes no network request.
 - `wowlab db2` and `wowlab looks` download the list of versions and tables for one version at a time; a table request names that version.
-- `wowlab names fetch` downloads the four name tables the same way, for each installed version, and only the ones not already downloaded.
+- `wowlab names fetch` downloads the four name tables the same way, for each installed version, and only the ones not already downloaded; since v0.5.0, also the four tables wowlab finds the [art](Art) in your game folder through.
 - The first `wowlab char model` and `wowlab char twink` for a game version download the tables they need, once.
 - `wowlab lookup --fetch`, and **Download zone and item names** on the Look up tab, download the item and zone tables (`ItemSparse` and `AreaTable`); without `--fetch`, `wowlab lookup` makes no request.
 - **Download the talent tables** on the Character tab, and **Download the game's map table** on the Crew tab, download those tables the same way (on the command line, `wowlab db2 fetch TraitNodeEntry` and `wowlab db2 fetch Map`).
-- **On main, not yet in a release (next: v0.5).** **Download spell timings** on the Practice tab downloads the spell table `SpellCooldowns` the same way (`wowlab db2 fetch SpellCooldowns`).
-- **On main, not yet in a release (next: v0.5).** The first `wowlab char twink` for a game version, or the Twink panel, also downloads the item icon tables once, with one attempt: the game's names for the icons on the gear and Twink rows. Each table request sends only the table's name and the game version. The icons themselves are pictures your browser loads from Wowhead's icon site ([What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine)).
+- **New in v0.5.0.** **Download spell timings** on the Practice tab downloads the spell table `SpellCooldowns` the same way (`wowlab db2 fetch SpellCooldowns`).
+- **New in v0.5.0.** The first `wowlab char twink` for a game version, or the Twink panel, also downloads the item icon tables once, with one attempt: the game's names for the icons on the gear and Twink rows. Each table request sends only the table's name and the game version. The icons themselves are pictures your browser loads from Wowhead's icon site ([What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine)).
 
 Once a table is cached, everything that needs it works offline.
+
+The art in `wowlab ui` can also come from SteamGridDB, never from wago.tools, and only with a key of your own: see [Art](Art).
 
 wago.tools is community-run, so wowlab is careful not to lean on it: the test suite replays recorded responses and never calls it live.
 
 > [!WARNING]
-> **Table downloads fail in v0.4.0.** Since 2026-11-29, wago.tools names the file in its reply without quotes, and v0.4.0 refuses every table as an unexpected reply. So `db2 fetch`, `names fetch`, `lookup --fetch`, `char model`, `char twink` and the Download buttons in `wowlab ui` fail there. **On main, not yet in a release (next: v0.5).** The fix keeps the check that the file is exactly the table and game version asked for.
+> **Table downloads fail in v0.4.0; v0.5.0 fixes it.** Since 2026-11-29, wago.tools names the file in its reply without quotes, and v0.4.0 refuses every table as an unexpected reply. So `db2 fetch`, `names fetch`, `lookup --fetch`, `char model`, `char twink` and the Download buttons in `wowlab ui` fail there. Update to v0.5.0; the fix keeps the check that the file is exactly the table and game version asked for.
 
 ## What it powers today
 

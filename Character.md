@@ -1,6 +1,6 @@
 # Character
 
-A character's page in `wowlab ui` (Characters, then **Character**) starts from what the lab-addon recorded at your last logout or `/reload` ([Lab-Addon and Characters](Lab-Addon-and-Characters)). This page covers what v0.4.0 added to it: links to the character's pages on other sites, links you paste yourself, its public profile from Blizzard, its talents in a talent calculator, its look on Purist, its gear for WoWSims, its twink gaps, and the game's own hotfix cache that some of these read. It also covers [Open in WoWSims](#open-in-wowsims), which is on main and not yet in a release (next: v0.5).
+A character's page in `wowlab ui` (Characters, then **Character**) starts from what the lab-addon recorded at your last logout or `/reload` ([Lab-Addon and Characters](Lab-Addon-and-Characters)). This page covers what v0.4.0 and v0.5.0 added to it: links to the character's pages on other sites, links you paste yourself, its public profile from Blizzard, its talents in a talent calculator, its look on Purist, its gear for WoWSims, its twink gaps, and the game's own hotfix cache that some of these read, and [Open in WoWSims](#open-in-wowsims), new in v0.5.0. The page's art, its hero banner and icons, new in v0.5.0 too, is on [Art](Art).
 
 Every link on this page opens in your own browser, and only when you click it. wowlab fetches nothing from any of these sites, with one exception you have to set up yourself: a [public profile from Blizzard](#public-profiles-from-blizzard).
 
@@ -92,7 +92,7 @@ The talents need one game table, downloaded once with `wowlab db2 fetch TraitNod
 
 ### Open in WoWSims
 
-**On main, not yet in a release (next: v0.5).** Players on v0.4.0 do not have it.
+**New in v0.5.0.**
 
 ```bash
 wowlab char sim-export --link             # the WoWSims address instead of the text to paste
@@ -119,8 +119,8 @@ wowlab char twink --weights affliction --top 10
 `char twink` lists, for one character and a battleground level bracket, each equipment slot's worn item beside the best items the character could wear there at the bracket's top level, and the gap between them. It reads only.
 
 - **Scores.** Items are scored with stat weights per class, which you can edit: `--weights` picks another set (warlock affliction comes first), and a `twink.toml` in wowlab's config folder replaces any value, brackets included. An item with random suffixes is scored with each suffix.
-- **Links.** Each item links to its Wowhead page, and the bracket to ForeverTwinking's planner. **On main, not yet in a release (next: v0.5).** The planner link's address is wowlab's own and a `twink.toml` no longer changes it: an older `twink.toml` with a `[planner]` `origin` or `path` still loads, those two are ignored, and one note says so. Your `twink.toml` still sets the planner's words for classes and races; a word with a digit in it gives no link, and the reason is shown.
-- **Icons.** **On main, not yet in a release (next: v0.5).** In `wowlab ui`, each worn and suggested item on the Twink panel shows its icon, loaded by your browser from Wowhead's icon site. The first run for a game version downloads the item icon tables from wago.tools once; without them, or without a network, the rows show empty boxes.
+- **Links.** Each item links to its Wowhead page, and the bracket to ForeverTwinking's planner. **New in v0.5.0.** The planner link's address is wowlab's own and a `twink.toml` no longer changes it: an older `twink.toml` with a `[planner]` `origin` or `path` still loads, those two are ignored, and one note says so. Your `twink.toml` still sets the planner's words for classes and races; a word with a digit in it gives no link, and the reason is shown.
+- **Icons.** **New in v0.5.0.** In `wowlab ui`, each worn and suggested item on the Twink panel shows its icon, loaded by your browser from Wowhead's icon site. The first run for a game version downloads the item icon tables from wago.tools once; without them, or without a network, the rows show empty boxes.
 - **Downloads.** The first run for a game version downloads that version's item tables from wago.tools, once.
 - **Items the tables lack.** Many items are not in those tables: the server sends them to your game itself. wowlab also reads them from your game's [hotfix cache](#your-games-hotfix-cache), and each item says whether its stats came from the downloaded tables or the cache. An item in neither, such as one your game has never shown you, is never a candidate, and a worn one is listed without a score.
 - **Not yet left out.** Armour a class learns later (mail or plate at 40) is left out of the lower brackets, but items only the other faction's quests or vendors give are not. Where an item comes from is not known yet ([Lookup](Lookup) can tell you).

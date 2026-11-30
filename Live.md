@@ -30,14 +30,9 @@ Every few seconds the page asks wowlab whether your game folder changed: the tim
 
 ## Logging a battleground
 
-A match shows its fights only when the combat log was on during it. The lab-addon switches the combat log for you: on in the open world, and off in an instance, in a raid group and after a while with no combat. So to log a battleground:
+A match shows its fights only when the combat log was on during it. Since v0.5.0, the lab-addon turns the log on itself when you enter a battleground or an arena, 15 s after the loading screen, whatever the idle time, and says so in chat ("combat log on (entered a battleground)." or "(entered an arena)."). Do not type `/combatlog` there: it switches the log, so typing it while the log is on turns it off. When you leave, the place you arrive in decides. Dungeons, raids and a raid group outside a battleground stay off. `/wowlab combatlog` names them: "on in the open world, battlegrounds and arenas, off in dungeons, raids, a raid group outside a battleground and after 10 min with no combat". Run `wowlab addon install lab` with the game closed for this lab-addon. Whether the game answers the addon's question about which kind of instance you are in, in a battleground and an arena, is not yet confirmed.
 
-1. Wait for WowLab's chat line that says the combat log is off.
-2. Type `/combatlog`. The game answers that combat is being logged.
-
-`/combatlog` switches the log, so typing it while the log is on turns it off.
-
-**On main, not yet in a release (next: v0.5).** The lab-addon on main turns the log on itself when you enter a battleground or an arena, whatever the idle time, and says so in chat ("combat log on (entered a battleground)." or "(entered an arena)."). When you leave, the place you arrive in decides. Dungeons, raids and a raid group outside a battleground stay off. `/wowlab combatlog` names them: "on in the open world, battlegrounds and arenas, off in dungeons, raids, a raid group outside a battleground and after 10 min with no combat". Run `wowlab addon install lab` with the game closed for this lab-addon. Whether the game answers the addon's question about which kind of instance you are in, in a battleground and an arena, is not yet confirmed.
+With the v0.4.0 lab-addon, the log is off in every instance: wait for WowLab's chat line that says the combat log is off, then type `/combatlog`.
 
 The lab-addon's switch has its own commands:
 

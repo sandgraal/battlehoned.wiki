@@ -2,7 +2,7 @@
 
 wowlab can only see files on disk, and a character's gear, talents and customization are not stored in any file the client writes for you. So wowlab ships a small **in-game addon** that records them into its own SavedVariables file, which wowlab then reads offline: `wowlab char show`, the Characters section of `wowlab ui`, and the commands below.
 
-What v0.4.0 builds on this record (links to the character's pages on other sites, its Blizzard profile, its talents, its look on Purist, its gear for WoWSims and its twink gaps) is on [Character](Character).
+What v0.4.0 and v0.5.0 build on this record (links to the character's pages on other sites, its Blizzard profile, its talents, its look on Purist, its gear for WoWSims and its twink gaps) is on [Character](Character).
 
 This is the one place Lua runs, and it runs **inside the game client**, never in wowlab. wowlab itself never loads, runs or evaluates these files. They are checked by a static linter, by Python tests that read their tokens, and by review.
 
@@ -52,7 +52,7 @@ It is quiet, too: the "recording in 15 s" line is printed once for each version 
 
 A record from an earlier lab-addon is still read as before. The first logout or `/reload` with the v0.4.0 lab-addon rewrites the file; run `wowlab addon install lab` after you upgrade wowlab to get it.
 
-**On main, not yet in a release (next: v0.5).** The lab-addon on main declares one more saved variable, `WowLabDeskDB`, account-wide in the same `WowLab.lua`. The addon never writes it: `wowlab crew send` puts your record against other players there, through the write gate with the game closed, and the addon only reads it, for a line on a player's tooltip ([Your record on the tooltip](Crew#your-record-on-the-tooltip)). Run `wowlab addon install lab` again when you move to a wowlab that has it: an older lab-addon does not keep these records, and `crew send` refuses until it is updated.
+**New in v0.5.0.** The lab-addon of v0.5.0 declares one more saved variable, `WowLabDeskDB`, account-wide in the same `WowLab.lua`. The addon never writes it: `wowlab crew send` puts your record against other players there, through the write gate with the game closed, and the addon only reads it, for a line on a player's tooltip ([Your record on the tooltip](Crew#your-record-on-the-tooltip)). Run `wowlab addon install lab` again when you move to a wowlab that has it: an older lab-addon does not keep these records, and `crew send` refuses until it is updated.
 
 **Honest gaps.** Some sections can be `absent`, always with a reason, and the reason is what `char show` prints:
 
@@ -70,7 +70,7 @@ A record from an earlier lab-addon is still read as before. The first logout or 
 | `/wowlab skip` | Lists the sections switched off, then every valid section key. |
 | `/wowlab debug on`, `/wowlab debug off` | Switches the addon's research counts on or off from the next `/reload` or login, per character. `/wowlab debug` alone says whether it is on now and from the next session. |
 
-The crew book has its own commands, `/wowlab crew …` ([Crew](Crew#in-game)), and so does the combat-log switch, `/wowlab combatlog …` ([Live](Live#logging-a-battleground)). On main (not yet in a release; next: v0.5) the switch turns the log on in battlegrounds and arenas too.
+The crew book has its own commands, `/wowlab crew …` ([Crew](Crew#in-game)), and so does the combat-log switch, `/wowlab combatlog …` ([Live](Live#logging-a-battleground)). Since v0.5.0 the switch turns the log on in battlegrounds and arenas too.
 
 The section keys are `gear`, `spec`, `talents.class`, `talents.legacy`, `customization`, `collections.mounts`, `collections.toys`, `collections.pets`, `collections.appearances`, `currencies`, `professions`, `spellbook`, `actionbars`, `bindings`, `macros`, `identity` and `combatlog`. A switched-off section is recorded as absent with the reason "switched off by the owner".
 
@@ -165,7 +165,7 @@ wowlab char model --no-held               # leave weapons, shields and off-hand 
 
 The crew book is the lab-addon's list of the players you group with and play with or against in battlegrounds and arenas. **It is off until you turn it on**, in game, with `/wowlab crew on`, and it is the only part of the lab-addon that ever reads another player. With it on, the lab-addon also asks the game for the full name of each player it keeps, and records your game's region once.
 
-Everything about it, from the in-game commands to `wowlab crew`, the open-world fights read from your combat logs, nemeses and rival teams, profile links and what the Spy addon saw, is on **[Crew](Crew)**. **On main, not yet in a release (next: v0.5).** So is the record line on a player's tooltip that `wowlab crew send` feeds, and the three chat switches, each off until you turn it on: `/wowlab crew whispers on`, `invites on` and `trade on` keep your whispers, the group invites you get and Trade-channel lines that link an item ([Whispers, invites and Trade lines](Crew#whispers-invites-and-trade-lines)). The crew book on main moves to a new version when you next log in with the new lab-addon (`wowlab addon install lab`, game closed), and an older wowlab will not read it.
+Everything about it, from the in-game commands to `wowlab crew`, the open-world fights read from your combat logs, nemeses and rival teams, profile links and what the Spy addon saw, is on **[Crew](Crew)**. **New in v0.5.0.** So is the record line on a player's tooltip that `wowlab crew send` feeds, and the three chat switches, each off until you turn it on: `/wowlab crew whispers on`, `invites on` and `trade on` keep your whispers, the group invites you get and Trade-channel lines that link an item ([Whispers, invites and Trade lines](Crew#whispers-invites-and-trade-lines)). The crew book moves to a new version when you next log in with the new lab-addon (`wowlab addon install lab`, game closed), and an older wowlab will not read it.
 
 ## What real captures showed on Forever
 

@@ -110,7 +110,7 @@ Reading never changes anything. Eleven commands can change game files; each show
 
 The server listens on 127.0.0.1 only, at a port the system picks, and answers only requests that carry its link's random key, or the session your browser got from that link. The link, a reload and a second tab keep working until you stop wowlab ui; a new wowlab ui makes a new link, and the old one stops working. The page has five sections. Characters lists every character and shows one as the lab-addon last saved it. Backups shows your backups and takes one. Addons lists the addons the game may skip, and reads a pasted share string (Share strings). Keybinds shows a character's key bindings and macros. Advanced holds Explorer (the whole install's files, each with whether wowlab may edit it, and what a picked file is and who writes it), Gaps (the paths the file map does not describe), Commands (this wowlab's commands, run with --json) and Looks (the page that `wowlab looks page` writes).
 
-On the Commands tab, a command that asks first (--yes) runs as a plan that changes nothing, and runs for real only when you press Confirm under it. snap gc and doctor change only wowlab's own store. The commands that change game files are snap restore, undo, profile apply, sv merge, macros fix, addon install, addon remove, crew forget, crew rate, crew note and crew send, and `wowlab undo` reverses each of them. Of these, undo, sv merge, macros fix, crew forget, crew rate, crew note and crew send refuse when something changed after the plan; the others apply what is there when you confirm. ui itself, log tail --follow, looks page --out, casc cat --out, char model --out, char sim-export --out, crew scan-log PATH, share show --file, share diff --file, share save --file, snap export, snap rm, blizzard login and blizzard logout are not offered, so casc cat and char model write only to their default places, char sim-export writes no file, crew scan-log reads every combat log in the Logs folder it has not read before, a share string is pasted rather than read from a file and a Blizzard API client is added and removed in a terminal. If no browser opens, the URL is printed once on stdout.
+On the Commands tab, a command that asks first (--yes) runs as a plan that changes nothing, and runs for real only when you press Confirm under it. snap gc and doctor change only wowlab's own store. The commands that change game files are snap restore, undo, profile apply, sv merge, macros fix, addon install, addon remove, crew forget, crew rate, crew note and crew send, and `wowlab undo` reverses each of them. Of these, undo, sv merge, macros fix, crew forget, crew rate, crew note and crew send refuse when something changed after the plan; the others apply what is there when you confirm. ui itself, log tail --follow, looks page --out, casc cat --out, char model --out, char sim-export --out, crew scan-log PATH, share show --file, share diff --file, share save --file, snap export, snap rm, blizzard login, blizzard logout, art key set, art key remove and art clear --pins are not offered, so casc cat and char model write only to their default places, char sim-export writes no file, crew scan-log reads every combat log in the Logs folder it has not read before, a share string is pasted rather than read from a file, a Blizzard API client and a SteamGridDB key are added and removed in a terminal, and every art pin is dropped at once only in a terminal. If no browser opens, the URL is printed once on stdout.
 
 ### wowlab undo
 
@@ -221,6 +221,171 @@ Every folder under Interface/AddOns/ with its TOC files, and where it came from 
 | `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 | `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
+
+## wowlab art
+
+The pictures wowlab ui shows for a character: background, hero banner, logo, crest, class and spec icons, from your pins, your game folder and SteamGridDB, kept in wowlab's own art folder. With none, each slot shows a gradient in the colours of the character's side.
+
+### wowlab art choices
+
+Usage: `wowlab art choices [OPTIONS]`
+
+What can be pinned to a slot for one character (--character) or one side (--faction): the images in wowlab's art folder, wowlab's picks from SteamGridDB for them, and the game's pictures SteamGridDB lists. Reads wowlab's art folder, the character's WowLab.lua (as of your last logout or /reload) and the race table wowlab has downloaded for your game version; nothing is downloaded and nothing changes.
+
+**`--json` output:** `ArtChoicesReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--slot` | text | none | One of background, hero, logo, crest, class\_icon, spec\_icon. Default: every slot. |
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--faction` | text | none | alliance, horde, neutral: for every character of that side, instead of one character. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab art clear
+
+Usage: `wowlab art clear [OPTIONS]`
+
+Remove every image from wowlab's art folder but the pinned ones, as the size cap does; with --pins, take every pin away first and remove them all. The art level stays. wowlab ui shows gradients until the art is filled again. The SteamGridDB game and lists wowlab keeps stay too: they hold no picture, a list is asked for again after 30 days, and the game's number does not change, so a fill after a clear asks SteamGridDB only for the pictures. Nothing in your game folder changes.
+
+**`--json` output:** `ArtClearReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--pins` | flag | off | Also take away every pin, so every image goes. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab art fill
+
+Usage: `wowlab art fill [OPTIONS]`
+
+For each slot of a character, ask for the pictures it is missing that rank above the one it shows: art from your game folder first, then, at art level full, SteamGridDB's, only for the slots your game folder could not fill. What is found goes into wowlab's art folder; nothing in your game folder changes. At art level off nothing is asked. Without --character, the character whose lab-addon record was written last.
+
+**`--json` output:** `ArtFillReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--slot` | text | none | One of background, hero, logo, crest, class\_icon, spec\_icon, race\_icon. Default: every slot. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab art level
+
+Usage: `wowlab art level [OPTIONS] [[LEVEL]]`
+
+Show the art level, or set it: full shows art from your game folder and SteamGridDB, install only art from your game folder, off only the gradients. Changes only wowlab's art folder.
+
+**`--json` output:** `ArtLevelReport`.
+
+| Argument | Type | Default | Help |
+|---|---|---|---|
+| `[LEVEL]` | text | none | full (your game folder and SteamGridDB), install (your game folder only) or off (gradients only). Default: show the level. |
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab art list
+
+Usage: `wowlab art list [OPTIONS]`
+
+Every image in wowlab's art folder, oldest first, with its size, where it came from and who made it, and the pins that name it; then the total against the cap, and the art level. Reads only.
+
+**`--json` output:** `ArtListReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab art pin
+
+Usage: `wowlab art pin [OPTIONS] {IMAGE}`
+
+Show IMAGE, an image in wowlab's art folder, in one slot of a character (--character) or of every character of a side (--faction), before anything else. It replaces that slot's pin, and a pinned image stays when the art folder is trimmed or cleared. A character's pin is kept by its realm and character folder names only, so it also applies to a character with the same folder names in another game version, game folder or account. Changes only wowlab's art folder.
+
+**`--json` output:** `ArtPinReport`.
+
+| Argument | Type | Default | Help |
+|---|---|---|---|
+| `IMAGE` | text | required | The image's name in the art store, as `wowlab art list` shows it. |
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--slot` | text | required | One of background, hero, logo, crest, class\_icon, spec\_icon. |
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--faction` | text | none | alliance, horde, neutral: for every character of that side, instead of one character. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab art show
+
+Usage: `wowlab art show [OPTIONS]`
+
+The picture each slot (background, hero banner, logo, crest, class, spec and race icon) of a character shows in wowlab ui, and each one it passed over first, with why: your pins, art from your game folder, wowlab's picks from SteamGridDB, SteamGridDB's top picture, then a gradient in the colours of the character's side. The race icon comes only from your game folder, and the hero banner never does. Reads wowlab's art folder, the character's WowLab.lua (as of your last logout or /reload) and the race table wowlab has downloaded for your game version; nothing is downloaded and nothing changes. Without --character, the character whose lab-addon record was written last; --all shows every one.
+
+**`--json` output:** `ArtShowReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--all` | flag | off | Every character with a lab-addon record in the flavor. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab art unpin
+
+Usage: `wowlab art unpin [OPTIONS]`
+
+Take away the pin of one slot (--slot), or of every slot, of a character (--character) or a side (--faction). The image stays in wowlab's art folder until it is trimmed or cleared. Changes only wowlab's art folder.
+
+**`--json` output:** `ArtPinReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--slot` | text | none | One of background, hero, logo, crest, class\_icon, spec\_icon. Default: every slot. |
+| `--character` | text | none | Character folder, as \<Character\> or \<Realm folder\>/\<Character\> when the name alone is ambiguous. |
+| `--faction` | text | none | alliance, horde, neutral: for every character of that side, instead of one character. |
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+
+## wowlab art key
+
+Your SteamGridDB key, which wowlab uses to list and download SteamGridDB's pictures of the game. Kept in wowlab's own settings folder, readable by you only; asked for in a terminal, never taken as an option.
+
+### wowlab art key remove
+
+Usage: `wowlab art key remove [OPTIONS]`
+
+Remove the kept SteamGridDB key from wowlab's settings folder. The pictures and lists already kept stay. Asks SteamGridDB nothing.
+
+**`--json` output:** `ArtKeyRemoveReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--json` | flag | off | Print JSON instead of text. |
+
+### wowlab art key set
+
+Usage: `wowlab art key set [OPTIONS]`
+
+Keep the key you created in your SteamGridDB preferences, in wowlab's own settings folder, readable by you only, never in the game folder. The key is asked for and not shown as you type it; it is never taken as an option, so it stays out of your shell history. It is never printed or logged, and goes only to SteamGridDB's API, never to its image server. Asks SteamGridDB nothing.
+
+**`--json` output:** `ArtKeySetReport`.
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--json` | flag | off | Print JSON instead of text. |
 
 ## wowlab binds
 
@@ -1265,7 +1430,7 @@ The names of races, classes, specs and professions: one download per game versio
 
 Usage: `wowlab names fetch [OPTIONS]`
 
-Download the game tables that name races, classes, specs and professions, for each installed flavor's version (or only --flavor's). Only the tables not already downloaded are fetched, one request each, from wago.tools; when wago.tools has no such table, wowlab also downloads its list of game versions to say why. A table already downloaded is never replaced. Until they are here, wowlab shows ids instead of names. A flavor folder with no game version, such as one a beta left behind, is passed over when another folder has one.
+Download the game tables that name races, classes, specs and professions, and the ones wowlab finds the art in your game folder through, for each installed flavor's version (or only --flavor's). Only the tables not already downloaded are fetched, one request each, from wago.tools; when wago.tools has no such table, wowlab also downloads its list of game versions to say why. A table already downloaded is never replaced. Until they are here, wowlab shows ids instead of names. A flavor folder with no game version, such as one a beta left behind, is passed over when another folder has one.
 
 **`--json` output:** `NamesFetchReport`.
 
