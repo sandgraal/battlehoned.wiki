@@ -80,6 +80,7 @@ Released as v0.5.0 on 2026-11-30, with no Windows app:
 
 - **Releases ship PyPI only**: wowlab on PyPI, with the wheel, the sdist and `SHA256SUMS` on the release page. There is no Mac app and no Windows app any more (owner decision, 2026-11-30); older releases keep their downloads. See [Getting Started](Getting-Started#no-mac-app-and-no-windows-app).
 - **`wowlab doctor` reports your art**: whether a SteamGridDB key is kept, and whether its file is readable by you only, never the key itself, and how many pictures the art folder holds and their size. A key file other users of your computer can read is not used, and `doctor` lists it as a problem until `wowlab art key set` keeps it again.
+- **Where to get each twink item**: with the QuestieDB addon installed, `wowlab char twink` and the Twink panel say where each worn and suggested item comes from (a quest reward, given with a quest, drops from, found in, sold by), or why that is not known. `wowlab lookup` cuts long lists at 50 entries and 20 zones and gives the true count. See [Twink gaps](Character#twink-gaps).
 
 ### After that
 

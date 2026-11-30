@@ -55,7 +55,7 @@ Click a card to open the character on the **Character** tab:
 - **What changed** between saves: gear and currencies.
 - **Professions**.
 - **Action bar**: the keys on its main bar. Every key is under Keybinds.
-- **Twink**: for a battleground level bracket, each slot's worn item beside the best ones the character could wear there, with a bracket picker and a weights picker.
+- **Twink**: for a battleground level bracket, each slot's worn item beside the best ones the character could wear there, with a bracket picker and a weights picker. **On main, not yet in a release (next: v0.6):** with the QuestieDB addon installed, a candidate's details say **Where to get it** and each worn item has a **Worn item:** line ([Twink gaps](Character#twink-gaps)).
 - **Blizzard profile**: **Show the saved profile**, then **Fetch from Blizzard**, with an API client of your own.
 - **New in v0.5.0.** **Icons** on the gear and Twink rows. Your browser loads them from Wowhead's icon site; each request names the icon, so that site can tell which item you are looking at. The Twink panel's first run for a game version downloads the item icon tables once. Without them, or without a network, each row keeps an empty box of the same size, and nothing on the page moves.
 
