@@ -110,7 +110,7 @@ Reading never changes anything. Eleven commands can change game files; each show
 
 The server listens on 127.0.0.1 only, at a port the system picks, and answers only requests that carry its link's random key, or the session your browser got from that link. The link, a reload and a second tab keep working until you stop wowlab ui; a new wowlab ui makes a new link, and the old one stops working. The page has five sections. Characters lists every character and shows one as the lab-addon last saved it. Backups shows your backups and takes one. Addons lists the addons the game may skip, and reads a pasted share string (Share strings). Keybinds shows a character's key bindings and macros. Advanced holds Explorer (the whole install's files, each with whether wowlab may edit it, and what a picked file is and who writes it), Gaps (the paths the file map does not describe), Commands (this wowlab's commands, run with --json) and Looks (the page that `wowlab looks page` writes).
 
-On the Commands tab, a command that asks first (--yes) runs as a plan that changes nothing, and runs for real only when you press Confirm under it. snap gc and doctor change only wowlab's own store. The commands that change game files are snap restore, undo, profile apply, sv merge, macros fix, addon install, addon remove, crew forget, crew rate, crew note and crew send, and `wowlab undo` reverses each of them. Of these, undo, sv merge, macros fix, crew forget, crew rate, crew note and crew send refuse when something changed after the plan; the others apply what is there when you confirm. ui itself, log tail --follow, looks page --out, casc cat --out, char model --out, char sim-export --out, crew scan-log PATH, share show --file, share diff --file, share save --file, snap export, snap rm, blizzard login and blizzard logout are not offered, so casc cat and char model write only to their default places, char sim-export writes no file, crew scan-log reads only the newest combat log, a share string is pasted rather than read from a file and a Blizzard API client is added and removed in a terminal. If no browser opens, the URL is printed once on stdout.
+On the Commands tab, a command that asks first (--yes) runs as a plan that changes nothing, and runs for real only when you press Confirm under it. snap gc and doctor change only wowlab's own store. The commands that change game files are snap restore, undo, profile apply, sv merge, macros fix, addon install, addon remove, crew forget, crew rate, crew note and crew send, and `wowlab undo` reverses each of them. Of these, undo, sv merge, macros fix, crew forget, crew rate, crew note and crew send refuse when something changed after the plan; the others apply what is there when you confirm. ui itself, log tail --follow, looks page --out, casc cat --out, char model --out, char sim-export --out, crew scan-log PATH, share show --file, share diff --file, share save --file, snap export, snap rm, blizzard login and blizzard logout are not offered, so casc cat and char model write only to their default places, char sim-export writes no file, crew scan-log reads every combat log in the Logs folder it has not read before, a share string is pasted rather than read from a file and a Blizzard API client is added and removed in a terminal. If no browser opens, the URL is printed once on stdout.
 
 ### wowlab undo
 
@@ -628,13 +628,13 @@ The address is kept in a small file in wowlab's own data folder; nothing in the 
 
 ## wowlab crew
 
-The lab-addon's crew book: the players you grouped with, as of your last logout or /reload. It is off until you turn it on in game with /wowlab crew on. The crew book keeps, for each player in your party or raid and on either team in a battleground or arena, what the game shows of them: name, realm, guild, class, race, faction, spec, level, role, honor level and the game's ID for the character, when you first and last grouped, how many times and in which instance, how many matches with and against you and how they ended, their scoreboard line from the latest match, the teams of each match, and your own rating and note. It keeps them in WowLab.lua (and probably the game's backup of it, WowLab.lua.bak) in this game account's SavedVariables folder, in wowlab's snapshots of it, and in wowlab's own crew database on this computer, which keeps them after the game's list drops them. While the book is on, that database also keeps what the Spy addon saved for your characters: each player Spy saw, when and where, its kill-on-sight list, its counts and its list of fights. Nothing is sent anywhere. The book knows names, not people: a player who renames or moves realm appears as a new entry, and someone else may later take a name you rated.
+The lab-addon's crew book: the players you grouped with, as of your last logout or /reload. It is off until you turn it on in game with /wowlab crew on. The crew book keeps, for each player in your party or raid and on either team in a battleground or arena, what the game shows of them: name, realm, guild, class, race, faction, spec, level, role, honor level and the game's ID for the character, when you first and last grouped, how many times and in which instance, how many matches with and against you and how they ended, their scoreboard line from the latest match, the teams of each match, and your own rating and note. It keeps them in WowLab.lua (and probably the game's backup of it, WowLab.lua.bak) in this game account's SavedVariables folder, in wowlab's snapshots of it, and in wowlab's own crew database on this computer, which keeps them after the game's list drops them. While the book is on, that database also keeps what the Spy addon saved for your characters: each player Spy saw, when and where, its kill-on-sight list, its counts and its list of fights. With its chat switches on in game, each off until you turn it on (/wowlab crew whispers on, invites on, trade on), it also keeps the whispers you get and send, the group invites you get and the Trade-channel lines that link an item, each with the time, the other player's name and the game's ID for the character, and what was said. WowLab and wowlab send nothing; an app that backs up SavedVariables (the CurseForge app's addon sync, if it is on) copies this file with the rest. The book knows names, not people: a player who renames or moves realm appears as a new entry, and someone else may later take a name you rated.
 
 ### wowlab crew forget
 
 Usage: `wowlab crew forget [OPTIONS] [NAME-REALM]`
 
-Remove a player (or every player, with --all) from the crew book: from WowLab.lua and from the game's backup of it, WowLab.lua.bak, and from the records crew send wrote there for the in-game tooltip, so the name is in neither file afterwards. Whether the book is on, and when it was started, stay as they are.
+Remove a player (or every player, with --all) from the crew book: from WowLab.lua and from the game's backup of it, WowLab.lua.bak, and from the records crew send wrote there for the in-game tooltip, so the name is in neither file afterwards. It also removes their whispers, group invites and Trade-channel lines, and any kept whisper or Trade line of another player that names them, from the book and wowlab's crew database. Whether the book is on, and when it was started, stay as they are.
 
 Shows the plan and asks first, then writes through the write gate: the game must be closed, a snapshot is taken first, and `wowlab undo` brings the player back. That snapshot and the earlier ones still hold the player until you remove them with snap rm and run snap gc; archives made with snap export keep theirs.
 
@@ -733,6 +733,26 @@ Shows the plan and asks first, then writes through the write gate: the game must
 | `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
 | `--json` | flag | off | Print JSON instead of text. |
 
+### wowlab crew prices
+
+Usage: `wowlab crew prices [OPTIONS] [[ITEM]]`
+
+The prices players asked (or offered) in the Trade channel for the items they linked, the newest 500 lines: the item, the price, who wrote it and when. These are what players typed, not an auction-house price. The crew book keeps Trade lines only while its Trade switch is on in the game (/wowlab crew trade on). Nothing is changed.
+
+**`--json` output:** `CrewPricesReport`.
+
+| Argument | Type | Default | Help |
+|---|---|---|---|
+| `[ITEM]` | text | none | Only this item: its name as the link showed it (case and spaces ignored) or its number. |
+
+| Option | Type | Default | Help |
+|---|---|---|---|
+| `--account` | text | none | Account folder under WTF/Account/. Implied when there is one. |
+| `--root` | path | none | The install folder, the one that holds .build.info. Default: $WOWLAB\_WOW\_ROOT, then the usual install locations. |
+| `--flavor` | text | none | The flavor folder to use, as `wowlab install show` lists it. Default: $WOWLAB\_FLAVOR; implied when the install has only one. |
+| `--json` | flag | off | Print JSON instead of text. |
+| `--notes` | flag | off | Also print the standing notes: what the figures mean and what wowlab cannot tell. Without it, one line after the answer counts them. |
+
 ### wowlab crew rate
 
 Usage: `wowlab crew rate [OPTIONS] {NAME-REALM} {RATING}`
@@ -763,7 +783,7 @@ Shows the plan and asks first, then writes through the write gate: the game must
 
 Usage: `wowlab crew scan-log [OPTIONS] [[PATH]]`
 
-Read a combat log (turn it on in game with /combatlog) for the players who fought you outside dungeons, raids, battlegrounds and arenas, and keep them in wowlab's own crew database with who fought beside you and how each fight ended. Which maps are instances comes from the game's map table, once downloaded (wowlab db2 fetch Map). The log holds only what the game showed you while logging was on. Each log is read once; a log that grew is read on from where the last read stopped. Without PATH every log in the Logs folder not read before is read (the newest 1,000), oldest first; one that cannot be read is skipped and named. Nothing in the game folder is changed.
+Read a combat log (turn it on in game with /combatlog; the lab-addon turns it on in the open world, battlegrounds and arenas) for the players who fought you outside dungeons, raids, battlegrounds and arenas, and keep them in wowlab's own crew database with who fought beside you and how each fight ended; in battlegrounds and arenas, your killing blows on players and your deaths to them, each counted in the match the game's scoreboard recorded there when that player was on its other side, else as a battleground fight of its own. No battleground's combat log has been checked yet, so how the game writes killing blows and deaths there is not yet confirmed. Which maps are instances comes from the game's map table, once downloaded (wowlab db2 fetch Map). The log holds only what the game showed you while logging was on. Each log is read once; a log that grew is read on from where the last read stopped. Without PATH every log in the Logs folder not read before is read (the newest 1,000), oldest first; one that cannot be read is skipped and named. Nothing in the game folder is changed.
 
 **`--json` output:** `CrewScanLogReport`.
 
@@ -805,7 +825,7 @@ Syncs the crew book into wowlab's crew database first, and reads the Spy addon's
 
 Usage: `wowlab crew show [OPTIONS] {NAME-REALM}`
 
-Everything the crew book keeps about one player, as of your last logout or /reload. Nothing is changed.
+Everything the crew book keeps about one player, as of your last logout or /reload, with their whispers, group invites and Trade-channel lines when those switches are on in the game (/wowlab crew whispers on, invites on, trade on). Nothing is changed.
 
 **`--json` output:** `CrewShowReport`.
 

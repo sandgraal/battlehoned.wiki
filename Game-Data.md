@@ -50,6 +50,7 @@ wowlab makes a network request only when you ask for public game data from wago.
 - `wowlab lookup --fetch`, and **Download zone and item names** on the Look up tab, download the item and zone tables (`ItemSparse` and `AreaTable`); without `--fetch`, `wowlab lookup` makes no request.
 - **Download the talent tables** on the Character tab, and **Download the game's map table** on the Crew tab, download those tables the same way (on the command line, `wowlab db2 fetch TraitNodeEntry` and `wowlab db2 fetch Map`).
 - **On main, not yet in a release (next: v0.5).** **Download spell timings** on the Practice tab downloads the spell table `SpellCooldowns` the same way (`wowlab db2 fetch SpellCooldowns`).
+- **On main, not yet in a release (next: v0.5).** The first `wowlab char twink` for a game version, or the Twink panel, also downloads the item icon tables once, with one attempt: the game's names for the icons on the gear and Twink rows. Each table request sends only the table's name and the game version. The icons themselves are pictures your browser loads from Wowhead's icon site ([What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine)).
 
 Once a table is cached, everything that needs it works offline.
 

@@ -68,7 +68,10 @@ Released as v0.4.0 on 2026-11-29, with no Windows app:
 - **Share strings**: `wowlab share show`, `share diff` and `share save`, and the Share strings panel. See [Addons](Addons#share-strings).
 - **Open in WoWSims**: `wowlab char sim-export --link`. See [Character](Character#open-in-wowsims).
 - **The page reaches every command**: `crew sync --yes` and the held-sync panel, and Backups' **Undo the last change…**. See [The Browser View](Browser-View).
-- **Fixed**: table downloads from wago.tools, which fail in v0.4.0. And `wowlab explain` names the CurseForge app's addon sync as a possible writer of saved files.
+- **Battleground killing blows**: the lab-addon turns the combat log on in battlegrounds and arenas, and `crew scan-log` counts the killing blows there toward Nemesis. See [Crew](Crew#battleground-killing-blows).
+- **The addon reads more**: whispers, group invites and Trade-channel lines, each behind its own switch and off until you turn it on; `crew show`'s Messages, `wowlab crew prices` and the Crew tab's Messages panel and price list. It needs the new lab-addon. See [Crew](Crew#whispers-invites-and-trade-lines).
+- **Pictures**: item icons on the gear and Twink rows, and portraits on Crew rows for players whose Blizzard profile you fetched. See [What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine).
+- **Fixed**: table downloads from wago.tools, which fail in v0.4.0. And `wowlab explain` names the CurseForge app's addon sync as a possible writer of saved files, in its restore hint too.
 
 ### After that
 
@@ -76,7 +79,7 @@ The step under way is the rest of the twink and PvP companion. The owner picks e
 
 | Open | Where it stands |
 |---|---|
-| **Windows** | Not supported for now: since 2026-11-24 the test suite no longer runs on Windows, and the Windows build is paused, so v0.4.0 has no Windows app. Windows support may come back later. |
+| **Windows** | **Paused.** Not supported for now: since 2026-11-24 the test suite no longer runs on Windows, and the Windows build is paused, so v0.4.0 has no Windows app. Windows support may come back later. |
 
 ## The wider menu
 

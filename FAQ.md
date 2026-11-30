@@ -58,7 +58,7 @@ Not from wowlab. The customization sandbox is data only: it explores options, ch
 
 ## Does it upload anything?
 
-Never. There are no accounts, no server and no telemetry. wowlab makes a network request only when you ask for it: public game data from wago.tools (`wowlab doctor --check-builds`, `wowlab db2`, `wowlab looks`, `wowlab names fetch`, the first `wowlab char model` or `wowlab char twink` for a game version, and `wowlab lookup --fetch`), and a character's public profile from Blizzard's API with an API client you created yourself (`wowlab blizzard fetch`). Plain `wowlab doctor` makes none. A link to another site opens in your own browser, and only when you click it. The full list: [What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine).
+Never. There are no accounts, no server and no telemetry. wowlab makes a network request only when you ask for it: public game data from wago.tools (`wowlab doctor --check-builds`, `wowlab db2`, `wowlab looks`, `wowlab names fetch`, the first `wowlab char model` or `wowlab char twink` for a game version, and `wowlab lookup --fetch`), and a character's public profile from Blizzard's API with an API client you created yourself (`wowlab blizzard fetch`). Plain `wowlab doctor` makes none. A link to another site opens in your own browser, and only when you click it. On main (not yet in a release; next: v0.5), `wowlab ui` also shows item icons and, for a player whose Blizzard profile you fetched, a portrait: your browser loads them from Wowhead's icon site and Blizzard's picture site. The full list: [What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine).
 
 ## Why does wowlab need my own Blizzard API client?
 

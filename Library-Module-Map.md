@@ -59,6 +59,7 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.keymap` | What each key does for one character: bindings files, the record's keys and action slots (`wowlab char binds`). `wowlab binds coach` uses its slot rule. |
 | `wowlab_core.macroplace` | Where each macro may sit on the action bars, always unconfirmed (`wowlab char macros`). |
 | `wowlab_core.crewbook` | Reads the lab-addon's crew book from the account's `WowLab.lua`, as data ([Crew](Crew)). |
+| `wowlab_core.crewchat` | (on main, not yet in a release; next: v0.5) Reads the whispers, group invites and Trade-channel lines the crew book keeps, as data and within fixed limits, and the price each Trade line asks (`wowlab crew show`, `wowlab crew prices`, [Crew](Crew#whispers-invites-and-trade-lines)). |
 | `wowlab_core.crewdb` | wowlab's own crew database under the user data folder, which keeps every player a sync has seen (`wowlab crew sync`, `crew list`, `crew show`, `crew forget`). |
 | `wowlab_core.crewedit` | The bytes of a crew book after a forget, a rating or a note, every other byte kept; the write goes through the write gate (`wowlab crew forget`, `crew rate`, `crew note`). |
 | `wowlab_core.crewcount` | Whether files carry the crew book, and how many players, in counts only: what `snap export` and the plans of `snap restore`, `undo` and `sv merge` say about it. |
@@ -75,6 +76,7 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | Module | What it does |
 |---|---|
 | `wowlab_core.charname` | A character's names in the forms wowlab reports: a WoW Forever character's first and second name, and the forms other sites' addresses need. |
+| `wowlab_core.pictures` | (on main, not yet in a release; next: v0.5) The address of every picture `wowlab ui` shows: item icons from Wowhead's icon site and portraits from Blizzard's picture site, checked before use. It requests nothing ([What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine)). |
 | `wowlab_core.links` | The address of every outside page wowlab links to (the armory, the Journey Companion, Raider.IO, Wowhead, Purist and others), built from data shipped with wowlab. It requests nothing ([Character](Character#your-characters-pages-elsewhere)). |
 | `wowlab_core.linkstore` | The addresses you pasted for your characters, checked when they are kept and every time they are read (`wowlab char link`, [Character](Character#your-own-links)). |
 | `wowlab_core.talentlink` | The **Open my talents** address in WoW Forever Builds' talent calculator, from the recorded talents and the game's talent tables. |

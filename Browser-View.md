@@ -54,6 +54,7 @@ Click a card to open the character on the **Character** tab:
 - **Action bar**: the keys on its main bar. Every key is under Keybinds.
 - **Twink**: for a battleground level bracket, each slot's worn item beside the best ones the character could wear there, with a bracket picker and a weights picker.
 - **Blizzard profile**: **Show the saved profile**, then **Fetch from Blizzard**, with an API client of your own.
+- **On main, not yet in a release (next: v0.5).** **Icons** on the gear and Twink rows. Your browser loads them from Wowhead's icon site; each request names the icon, so that site can tell which item you are looking at. The Twink panel's first run for a game version downloads the item icon tables once. Without them, or without a network, each row keeps an empty box of the same size, and nothing on the page moves.
 
 Every link opens in your own browser, and only when you click it; the page makes no request to those sites. A link that cannot be made says why. What each of these does, and what is not yet confirmed about it, is on [Character](Character).
 
@@ -72,6 +73,9 @@ The players you grouped with and met in battlegrounds, arenas and the open world
   - What Spy saw is in the list too: **Matches** has **Seen by Spy**, **Order** has **Latest seen by Spy first**, a **Last seen by Spy** column, and a **Kill on sight** badge.
   - **The record on the in-game tooltip**: **Send records to the game** runs `wowlab crew send`, which writes your record against each player for a line on their tooltip in game. It is a plan first, and runs for real only when you press **Confirm**, with the game closed ([Your record on the tooltip](Crew#your-record-on-the-tooltip)).
   - **A sync waits for you**: when the crew book's sync is held (the book is not the one wowlab's crew database knows, or wowlab put `WowLab.lua` back since), **Show the plan**, then **Confirm**, and the list is read again.
+  - **Messages**: one player's page has a panel with the whispers, group invites and Trade-channel lines kept from them, when the crew book's chat switches are on in game ([Whispers, invites and Trade lines](Crew#whispers-invites-and-trade-lines)). The text is shown only as text.
+  - **Show the Trade-channel prices**: what players asked in the Trade channel for the items they linked, with an **Item** box; the same as `wowlab crew prices` ([Trade-channel prices](Crew#trade-channel-prices)).
+  - **Portraits**: a row shows the player's portrait when you fetched their Blizzard profile, loaded by your browser from Blizzard's picture site.
 
 All of it in detail: [Crew](Crew).
 
@@ -136,7 +140,7 @@ A command that asks before changing anything runs first as a **plan that changes
 - `char link set` and `char link forget` change only wowlab's own `links.json`.
 - `undo` refuses when a newer change was recorded after the plan; `sv merge`, `macros fix`, `crew rate` and `crew note` when the file they change changed; and `crew forget` when the crew book's file or the game's backup of it changed. On main, `crew send` refuses when `WowLab.lua` changed after the plan, and a held `crew sync` when the book or the plan changed. The others apply what is there when you confirm.
 
-Not offered from the page: `ui` itself, `log tail --follow`, `looks page --out`, `casc cat --out`, `char model --out`, `char sim-export --out`, `crew scan-log` with a file name, `snap export`, `snap rm` (removing a snapshot is offered on the command line only), and `blizzard login` and `blizzard logout` (an API client is added and removed in a terminal). So `casc cat` and `char model` write only to their default places in wowlab's data folder, and `char sim-export` writes no file. On main (not yet in a release; next: v0.5), `share show`, `share diff` and `share save` with `--file` are not offered either: a share string is pasted.
+Not offered from the page: `ui` itself, `log tail --follow`, `looks page --out`, `casc cat --out`, `char model --out`, `char sim-export --out`, `crew scan-log` with a file name (so from the page it reads every combat log in the `Logs/` folder it has not read before), `snap export`, `snap rm` (removing a snapshot is offered on the command line only), and `blizzard login` and `blizzard logout` (an API client is added and removed in a terminal). So `casc cat` and `char model` write only to their default places in wowlab's data folder, and `char sim-export` writes no file. On main (not yet in a release; next: v0.5), `share show`, `share diff` and `share save` with `--file` are not offered either: a share string is pasted.
 
 On main, the repository's [`docs/UI_PARITY.md`](https://github.com/sandgraal/wowlab/blob/main/docs/UI_PARITY.md) lists every command with its options and where it runs in the page: its own control, or only the Commands form, or, for the few above that the page does not offer, the command line, each with the reason.
 

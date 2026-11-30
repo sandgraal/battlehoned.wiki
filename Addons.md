@@ -27,7 +27,7 @@ A folder in neither app's list is marked, and so is one both apps list. A record
 
 That CurseForge's latest file counts as an update only when it is dated later than the installed one is not yet confirmed.
 
-**On main, not yet in a release (next: v0.5).** **CurseForge's addon sync.** If the CurseForge app's addon sync backs up your SavedVariables, the app may write its own copy over an addon's saved file. `wowlab explain`, `wowlab tree --explain` and the Explorer say so for each SavedVariables file wowlab can edit: "yes, through wowlab's write gate only, with the client closed; if the CurseForge app's addon sync backs up your SavedVariables, it may write its own copy over this file". A change wowlab made may then be undone by the app. Which files the app writes, and when, is not yet confirmed.
+**On main, not yet in a release (next: v0.5).** **CurseForge's addon sync.** If the CurseForge app's addon sync backs up your SavedVariables, the app may write its own copy over an addon's saved file. `wowlab explain`, `wowlab tree --explain` and the Explorer say so for each SavedVariables file wowlab can edit: "yes, through wowlab's write gate only, with the client closed; if the CurseForge app's addon sync backs up your SavedVariables, it may write its own copy over this file". A change wowlab made may then be undone by the app. The `wowlab snap restore --paths` line `explain` suggests for such a file ends with the same words, since the app may write over a restored file too. In `--json`, each verdict has `sync_may_restore`, true for such a file. Which files the app writes, and when, is not yet confirmed.
 
 ### Very large addon files
 

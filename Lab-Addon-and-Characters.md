@@ -70,7 +70,7 @@ A record from an earlier lab-addon is still read as before. The first logout or 
 | `/wowlab skip` | Lists the sections switched off, then every valid section key. |
 | `/wowlab debug on`, `/wowlab debug off` | Switches the addon's research counts on or off from the next `/reload` or login, per character. `/wowlab debug` alone says whether it is on now and from the next session. |
 
-The crew book has its own commands, `/wowlab crew …` ([Crew](Crew#in-game)), and so does the combat-log switch, `/wowlab combatlog …` ([Live](Live#logging-a-battleground)).
+The crew book has its own commands, `/wowlab crew …` ([Crew](Crew#in-game)), and so does the combat-log switch, `/wowlab combatlog …` ([Live](Live#logging-a-battleground)). On main (not yet in a release; next: v0.5) the switch turns the log on in battlegrounds and arenas too.
 
 The section keys are `gear`, `spec`, `talents.class`, `talents.legacy`, `customization`, `collections.mounts`, `collections.toys`, `collections.pets`, `collections.appearances`, `currencies`, `professions`, `spellbook`, `actionbars`, `bindings`, `macros`, `identity` and `combatlog`. A switched-off section is recorded as absent with the reason "switched off by the owner".
 
@@ -165,7 +165,7 @@ wowlab char model --no-held               # leave weapons, shields and off-hand 
 
 The crew book is the lab-addon's list of the players you group with and play with or against in battlegrounds and arenas. **It is off until you turn it on**, in game, with `/wowlab crew on`, and it is the only part of the lab-addon that ever reads another player. With it on, the lab-addon also asks the game for the full name of each player it keeps, and records your game's region once.
 
-Everything about it, from the in-game commands to `wowlab crew`, the open-world fights read from your combat logs, nemeses and rival teams, profile links and what the Spy addon saw, is on **[Crew](Crew)**. **On main, not yet in a release (next: v0.5).** So is the record line on a player's tooltip that `wowlab crew send` feeds.
+Everything about it, from the in-game commands to `wowlab crew`, the open-world fights read from your combat logs, nemeses and rival teams, profile links and what the Spy addon saw, is on **[Crew](Crew)**. **On main, not yet in a release (next: v0.5).** So is the record line on a player's tooltip that `wowlab crew send` feeds, and the three chat switches, each off until you turn it on: `/wowlab crew whispers on`, `invites on` and `trade on` keep your whispers, the group invites you get and Trade-channel lines that link an item ([Whispers, invites and Trade lines](Crew#whispers-invites-and-trade-lines)). The crew book on main moves to a new version when you next log in with the new lab-addon (`wowlab addon install lab`, game closed), and an older wowlab will not read it.
 
 ## What real captures showed on Forever
 

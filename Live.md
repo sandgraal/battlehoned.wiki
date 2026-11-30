@@ -37,6 +37,8 @@ A match shows its fights only when the combat log was on during it. The lab-addo
 
 `/combatlog` switches the log, so typing it while the log is on turns it off.
 
+**On main, not yet in a release (next: v0.5).** The lab-addon on main turns the log on itself when you enter a battleground or an arena, whatever the idle time, and says so in chat ("combat log on (entered a battleground)." or "(entered an arena)."). When you leave, the place you arrive in decides. Dungeons, raids and a raid group outside a battleground stay off. `/wowlab combatlog` names them: "on in the open world, battlegrounds and arenas, off in dungeons, raids, a raid group outside a battleground and after 10 min with no combat". Run `wowlab addon install lab` with the game closed for this lab-addon. Whether the game answers the addon's question about which kind of instance you are in, in a battleground and an arena, is not yet confirmed.
+
 The lab-addon's switch has its own commands:
 
 | Command | What it does |
