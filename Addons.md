@@ -1,6 +1,6 @@
 # Addons
 
-wowlab reads your addons, macros and keys and tells you what will break, where each addon came from, and what a command on a key or in a macro is. Everything on this page only reads, except `wowlab macros fix`, which goes through the [write gate](Safety-and-Guarantees), and `wowlab share save`, which keeps a copy in wowlab's own data folder.
+wowlab reads your addons, macros and keys and says what may break and where each addon came from. It can also turn addons on and off, install and update them, and fix one macro mistake; those go through the [write gate](Safety-and-Guarantees).
 
 ## Your addons
 
@@ -9,11 +9,11 @@ wowlab addons list       # every addon folder, its TOC files, and where it came 
 wowlab addons check      # the patch-day check
 ```
 
-**`addons check`** is the patch-day check: each addon's game version against yours, a required addon that is not installed, whether it loads on demand, its version, and which characters have it turned on. In `wowlab ui` it is the **Patch day** panel in the Addons section, with `wowlab sv list --orphans` (saved data no installed addon declares) and `wowlab sv list --unreadable` beside it ([The Browser View](Browser-View#addons)).
+**`addons check`** is the patch-day check: each addon's game version against yours, a required addon that is not installed, whether it loads on demand, its version, and which characters have it turned on. `wowlab sv list --orphans` lists saved data no installed addon declares, and `wowlab sv list --unreadable` the saved files wowlab cannot read.
 
 ### Where each addon came from
 
-If you install addons with the WowUp app or the CurseForge app, `wowlab addons list` and the **Where they came from** panel in the Addons section say, for each addon folder:
+If you install addons with the WowUp app or the CurseForge app, `wowlab addons list` says, for each addon folder:
 
 - which app installed it into this game folder, and from which site;
 - its version (CurseForge records only the name of the file it installed);
@@ -27,15 +27,38 @@ A folder in neither app's list is marked, and so is one both apps list. A record
 
 That CurseForge's latest file counts as an update only when it is dated later than the installed one is not yet confirmed.
 
-**New in v0.5.0.** **CurseForge's addon sync.** If the CurseForge app's addon sync backs up your SavedVariables, the app may write its own copy over an addon's saved file. `wowlab explain`, `wowlab tree --explain` and the Explorer say so for each SavedVariables file wowlab can edit: "yes, through wowlab's write gate only, with the client closed; if the CurseForge app's addon sync backs up your SavedVariables, it may write its own copy over this file". A change wowlab made may then be undone by the app. The `wowlab snap restore --paths` line `explain` suggests for such a file ends with the same words, since the app may write over a restored file too. In `--json`, each verdict has `sync_may_restore`, true for such a file. Which files the app writes, and when, is not yet confirmed.
+**CurseForge's addon sync.** If the CurseForge app's addon sync backs up your SavedVariables, the app may write its own copy over an addon's saved file. `wowlab explain` and `wowlab tree --explain` say so for each SavedVariables file wowlab can edit: "yes, through wowlab's write gate only, with the client closed; if the CurseForge app's addon sync backs up your SavedVariables, it may write its own copy over this file". A change wowlab made may then be undone by the app. The `wowlab snap restore --paths` line `explain` suggests for such a file ends with the same words, since the app may write over a restored file too. In `--json`, each verdict has `sync_may_restore`, true for such a file. Which files the app writes, and when, is not yet confirmed.
 
 ### Very large addon files
 
-An addon whose TOC file is larger than wowlab reads whole (QuestieDB's is about 19 MB) is still listed. wowlab reads the lines before its file list (the addon's interface, title, version and the addons it needs) and says, in `addons list`, in `addons check` and on the Addons page, that the rest was not seen.
+An addon whose TOC file is larger than wowlab reads whole (QuestieDB's is about 19 MB) is still listed. wowlab reads the lines before its file list (the addon's interface, title, version and the addons it needs) and says, in `addons list` and `addons check`, that the rest was not seen.
+
+## Change addons
+
+```bash
+wowlab addons disable ADDON --character NAME   # or enable
+wowlab cvar set checkAddonVersion 0            # "Load out of date AddOns"
+wowlab addons updates NAME                     # ask GitHub what is newer
+wowlab addons update NAME                      # or --all
+wowlab addons install NAME                     # from its GitHub release, or --file a zip
+wowlab addons pin NAME                         # leave it alone in Update all
+wowlab sv remove-orphans                       # remove saved data nothing uses
+```
+
+Each change shows a plan and asks first, needs the game closed, takes a snapshot, and `wowlab undo` reverses it. GitHub is asked only when you run `updates`, `update` or `install` (or press the button on the site). A GitHub token is optional: `wowlab addons key set github`, and `wowlab addons key remove github`.
+
+## Look into addons
+
+```bash
+wowlab addons scan        # read addon code as text and flag what is worth a look
+wowlab addons errors      # Lua errors the lab-addon kept
+wowlab addons usage       # memory and CPU samples the lab-addon took
+wowlab addons crashes     # the game's crash reports, newest first
+```
+
+These only read. A flag from `scan` is not a verdict.
 
 ## Share strings
-
-**New in v0.5.0.**
 
 Many addons export their settings as one long string to paste into another copy of the addon. `wowlab share` reads such a string as data: what it is, every value it holds, how two compare, and a dated copy to keep.
 
@@ -57,8 +80,6 @@ Each command takes the string as an argument, `-` to read it from stdin, or `--f
 
 Each kind is read as its addon wrote it in November 2026; a later version of an addon may write it another way. No real exported string has been checked yet: the formats were read from the addons' own sources.
 
-In `wowlab ui`, the **Share strings** panel in the Addons section does the same: paste a string, then **What is this?**, **Keep a copy**, **Compare with another string**, or, once **What is this?** has shown a GRIP-EMS CVar profile, **Compare with my game settings**. From the page a string is always pasted, never read from a file.
-
 ## Your macros
 
 ```bash
@@ -78,15 +99,13 @@ Where `macros check` finds a `#showtooltip` (or `#show`) line that is not the fi
 - A macro with two such lines, or with spaces before the `#`, is left for you, and so is every other finding: each needs your choice.
 - In two tests on one game version, a character's macros changed with the game closed were still there after logging in. Account macros, other game versions, and servers that keep their own copy of your macros (`synchronizeMacros`, which `wowlab doctor` names) were not tested.
 
-In `wowlab ui` it runs from Advanced, Commands, as a plan first and for real when you press **Confirm**, which is refused if the macro file changed after the plan.
-
 ## Commands the game does not know
 
-`wowlab macros check`, `wowlab char macros` and the Macros panel under Keybinds flag a `/command` that is not one of the game's own slash commands, in English or your game's language. That is an addon's command, which works only while that addon is loaded, or a typo. The panel marks each line a finding is about.
+`wowlab macros check` and `wowlab char macros` flag a `/command` that is not one of the game's own slash commands, in English or your game's language. That is an addon's command, which works only while that addon is loaded, or a typo.
 
 ## Keys, by the game's names
 
-`wowlab char binds` and the Keys panel under Keybinds name each key's command by the game's own English name ("Toggle World Map Pane"), and mark a command that belongs to an addon.
+`wowlab char binds` names each key's command by the game's own English name ("Toggle World Map Pane"), and mark a command that belongs to an addon.
 
 Both lists, the slash commands and the key commands, were read from Blizzard's interface code for one game version and come with wowlab. On another game version wowlab says it cannot judge rather than guess. Whether every one of those commands is available in this game is not yet confirmed.
 

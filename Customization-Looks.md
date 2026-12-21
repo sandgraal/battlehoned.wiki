@@ -25,6 +25,7 @@ All of this comes from the game tables for **one exact build** (default: your fl
 wowlab looks save "warm autumn" --race <race> --sex female --choice 12=34 --choice 15=2
 wowlab looks show                    # every saved look with its verdict
 wowlab looks show "warm autumn"
+wowlab looks list                    # saved looks, without checking them
 wowlab looks compare "warm autumn" "cool winter"
 ```
 
@@ -51,8 +52,6 @@ wowlab looks page --out ~/Desktop/looks.html
 ```
 
 One self-contained HTML file with **no network requests**. It lets you browse races, body types, classes, options and choices, with what the tables say about each choice, and view your saved looks checked against that build. wowlab refuses to write it inside an install. Like `show`, it names each damaged look file and then exits 1.
-
-In `wowlab ui`, the same page is under **Advanced → Looks**: **Download tables and write the page** runs `wowlab looks page` and shows the result in a closed frame. See [The Browser View](Browser-View#advanced).
 
 ## Limits, honestly
 

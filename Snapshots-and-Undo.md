@@ -1,6 +1,6 @@
 # Snapshots and Undo
 
-A **snapshot** (a *backup*, in `wowlab ui`) is a saved copy of your game's local setup that you can compare and put back. **Undo** reverses the last change wowlab made.
+A **snapshot** (a *backup*, on the site) is a saved copy of your game's local setup that you can compare and put back. **Undo** reverses the last change wowlab made.
 
 ## What a snapshot holds
 
@@ -34,19 +34,13 @@ Snapshots are **content-addressed and immutable**: each distinct file is stored 
 The lab-addon's file is part of `WTF/`, so every snapshot also keeps each character as it was at its last logout. Two things are built from that:
 
 - **A character over time.** `wowlab char history` reads that file from every snapshot, plus the one in your game folder, and shows one row per save: level, item level and spec, and the gear and currencies that changed. Take a snapshot after you log out or `/reload`; one taken while you are still playing holds the save from before.
-- **Characters kept in a backup.** A character whose folder is gone from your game (a beta that closed, a folder you deleted) but that a snapshot still holds is listed by `wowlab char kept`, and shows as a dimmed card in `wowlab ui`. Nothing is restored.
+- **Characters kept in a backup.** A character whose folder is gone from your game (a beta that closed, a folder you deleted) but that a snapshot still holds is listed by `wowlab char kept`. Nothing is restored.
 
 See [Lab-Addon and Characters](Lab-Addon-and-Characters#your-character-over-time).
 
-## From the browser
+## From the site
 
-In `wowlab ui`:
-
-- On **Characters**, the backup card says how long ago your last backup was, or "The game updated since your last backup" after a patch. **Back up now** takes one of the game shown at the top. **Restore…** opens the restore.
-- **Backups** has one line per game version you have installed, each with **Take a backup now** and **Restore this backup…**.
-
-**Take a backup now** runs `wowlab snap create` and writes only into wowlab's own store, never your game folder. **Restore this backup…** opens the Commands tab on `snap restore` with that backup and shows the plan; nothing changes until you press **Confirm** under it. `wowlab doctor` also says when the game updated since your last backup. See [The Browser View](Browser-View#backups).
-
+With the companion running, the site's **Restore** button puts a backup back once the game is closed ([Companion and Site](Companion-and-Site#buttons-on-the-site)).
 ## Comparing two snapshots
 
 ```bash
@@ -97,7 +91,7 @@ wowlab snap export latest-user ~/wowlab-backup.zip    # on this computer
 wowlab snap import ~/wowlab-backup.zip                # on the other one
 ```
 
-`snap export` writes one snapshot, with every file it holds, into one new file. It never writes inside a game install and never replaces an existing file. On macOS and Linux the file, and the files it unpacks to, can be read by your account only. `snap import` checks every file in it against its recorded size and content hash before adding it to the store; a damaged or unexpected file adds nothing. Then put it back with `snap restore … --into-root` on that computer. An imported snapshot is never `latest-user`. `wowlab ui` does not offer `snap export`.
+`snap export` writes one snapshot, with every file it holds, into one new file. It never writes inside a game install and never replaces an existing file. On macOS and Linux the file, and the files it unpacks to, can be read by your account only. `snap import` checks every file in it against its recorded size and content hash before adding it to the store; a damaged or unexpected file adds nothing. Then put it back with `snap restore … --into-root` on that computer. An imported snapshot is never `latest-user`.
 
 ## Undo
 
@@ -105,7 +99,7 @@ wowlab snap import ~/wowlab-backup.zip                # on the other one
 wowlab undo
 ```
 
-Undoes the **most recent** change wowlab made to your game files (a `snap restore`, `profile apply`, `sv merge`, `macros fix`, `addon install`, `addon remove`, `crew forget`, `crew rate`, `crew note` or `crew send`, or an earlier undo), from the snapshot taken before it. It shows you the change it is about to undo, with the bindings, macros, settings and SavedVariables lines by name, and asks first.
+Undoes the **most recent** change wowlab made to your game files (a `snap restore`, `profile apply`, `sv merge`, `macros fix`, `binds coach --apply`, `addon install`, `addon remove`, `addons disable`, `addons enable`, `addons install`, `addons update`, `cvar set`, `sv remove-orphans`, `crew forget`, `crew rate`, `crew note` or `crew send`, or an earlier undo), from the snapshot taken before it. It shows you the change it is about to undo, with the bindings, macros, settings and SavedVariables lines by name, and asks first.
 
 - **One step only.** An undo is itself a change, so running `wowlab undo` a second time redoes what the first undid. To go further back, pick an older snapshot with `snap list` and put it back with `snap restore`.
 - **Strict.** The journal is read again after you answer, and the undo is refused if another change was recorded in the meantime. Only the change you were shown is undone. `--expect` does the same across two runs.
@@ -133,7 +127,7 @@ wowlab snap rm 20260101T120000.000000Z-1a2b3c4d             # plan, ask, remove
 wowlab snap gc                                              # then reclaim the files
 ```
 
-`snap rm` removes snapshots from wowlab's store, on the command line only (`wowlab ui` does not offer it). It shows the plan and asks first. Every ID must name a snapshot, or nothing is removed; your game folder is not touched. The files stay in the store until `snap gc` removes the ones no other snapshot needs.
+`snap rm` removes snapshots from wowlab's store, on the command line only. It shows the plan and asks first. Every ID must name a snapshot, or nothing is removed; your game folder is not touched. The files stay in the store until `snap gc` removes the ones no other snapshot needs.
 
 - **`--break-undo`.** A snapshot taken just before one of your changes is refused without it. With it, the files can no longer be put back as they were before that change, and for your most recent change `wowlab undo` can no longer reverse it.
 - **A damaged snapshot**, whose record wowlab cannot read, is removed only by its full id, with `--break-undo`.

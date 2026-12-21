@@ -4,6 +4,8 @@ While combat logging is on (`/combatlog` in game), the client appends one timest
 
 ## Commands
 
+`wowlab recap` lists your battlegrounds from the combat log, newest first.
+
 ```bash
 wowlab log tail                     # the last 10 lines of the newest log, tokenized
 wowlab log tail -n 200              # the last 200 (up to 100,000)
@@ -29,14 +31,12 @@ Lines are kept byte for byte. One owner-granted exception exists for safety: a s
 
 ## What else reads it
 
-- **`wowlab crew scan-log`** reads your logs for the players who fought you in the open world, and keeps them in wowlab's crew database ([Crew](Crew#matches-and-open-world-fights)). **New in v0.5.0.** It also reads your killing blows on players and your deaths to them in battlegrounds and arenas ([Battleground killing blows](Crew#battleground-killing-blows)).
-- **The Live section** of `wowlab ui`, and `wowlab live recap`, read the latest battleground or arena from the newest log ([Live](Live)).
-- **New in v0.5.0.** **`wowlab log practice`** sums up one practice session ([below](#a-practice-session-log-practice)).
-- **The lab-addon switches the log for you**: on in the open world and, since v0.5.0, in battlegrounds and arenas; off in dungeons, raids, a raid group outside a battleground and after a while with no combat. Do not type `/combatlog` in a battleground: it would switch the log off. `/wowlab combatlog off` pauses the switch ([Logging a battleground](Live#logging-a-battleground)).
+- **`wowlab crew scan-log`** reads your logs for the players who fought you in the open world, and keeps them in wowlab's crew database ([Crew](Crew#matches-and-open-world-fights)). It also reads your killing blows on players and your deaths to them in battlegrounds and arenas ([Battleground killing blows](Crew#battleground-killing-blows)).
+- **`wowlab recap`** and **`wowlab live recap`** read the latest battleground or arena from the newest log ([Live](Live)).
+- **`wowlab log practice`** sums up one practice session ([below](#a-practice-session-log-practice)).
+- **The lab-addon switches the log for you**: on in the open world and in battlegrounds and arenas; off in dungeons, raids, a raid group outside a battleground and after a while with no combat. Do not type `/combatlog` in a battleground: it would switch the log off. `/wowlab combatlog off` pauses the switch ([Logging a battleground](Live#logging-a-battleground)).
 
 ## A practice session: `log practice`
-
-**New in v0.5.0.**
 
 ```bash
 wowlab log practice                       # the newest log's segments
@@ -52,11 +52,13 @@ wowlab log practice --file <FILE> --gap 20   # FILE: a log's file name under Log
 - how long each buff was on you;
 - the damage you, your pets and your summons did. Other players' hits on the same targets are left out.
 
-It reads the log only; nothing is written. In `wowlab ui` it is the **Practice** tab under Characters: pick a log, **Read the log**, then **Show** beside a segment for its summary ([The Browser View](Browser-View#practice)).
+It reads the log only; nothing is written. `--with` compares two segments.
+
+`wowlab log practice-save` keeps a segment's numbers in wowlab's data folder, `wowlab log practice-trends` shows them across sessions, and `wowlab log practice-goal set`, `list` and `remove` manage the goals they are graded against.
 
 What to know (`--notes` prints these):
 
-- **Spell timings need a one-time download.** Global cooldowns and cooldowns come from the game's spell table for your game version: `wowlab db2 fetch SpellCooldowns`, or **Download spell timings** on the Practice tab. Until then every cast, auto-repeat shots included, is taken as a 1.5 s global cooldown, and cooldown use is not shown.
+- **Spell timings need a one-time download.** Global cooldowns and cooldowns come from the game's spell table for your game version: `wowlab db2 fetch SpellCooldowns`. Until then every cast, auto-repeat shots included, is taken as a 1.5 s global cooldown, and cooldown use is not shown.
 - Haste and talents that shorten a cooldown are not read, and a log recorded before a patch may not match the table.
 - Cooldown use counts at most the cooldown's length into the segment, plus one. A cooldown several spells share, one already running when the segment starts, and one that starts only when the effect ends each allow fewer.
 - A channelled spell counts only its global cooldown; wowlab reads no channel's end.
@@ -70,7 +72,7 @@ wowlab binds coach                  # the character written last, and the newest
 wowlab binds coach --character <Character> --log <FILE>   # FILE: a log's file name under Logs/
 ```
 
-`wowlab binds coach` counts your own `SPELL_CAST_SUCCESS` casts in one log and matches each spell to the keys on your action bars. It reports three things: spells you cast often on high-cost keys, spells you cast with no key, and keys bound to spells you did not cast in that log. It reads only.
+`wowlab binds coach` counts your own `SPELL_CAST_SUCCESS` casts in one log and matches each spell to the keys on your action bars. It reports three things: spells you cast often on high-cost keys, spells you cast with no key, and keys bound to spells you did not cast in that log. It reads only, unless you give it a proposal with `--apply`, which writes key bindings and macros through the write gate ([Character](Character#notes-and-advice)).
 
 - **It needs the lab-addon's record.** The action bars and bindings come from one character's `WowLab.lua`: `--character`, or the one whose record has the newest schema, then the one written last. Without a record, what needs it says "cannot judge". See [Lab-Addon and Characters](Lab-Addon-and-Characters).
 - **The log is that character's.** Without `--log`, it picks a recent log whose casts carry that character's name, falling back to the newest log, and says how it chose and whether the log's caster matches the character.

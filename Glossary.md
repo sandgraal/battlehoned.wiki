@@ -30,4 +30,3 @@ Several terms about the client are named misleadingly and will be modelled wrong
 | **DB2** | The game's database-table format. wowlab reads tables for your exact version from wago.tools. |
 | **Write gate** | wowlab's single path for changing your install. See [Safety and Guarantees](Safety-and-Guarantees). |
 | **Snapshot** | An immutable, content-addressed copy of a flavor's `WTF/`, `Interface/` and `Fonts/` state (and `Screenshots/` when you ask for it). See [Snapshots and Undo](Snapshots-and-Undo). |
-| **Wave** | A group of tickets the owner picks to build next. See the [Roadmap](Roadmap). |

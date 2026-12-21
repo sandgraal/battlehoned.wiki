@@ -30,7 +30,7 @@ An empty slot in a list (`nil,`, which the game itself writes, for example in `B
 
 ### Leftovers and unreadable files
 
-`sv list --orphans` lists the saved-data files that no installed addon declares: what an addon you removed left behind, with each file's size and the total. `sv list --unreadable` reads every file and lists only the ones wowlab cannot read as saved data (a file cut off during a save, say), each with where it is, why, and where reading stopped when it can say. Both only read; `--notes` adds what wowlab cannot tell. In `wowlab ui`, the [Addons](Browser-View#addons) section lists both.
+`sv list --orphans` lists the saved-data files that no installed addon declares: what an addon you removed left behind, with each file's size and the total. `sv list --unreadable` reads every file and lists only the ones wowlab cannot read as saved data (a file cut off during a save, say), each with where it is, why, and where reading stopped when it can say. Both only read; `--notes` adds what wowlab cannot tell.
 
 A saved-data file reached through a linked folder (a symlink or junction on the way) is refused, by `sv dump`, `sv list` and `sv merge` alike, and the message names the folder.
 

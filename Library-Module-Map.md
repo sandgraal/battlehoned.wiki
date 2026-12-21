@@ -21,7 +21,7 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.toc` | Reads addon manifests (`.toc` files) for `wowlab addons list`. |
 | `wowlab_core.addoncheck` | The patch-day check: each addon's game version against yours, missing dependencies, which characters have it on, and the saved data no addon declares (`wowlab addons check`, `wowlab sv list --orphans`). |
 | `wowlab_core.addonsource` | Where each addon came from, as the WowUp app and the CurseForge app recorded it, read from the apps' own files and never changed (`wowlab addons list`, [Addons](Addons#where-each-addon-came-from)). |
-| `wowlab_core.sharestring` | (new in v0.5.0) What a pasted addon share string is and what it holds, read as data within fixed limits; compares two, and keeps a dated copy in wowlab's data folder (`wowlab share`, [Addons](Addons#share-strings)). Nothing in a string is run or decrypted. |
+| `wowlab_core.sharestring` | What a pasted addon share string is and what it holds, read as data within fixed limits; compares two, and keeps a dated copy in wowlab's data folder (`wowlab share`, [Addons](Addons#share-strings)). Nothing in a string is run or decrypted. |
 | `wowlab_core.clientlists` | The game's own slash commands and key-binding commands, read from Blizzard's interface code for one game version and shipped with wowlab: the lists `wowlab macros check` and `wowlab char binds` judge by ([Addons](Addons#commands-the-game-does-not-know)). |
 | `wowlab_core.luadata` | Parses and writes SavedVariables as data, never running Lua (`wowlab sv dump`). |
 | `wowlab_core.wtfconfig` | Reads the WTF text files: `Config.wtf`, `config-cache.wtf`, `bindings-cache.wtf` and macros (`wowlab cvar list`, `wowlab binds list`, `wowlab macros list`). |
@@ -29,7 +29,7 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.combatlog` | Tokenizes and follows the combat log, and counts your own casts ([Combat Log](Combat-Log)). |
 | `wowlab_core.macrocheck` | The rules `wowlab macros check` applies, over macros and the lab-addon's record. |
 | `wowlab_core.macrofix` | The one fix `wowlab macros fix` makes (a `#showtooltip` line moved to the top), written through the write gate. |
-| `wowlab_core.practice` | (new in v0.5.0) One stretch of your play read from the combat log: casts, global cooldown, cooldown use, buffs and damage (`wowlab log practice`, [Combat Log](Combat-Log#a-practice-session-log-practice)). It writes nothing. |
+| `wowlab_core.practice` | One stretch of your play read from the combat log: casts, global cooldown, cooldown use, buffs and damage (`wowlab log practice`, [Combat Log](Combat-Log#a-practice-session-log-practice)). It writes nothing. |
 | `wowlab_core.bindscoach` | The reports `wowlab binds coach` makes, and its key-cost table ([Combat Log](Combat-Log#coaching-your-key-bindings)). |
 | `wowlab_core.casc` | Reads the build config, the local index and the archives' records under `Data/`, read-only. `wowlab casc stat` and `wowlab casc cat` read one file through it; `wowlab explain` names it for paths under `Data/config/`, `Data/data/` and `Data/indices/`. |
 | `wowlab_core.cascfiles` | Where `wowlab casc cat` puts an extracted game file under the user data folder, and the checks that keep it there: never the install, never over a file that is already there. |
@@ -40,7 +40,7 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 |---|---|
 | `wowlab_core.snapshot` | The content-addressed snapshot store ([Snapshots and Undo](Snapshots-and-Undo)). |
 | `wowlab_core.snaparchive` | One snapshot as one file, to carry to another computer (`wowlab snap export`, `wowlab snap import`). |
-| `wowlab_core.lastbackup` | A game version's newest backup, and whether the game updated since (the backup card in `wowlab ui`, and `wowlab doctor`). |
+| `wowlab_core.lastbackup` | A game version's newest backup, and whether the game updated since (`wowlab doctor`). |
 | `wowlab_core.guard` | The write gate: client closed, allowed path, snapshot first, journaled, atomic replace. |
 | `wowlab_core.profiles` | Named sets of UI files ([Profiles](Profiles)). It writes nothing itself: a save is a labelled snapshot, and an apply hands every change to the write gate. The presets are data in `profile_presets.toml` next to it. |
 | `wowlab_core.svmerge` | Merges one SavedVariables file by key path ([SavedVariables and Merging](SavedVariables-and-Merging)). |
@@ -59,7 +59,7 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.keymap` | What each key does for one character: bindings files, the record's keys and action slots (`wowlab char binds`). `wowlab binds coach` uses its slot rule. |
 | `wowlab_core.macroplace` | Where each macro may sit on the action bars, always unconfirmed (`wowlab char macros`). |
 | `wowlab_core.crewbook` | Reads the lab-addon's crew book from the account's `WowLab.lua`, as data ([Crew](Crew)). |
-| `wowlab_core.crewchat` | (new in v0.5.0) Reads the whispers, group invites and Trade-channel lines the crew book keeps, as data and within fixed limits, and the price each Trade line asks (`wowlab crew show`, `wowlab crew prices`, [Crew](Crew#whispers-invites-and-trade-lines)). |
+| `wowlab_core.crewchat` | Reads the whispers, group invites and Trade-channel lines the crew book keeps, as data and within fixed limits, and the price each Trade line asks (`wowlab crew show`, `wowlab crew prices`, [Crew](Crew#whispers-invites-and-trade-lines)). |
 | `wowlab_core.crewdb` | wowlab's own crew database under the user data folder, which keeps every player a sync has seen (`wowlab crew sync`, `crew list`, `crew show`, `crew forget`). |
 | `wowlab_core.crewedit` | The bytes of a crew book after a forget, a rating or a note, every other byte kept; the write goes through the write gate (`wowlab crew forget`, `crew rate`, `crew note`). |
 | `wowlab_core.crewcount` | Whether files carry the crew book, and how many players, in counts only: what `snap export` and the plans of `snap restore`, `undo` and `sv merge` say about it. |
@@ -68,22 +68,22 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.maptable` | The game's map table as the open-world rule reads it, from the game-table cache; it never fetches ([Crew](Crew#the-open-world-by-the-games-map-table)). |
 | `wowlab_core.nemesis` | The record against each opponent, added up from the fights alone, and who is a nemesis and who is a rival team ([Crew](Crew#nemeses-and-rival-teams)). |
 | `wowlab_core.spy` | Reads what the Spy addon saved, as data, and never changes it (`wowlab spy list`, `wowlab spy show`). |
-| `wowlab_core.desktable` | (new in v0.5.0) The records `wowlab crew send` writes for the lab-addon's tooltip line, built from wowlab's crew database; the write goes through the write gate ([Crew](Crew#your-record-on-the-tooltip)). |
-| `wowlab_core.live` | What the Live view watches and recaps: whether your saved data or the newest combat log changed, the latest match and your last save against an earlier one (`wowlab live recap`, [Live](Live)). It writes nothing. |
+| `wowlab_core.desktable` | The records `wowlab crew send` writes for the lab-addon's tooltip line, built from wowlab's crew database; the write goes through the write gate ([Crew](Crew#your-record-on-the-tooltip)). |
+| `wowlab_core.live` | What `wowlab live recap` shows: whether your saved data or the newest combat log changed, the latest match and your last save against an earlier one (`wowlab live recap`, [Live](Live)). It writes nothing. |
 
 ## Your character on other sites
 
 | Module | What it does |
 |---|---|
 | `wowlab_core.charname` | A character's names in the forms wowlab reports: a WoW Forever character's first and second name, and the forms other sites' addresses need. |
-| `wowlab_core.pictures` | (new in v0.5.0) The address of every picture `wowlab ui` shows: item icons from Wowhead's icon site and portraits from Blizzard's picture site, checked before use. It requests nothing ([What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine)). |
+| `wowlab_core.pictures` | The address of every picture a report carries: item icons from Wowhead's icon site and portraits from Blizzard's picture site, checked before use. It requests nothing ([What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine)). |
 | `wowlab_core.links` | The address of every outside page wowlab links to (the armory, the Journey Companion, Raider.IO, Wowhead, Purist and others), built from data shipped with wowlab. It requests nothing ([Character](Character#your-characters-pages-elsewhere)). |
 | `wowlab_core.linkstore` | The addresses you pasted for your characters, checked when they are kept and every time they are read (`wowlab char link`, [Character](Character#your-own-links)). |
 | `wowlab_core.talentlink` | The **Open my talents** address in WoW Forever Builds' talent calculator, from the recorded talents and the game's talent tables. |
 | `wowlab_core.simexport` | One character as the text WoWSims' Addon Import reads (`wowlab char sim-export`). |
-| `wowlab_core.simlink` | (new in v0.5.0) The **Open in WoWSims** address, built from the same export (`wowlab char sim-export --link`). It requests nothing ([Character](Character#open-in-wowsims)). |
+| `wowlab_core.simlink` | The **Open in WoWSims** address, built from the same export (`wowlab char sim-export --link`). It requests nothing ([Character](Character#gear-for-sims)). |
 | `wowlab_core.twink` | The gap between what a character wears and the best gear it could wear in a battleground level bracket (`wowlab char twink`). |
-| `wowlab_core.bnet` | Public character profiles from Blizzard's own API, with your own API client, asked only when you run a command or press a button (`wowlab blizzard`, [Character](Character#public-profiles-from-blizzard)). |
+| `wowlab_core.bnet` | Public character profiles from Blizzard's own API, with your own API client, asked only when you run a command (`wowlab blizzard`, [Character](Character#public-profiles-from-blizzard)). |
 | `wowlab_core.questiedb` | Reads the QuestieDB addon's data as data, never running it. |
 | `wowlab_core.lookup` | Where an item comes from, and where an NPC, object or quest is, from QuestieDB and the game's item and zone tables (`wowlab lookup`, [Lookup](Lookup)). |
 
@@ -104,17 +104,45 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.charmodel` | Draws a render plan as one 3D scene from the game's own files on this computer: body, look, gear, held items sheathed (`wowlab char model`). It writes nothing itself. |
 | `wowlab_core.gltf` | A scene as glTF binary (`.glb`) bytes, with its PNG textures inside. |
 
-## Art
+## Addons, sync and more
 
 | Module | What it does |
 |---|---|
-| `wowlab_core.art` | (new in v0.5.0) Which picture each slot of a character shows in `wowlab ui`: your pins, art from your game folder, SteamGridDB's, then a gradient (`wowlab art show`, [Art](Art)). |
-| `wowlab_core.artinstall` | (new in v0.5.0) Reads the crest, logo, background and race, class and spec icons from the game's own files on your computer, read only, into the art folder. |
-| `wowlab_core.artsgdb` | (new in v0.5.0) SteamGridDB's pictures of the game, with your own key (`wowlab art key set`), only at art level `full` and only for the slots your game folder could not fill. |
-| `wowlab_core.artstore` | (new in v0.5.0) The art folder in your user data folder, never in an install: each picture once, pins, the art level and the 200 MB cap. |
-| `wowlab_core.imagesniff` | (new in v0.5.0) What kind of picture a file is, and how big; only still PNG, JPEG and WebP are kept. |
-| `wowlab_core.httpsget` | (new in v0.5.0) The one https fetcher for Blizzard's API and SteamGridDB: https only, to named hosts only. |
-
+| `wowlab_core.addonfetch` | What every addon source shares. |
+| `wowlab_core.addongithub` | An addon's releases on GitHub. |
+| `wowlab_core.addonupdates` | Which versions are available (`wowlab addons updates`). |
+| `wowlab_core.addonarchive` | A release archive: fetched, kept and unpacked. |
+| `wowlab_core.addonmanager` | Installs or updates addons from an archive, through the write gate. |
+| `wowlab_core.addonhealth` | The static scan of `wowlab addons scan`. |
+| `wowlab_core.luatokens` | Reads Lua code as text tokens, running nothing. |
+| `wowlab_core.apidocs` | The functions the client's API documentation lists. |
+| `wowlab_core.addonruntime` | Addon errors and resource use kept by the lab-addon. |
+| `wowlab_core.crashreport` | The client's crash reports. |
+| `wowlab_core.wtfedit` | The bytes written by `addons disable\|enable`, `cvar set` and the macro and binding fixes. |
+| `wowlab_core.desiredstate` | A character's settings as a file (`wowlab state`). |
+| `wowlab_core.recap` | Battleground matches cut from the combat log (`wowlab recap`). |
+| `wowlab_core.sync` | The site, the device token, the scopes and the sync log. |
+| `wowlab_core.syncpacket` | What is sent to the site. |
+| `wowlab_core.syncplan` | The plans the site queues for this computer. |
+| `wowlab_core.syncrequest` | Read requests the site asks and this computer answers. |
+| `wowlab_core.crewsync` | The crew book as the `crew` scope sends it. |
+| `wowlab_core.companion` | The companion's loop. |
+| `wowlab_core.loginitem` | Start at login. |
+| `wowlab_core.tray` | The optional tray or menu-bar icon. |
+| `wowlab_core.advice` | The advice packet of `wowlab char advise`. |
+| `wowlab_core.proposal` | The proposal format and its validator. |
+| `wowlab_core.proposalwrite` | What a valid proposal writes. |
+| `wowlab_core.talents` | Talent trees, plans and their check. |
+| `wowlab_core.talentstore` | Saved talent plans. |
+| `wowlab_core.talentstring` | Decodes the game's talent loadout string. |
+| `wowlab_core.simcprofile` | A character as a SimulationCraft profile. |
+| `wowlab_core.geardiff` | Your gear against another player's. |
+| `wowlab_core.notestore` | Your character notes. |
+| `wowlab_core.practicestore` | Saved practice sessions and goals. |
+| `wowlab_core.auctionator` | Reads Auctionator's saved prices. |
+| `wowlab_core.marketstore` | wowlab's own price history. |
+| `wowlab_core.mcp` | The local MCP server. |
+| `wowlab_core.httpsget` | An https-only fetcher for named hosts. |
 ## The doctor and the command line
 
 | Module | What it does |
@@ -125,4 +153,3 @@ Every module opens the install read-only, except `wowlab_core.guard`, the one wr
 | `wowlab_core.disclosure` | What leaves your machine, said once: the text `wowlab doctor` prints on a first run. |
 | `wowlab_core.errors` | The one base of wowlab's own errors, each with the exit code its command ends with. |
 | `wowlab_core.cli` | The `wowlab` command itself ([Command Reference](Command-Reference), [CLI Reference](CLI-Reference)). |
-| `wowlab_core.ui` | The local server behind `wowlab ui`, which runs this wowlab's own commands ([The Browser View](Browser-View)). |

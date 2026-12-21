@@ -1,8 +1,8 @@
 # Lab-Addon and Characters
 
-wowlab can only see files on disk, and a character's gear, talents and customization are not stored in any file the client writes for you. So wowlab ships a small **in-game addon** that records them into its own SavedVariables file, which wowlab then reads offline: `wowlab char show`, the Characters section of `wowlab ui`, and the commands below.
+wowlab can only see files on disk, and a character's gear, talents and customization are not stored in any file the client writes for you. So wowlab ships a small **in-game addon** that records them into its own SavedVariables file, which wowlab then reads offline: `wowlab char show` and the commands below.
 
-What v0.4.0 and v0.5.0 build on this record (links to the character's pages on other sites, its Blizzard profile, its talents, its look on Purist, its gear for WoWSims and its twink gaps) is on [Character](Character).
+What wowlab builds on this record (links, Blizzard profile, talents, sims, twink gaps) is on [Character](Character).
 
 This is the one place Lua runs, and it runs **inside the game client**, never in wowlab. wowlab itself never loads, runs or evaluates these files. They are checked by a static linter, by Python tests that read their tokens, and by review.
 
@@ -46,13 +46,13 @@ For the character you log in on, the addon writes one table (`WowLabCharDB`, per
 
 `spellbook`, `actionbars`, `bindings` and `macros` are read only out of combat. If combat blocks a read, the addon keeps what it read earlier in the session and reads again once combat ends. Where the client can say that a value is secret, that value is tested first and dropped, counted, never stored.
 
-**What it never does:** send anything (no chat message, whisper, addon message or mail), read your Battle.net identity (BattleTag), or read anything in combat. Outside the [crew book](#the-crew-book), which is off until you turn it on, every unit it reads is `"player"`. Nothing is uploaded.
+**What it never does:** send anything (no chat message, whisper, addon message or mail), read your Battle.net identity (BattleTag), or read anything in combat. Outside the [crew book](#the-crew-book), which is off until you turn it on, every unit it reads is `"player"`. The addon uploads nothing.
 
 It is quiet, too: the "recording in 15 s" line is printed once for each version of what the addon writes, not at every login, and after the first pass a change is read at most once every 30 seconds, out of combat. The research counts are written only with `/wowlab debug on` (below); without it, the spellbook, action bars, key bindings and macros each keep one count of the values dropped.
 
-A record from an earlier lab-addon is still read as before. The first logout or `/reload` with the v0.4.0 lab-addon rewrites the file; run `wowlab addon install lab` after you upgrade wowlab to get it.
+Run `wowlab addon install lab` again after you update wowlab.
 
-**New in v0.5.0.** The lab-addon of v0.5.0 declares one more saved variable, `WowLabDeskDB`, account-wide in the same `WowLab.lua`. The addon never writes it: `wowlab crew send` puts your record against other players there, through the write gate with the game closed, and the addon only reads it, for a line on a player's tooltip ([Your record on the tooltip](Crew#your-record-on-the-tooltip)). Run `wowlab addon install lab` again when you move to a wowlab that has it: an older lab-addon does not keep these records, and `crew send` refuses until it is updated.
+The lab-addon also declares `WowLabDeskDB`, account-wide in the same `WowLab.lua`. The addon never writes it: `wowlab crew send` puts your record against other players there, for a line on a player's tooltip ([Your record on the tooltip](Crew#your-record-on-the-tooltip)).
 
 **Honest gaps.** Some sections can be `absent`, always with a reason, and the reason is what `char show` prints:
 
@@ -70,7 +70,7 @@ A record from an earlier lab-addon is still read as before. The first logout or 
 | `/wowlab skip` | Lists the sections switched off, then every valid section key. |
 | `/wowlab debug on`, `/wowlab debug off` | Switches the addon's research counts on or off from the next `/reload` or login, per character. `/wowlab debug` alone says whether it is on now and from the next session. |
 
-The crew book has its own commands, `/wowlab crew …` ([Crew](Crew#in-game)), and so does the combat-log switch, `/wowlab combatlog …` ([Live](Live#logging-a-battleground)). Since v0.5.0 the switch turns the log on in battlegrounds and arenas too.
+The crew book has its own commands, `/wowlab crew …` ([Crew](Crew#in-game)), and so does the combat-log switch, `/wowlab combatlog …` ([Live](Live#logging-a-battleground)). The switch turns the log on in battlegrounds and arenas too.
 
 The section keys are `gear`, `spec`, `talents.class`, `talents.legacy`, `customization`, `collections.mounts`, `collections.toys`, `collections.pets`, `collections.appearances`, `currencies`, `professions`, `spellbook`, `actionbars`, `bindings`, `macros`, `identity` and `combatlog`. A switched-off section is recorded as absent with the reason "switched off by the owner".
 
@@ -99,7 +99,7 @@ wowlab char list --account ACCOUNT    # only one account folder
 wowlab char list --json
 ```
 
-`char list --summary` is the same table as Characters in [`wowlab ui`](Browser-View#characters): level, class, race, spec, item level, professions and when the character last logged out or reloaded, or what to do when the lab-addon has not recorded it yet. Characters kept only in a backup come after the others. `--notes` adds what the figures mean.
+`char list --summary` shows level, class, race, spec, item level, professions and when the character last logged out or reloaded, or what to do when the lab-addon has not recorded it yet. Characters kept only in a backup come after the others. `--notes` adds what the figures mean.
 
 Plain `char list` lists **every character folder**, with or without a lab-addon file. For a folder the lab-addon has written to: when the client last wrote its `WowLab.lua`, the record's schema, the client that saved it and the spec, or why the file could not be read. For one it has not: "no lab record", and how many settings, macros and saved-data files the folder holds. One unreadable file is named and the others are still listed; the command then exits 1.
 
@@ -107,7 +107,7 @@ With several game versions installed and no `--flavor`, it lists every game vers
 
 To keep a listing quick, wowlab reads at most 64 MiB of `WowLab.lua` files in one listing. A file it skips for that reason comes with a ready-to-paste `wowlab char show …` command that reads it on its own, with every value quoted for your shell.
 
-**Names, not numbers.** Race, class, spec and profession names come from the game's own tables. Until you have downloaded them once per game version (`wowlab names fetch`, or **Download names** in `wowlab ui`), races and professions show as numbers and the class by its English name. See [Game Data](Game-Data#names-for-races-classes-specs-and-professions).
+**Names, not numbers.** Race, class, spec and profession names come from the game's own tables. Until you have downloaded them once per game version (`wowlab names fetch`), races and professions show as numbers and the class by its English name. See [Game Data](Game-Data#names-for-races-classes-specs-and-professions).
 
 ### Your character over time
 
@@ -118,9 +118,7 @@ wowlab char history --character NAME
 
 `char history` reads the lab-addon file that every snapshot holds, plus the one in your game folder now, and prints one row per save: level, equipped item level and spec, and the gear and currencies that changed since the row before. A snapshot whose copy cannot be read is listed with the reason. It only reads.
 
-History appears once there are two different saves of a character, and the file in the game folder counts as one. So take a snapshot (`wowlab snap create`, or **Back up now** in `wowlab ui`) after you log out or `/reload`; one taken while you are still playing holds the save from before.
-
-In `wowlab ui`, the character page shows the same saves: **Progress** (level and item level over your saves), **What changed**, and every save under **About this data**.
+History appears once there are two different saves of a character, and the file in the game folder counts as one. So take a snapshot (`wowlab snap create`) after you log out or `/reload`; one taken while you are still playing holds the save from before.
 
 ### Characters kept in a backup
 
@@ -131,17 +129,15 @@ wowlab char kept --character NAME          # that character's gear and saves fro
 
 A character whose record is gone from the game folder (a beta that closed, a character folder you deleted) may still be held by a snapshot wowlab took of this install. `char kept` lists each such character once, with the newest save a snapshot holds. With `--character`, it shows that character's gear from that save and every save the snapshots hold. It reads wowlab's snapshots only and restores nothing. Snapshots imported from another computer do not count.
 
-In `wowlab ui` these characters show as dimmed cards, "kept in your backup from Oct 19", and open a page that only reads.
-
 ### Gear, keys and macros
 
-Three more commands read the same record, each for one character (`--character`, or the one whose `WowLab.lua` was written last). They only read. Each prints its answer first; `--notes` adds what the figures mean and what wowlab cannot tell. In `wowlab ui`, gear is on the character's page and keys and macros are under Keybinds.
+Three more commands read the same record, each for one character (`--character`, or the one whose `WowLab.lua` was written last). They only read. Each prints its answer first; `--notes` adds what the figures mean and what wowlab cannot tell.
 
 - `wowlab char gear` starts with the character's Level, Class, Race and Spec, or "not recorded" for any the record does not hold, then lists the equipped gear slot by slot in the client's order, empty slots too, with each item's level and quality, the averages, and which item-level call the client answered. An item's name is its link's own text; nothing is fetched. Slot names and quality words come from a table (`gear_slots.toml`) that a file of the same name in wowlab's user config folder overrides. A record with no gear exits 1 with the reason. `--json` (`CharGearReport`) also carries the identity and a `dressing` field: the address of an outside dressing room for this gear, or, when wowlab cannot build one for your client, the item ids and why. wowlab never requests that address. The parsing is `wowlab_core.gear` and `wowlab_core.itemlink`; the address is built by `wowlab_core.dressing`. It also prints the addresses of the character's pages on other sites ([Character](Character#your-characters-pages-elsewhere)).
 - `wowlab char binds` shows what each key does: every key from the account and character `bindings-cache.wtf` and from the record, the action slot its command presses and what the record says that slot holds. Where a file and the record disagree, the row says so rather than choosing; a key only the record has is "not in a file", not a disagreement. The main bar is read at page 1 only (no form, stance or stealth active). Any other command is named by the game's own English name, or marked as an addon's ([Addons](Addons#keys-by-the-games-names)). Without an action-bar record the rows say "cannot place: no action-bar record" and the command still exits 0. The library is `wowlab_core.keymap`.
 - `wowlab char macros` lists the account's and the character's macros, each with the action slots it may sit at and the keys that reach them, then what `wowlab macros check` finds in it, a `/command` the game does not know included ([Addons](Addons#commands-the-game-does-not-know)). A macro slot keeps a number only, and which macro that number names is not confirmed, so a slot is only ever "may sit at slot n (unconfirmed)". It exits 0 even without a record. The rule is in `wowlab_core.macroplace`.
 
-With a record that keeps your macros (the lab-addon of v0.4.0 and later): `char binds` and `wowlab binds list` name the macro a macro slot runs, found by its number (not yet confirmed); `wowlab macros check` judges "on no action bar" from the macros in the record, matched by name and body, and says when the file and the record were written at different times; and `wowlab binds coach` picks your casts in the combat log by the game's id for the character, so another of your characters with the same name is not counted.
+With a record that keeps your macros: `char binds` and `wowlab binds list` name the macro a macro slot runs, found by its number (not yet confirmed); `wowlab macros check` judges "on no action bar" from the macros in the record, matched by name and body, and says when the file and the record were written at different times; and `wowlab binds coach` picks your casts in the combat log by the game's id for the character, so another of your characters with the same name is not counted.
 
 Related: `wowlab looks import-char` turns the recorded barber-shop choices into a saved look ([Customization Looks](Customization-Looks)), and `wowlab sv merge` uses the addon's load counter as a safety check ([SavedVariables and Merging](SavedVariables-and-Merging#the-loader-check)).
 
@@ -165,7 +161,7 @@ wowlab char model --no-held               # leave weapons, shields and off-hand 
 
 The crew book is the lab-addon's list of the players you group with and play with or against in battlegrounds and arenas. **It is off until you turn it on**, in game, with `/wowlab crew on`, and it is the only part of the lab-addon that ever reads another player. With it on, the lab-addon also asks the game for the full name of each player it keeps, and records your game's region once.
 
-Everything about it, from the in-game commands to `wowlab crew`, the open-world fights read from your combat logs, nemeses and rival teams, profile links and what the Spy addon saw, is on **[Crew](Crew)**. **New in v0.5.0.** So is the record line on a player's tooltip that `wowlab crew send` feeds, and the three chat switches, each off until you turn it on: `/wowlab crew whispers on`, `invites on` and `trade on` keep your whispers, the group invites you get and Trade-channel lines that link an item ([Whispers, invites and Trade lines](Crew#whispers-invites-and-trade-lines)). The crew book moves to a new version when you next log in with the new lab-addon (`wowlab addon install lab`, game closed), and an older wowlab will not read it.
+Everything about it, from the in-game commands to `wowlab crew`, the open-world fights read from your combat logs, nemeses and rival teams, profile links and what the Spy addon saw, is on **[Crew](Crew)**. So is the record line on a player's tooltip that `wowlab crew send` feeds, and the three chat switches, each off until you turn it on: `/wowlab crew whispers on`, `invites on` and `trade on` keep your whispers, the group invites you get and Trade-channel lines that link an item ([Whispers, invites and Trade lines](Crew#whispers-invites-and-trade-lines)). The crew book moves to a new version when you next log in with the new lab-addon (`wowlab addon install lab`, game closed).
 
 ## What real captures showed on Forever
 

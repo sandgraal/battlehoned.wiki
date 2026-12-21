@@ -2,25 +2,24 @@
 
 **Start**
 - [Getting Started](Getting-Started)
+- [Companion and Site](Companion-and-Site)
 - [Safety and Guarantees](Safety-and-Guarantees)
 - [FAQ](FAQ)
 
 **Use it**
-- [The Browser View](Browser-View)
 - [Command Reference](Command-Reference)
+- [Snapshots and Undo](Snapshots-and-Undo)
+- [Lab-Addon and Characters](Lab-Addon-and-Characters)
 - [Character](Character)
 - [Crew](Crew)
 - [Live](Live)
-- [Lookup](Lookup)
+- [Combat Log](Combat-Log)
 - [Addons](Addons)
-- [Art](Art)
-- [Snapshots and Undo](Snapshots-and-Undo)
 - [Profiles](Profiles)
 - [SavedVariables and Merging](SavedVariables-and-Merging)
-- [Lab-Addon and Characters](Lab-Addon-and-Characters)
+- [Lookup](Lookup)
 - [Customization Looks](Customization-Looks)
 - [Game Data](Game-Data)
-- [Combat Log](Combat-Log)
 
 **Reference**
 - [CLI Reference](CLI-Reference)

@@ -1,15 +1,16 @@
 # Live
 
-**Live** is a section of `wowlab ui` for a second screen while you play. It watches your game folder and refreshes by itself: after a battleground or arena, the match read from the combat log; after a `/reload` or logout, your last save against an earlier one your backups hold. It reads only, and the page asks only wowlab's own local server.
+`wowlab live recap` shows your latest match from the combat log and your last save against an earlier one your backups hold. It reads only.
 
 ```bash
-wowlab ui            # then Live, along the top
-wowlab live recap    # the same recap, once, in the terminal
+wowlab live recap                    # the character whose lab-addon file was written last
+wowlab live recap --character NAME
+wowlab recap                         # your battlegrounds, newest first
 ```
 
 ## What it shows
 
-**Latest match.** The latest battleground or arena the combat log shows: who you fought, your killing blows and deaths, and the result when the log or the [crew book](Crew) has it. The open world is told from dungeons, raids and battlegrounds by the game's map table, the same rule as [the Crew tab](Crew#the-open-world-by-the-games-map-table).
+**Latest match.** The latest battleground or arena the combat log shows: who you fought, your killing blows and deaths, and the result when the log or the [crew book](Crew) has it. The open world is told from dungeons, raids and battlegrounds by the game's map table, the same rule as [the crew book](Crew#the-open-world-by-the-games-map-table).
 
 **Your last save, against an earlier one your backups hold.** The newest save of the character you played last, compared with the save before it that your backups hold:
 
@@ -17,22 +18,14 @@ wowlab live recap    # the same recap, once, in the terminal
 - new items from Syndicator, when you use it. Everything Syndicator lists counts (bags, bank, mail, auctions and what you wear), and an item moved from one to another is not new;
 - the players you met.
 
-Take a backup after you play (`wowlab snap create`, or **Back up now**) to compare the next session with it.
+Take a backup after you play (`wowlab snap create`) to compare the next session with it.
 
-`wowlab live recap` prints the same two parts. Without `--character`, it recaps the character whose lab-addon file was written last.
+## When the data appears
 
-## When it refreshes
-
-Every few seconds the page asks wowlab whether your game folder changed: the times of your saved addon data, and the newest combat log. When either changed, it reads again.
-
-- **Addon data, the crew book included, is saved only at `/reload` or logout.** So a battleground's result and scoreboard from the crew book appear after that.
-- **The combat log is written as you play, a little at a time**, so the match appears while you play, a little behind.
-
+Addon data, the crew book included, is saved only at `/reload` or logout, so a scoreboard from the crew book appears after that. The combat log is written as you play, a little at a time.
 ## Logging a battleground
 
-A match shows its fights only when the combat log was on during it. Since v0.5.0, the lab-addon turns the log on itself when you enter a battleground or an arena, 15 s after the loading screen, whatever the idle time, and says so in chat ("combat log on (entered a battleground)." or "(entered an arena)."). Do not type `/combatlog` there: it switches the log, so typing it while the log is on turns it off. When you leave, the place you arrive in decides. Dungeons, raids and a raid group outside a battleground stay off. `/wowlab combatlog` names them: "on in the open world, battlegrounds and arenas, off in dungeons, raids, a raid group outside a battleground and after 10 min with no combat". Run `wowlab addon install lab` with the game closed for this lab-addon. Whether the game answers the addon's question about which kind of instance you are in, in a battleground and an arena, is not yet confirmed.
-
-With the v0.4.0 lab-addon, the log is off in every instance: wait for WowLab's chat line that says the combat log is off, then type `/combatlog`.
+A match shows its fights only when the combat log was on during it. The lab-addon turns the log on itself when you enter a battleground or an arena, 15 s after the loading screen, whatever the idle time, and says so in chat ("combat log on (entered a battleground)." or "(entered an arena)."). Do not type `/combatlog` there: it switches the log, so typing it while the log is on turns it off. When you leave, the place you arrive in decides. Dungeons, raids and a raid group outside a battleground stay off. `/wowlab combatlog` names them: "on in the open world, battlegrounds and arenas, off in dungeons, raids, a raid group outside a battleground and after 10 min with no combat". Run `wowlab addon install lab` with the game closed for this lab-addon. Whether the game answers the addon's question about which kind of instance you are in, in a battleground and an arena, is not yet confirmed.
 
 The lab-addon's switch has its own commands:
 
