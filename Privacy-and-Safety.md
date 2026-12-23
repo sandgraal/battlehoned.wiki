@@ -12,7 +12,7 @@ Setup shows one warning before it connects your computer: "Use only a line you m
 
 Setup asks two different questions, and Enter means something different at each:
 
-1. **"Send these characters' gear, talents, reports and match summaries to your account on battlehoned.com?"** (Enter means yes.) This chooses the characters. A yes switches on Matches, Gear and talents, and Reports for them. It sends nothing yet.
+1. **"Send these characters' gear, talents, reports and match summaries to the account that made this setup line?"** (Enter means yes.) This chooses the characters. A yes switches on Matches, Gear and talents, and Reports for them. It sends nothing yet.
 2. **"Send this to battlehoned.com?"**, or, if the characters have not been played yet, **"Allow battlehoned to send these to battlehoned.com once you have played?"** (Enter means **no**; type `y`.) This is the one that sends, or allows sending. After the first yes, the companion sends what is new by itself. Just before it, setup lists what would be sent: "The short list of everything", or, for characters not yet played, the kinds of data in words.
 
 If you press Enter at the second question, nothing is sent and nothing breaks. Run `battlehoned setup` again.
@@ -37,9 +37,9 @@ To see what a character sends, or change it, run `battlehoned sync scopes` in a 
 
 ### What else uses the internet
 
-Only `battlehoned sync` and the companion upload anything. The program makes a few other requests, each only when you run a command or press a button:
+Only `battlehoned sync` and the companion upload anything. The program makes a few other requests. All but one happen only when you run a command or press a button. The exception is the game's item data, which the companion keeps current by itself:
 
-- **wago.tools** (a public site of game data): setup downloads the game's item data once. It names the table and your game version. Nothing personal goes.
+- **wago.tools** (a public site of game data): setup asks before it downloads the game's item data. Once you have downloaded it, and while a character's **Reports** are sent, the companion or `battlehoned sync` gets what is missing after an update of the game or of Battlehoned. `battlehoned sync pause` stops that too. Each request names the table and your game version. Nothing personal goes.
 - **GitHub:** only when you ask to check or update addons. It names the addon's project.
 - **Your browser** loads item pictures from Wowhead's icon site and Blizzard's picture site when a page shows them. Like any page, those sites see your address.
 

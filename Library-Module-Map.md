@@ -133,6 +133,7 @@ Every module opens the install read-only, except `battlehoned.guard`, the one wr
 | `battlehoned.keptroot` | The game folder `battlehoned setup` keeps in Battlehoned's own settings, for a game outside the usual places. |
 | `battlehoned.move` | `battlehoned move`: the one-time move from the old name (wowlab). |
 | `battlehoned.names` | What the project is called, and what it was called before: the one place that spells the old names. |
+| `battlehoned.winbusy` | Tries again when Windows says a file is busy for a moment. |
 | `battlehoned.tray` | The optional tray or menu-bar icon. |
 | `battlehoned.advice` | The advice packet of `battlehoned char advise`. |
 | `battlehoned.proposal` | The proposal format and its validator. |

@@ -43,7 +43,7 @@ No. The addon turns the combat log on in the open world and in every instance. I
 Yes. Everything that reads or changes your game folder works on its own in a terminal. [For people who like the terminal](For-the-Terminal) is the start.
 
 **How do I update Battlehoned?**
-Quit the companion from its icon, run `uv tool upgrade battlehoned` in a terminal, then run `battlehoned setup`. See [The companion app](The-Companion-App#updating-battlehoned).
+Quit the companion from its icon, run `uv tool install --python 3.12 --upgrade "battlehoned[tray]"` in a terminal, then run `battlehoned setup`. See [The companion app](The-Companion-App#updating-battlehoned).
 
 **What do I do after a game patch?**
 Run `battlehoned doctor`. It says whether the addon still matches your game. If it does not, run `battlehoned addon install lab` with the game closed. See [The addon in the game](The-Addon-in-Game#installing-updating-and-removing-it).

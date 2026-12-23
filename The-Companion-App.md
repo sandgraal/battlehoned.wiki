@@ -2,7 +2,7 @@
 
 The companion is the part of Battlehoned that runs quietly on your computer while you play. It watches your combat log, sends a short summary of each match, sends your gear, talents and reports after you close the game, and makes the changes you queue with the site's buttons. This page shows how to control it.
 
-It has no window. It is an icon. It only makes outgoing requests, to the site you set up. Nothing on your computer listens for the site.
+It has no window. It is an icon. It only makes outgoing requests: to the site you set up, to wago.tools for the game's item data, and to GitHub when it makes an addon install or update that you queued on the site. Nothing on your computer listens for the site.
 
 ## The icon
 
@@ -28,6 +28,8 @@ The menu has these entries:
 **Match summaries, while you play.** While your combat log grows, the companion sends a provisional summary of the match about every 15 seconds. When the log has been quiet for 45 seconds, it sends the final one, and the site marks the recap **Final**.
 
 **Gear, talents, reports and everything else you chose, after the game closes.** The game saves your characters when you log out or `/reload`. The companion waits until the game is closed and the saved file has stopped changing for about 20 seconds, then sends what is new. It also does this when it starts. It never builds these while the game is running. You do not need to type anything.
+
+**Item data, after an update.** Gear upgrades need the game's item data. If you have downloaded it before and you send a character's **Reports**, the companion fetches what is missing after the game or Battlehoned updates, from wago.tools, while the game is closed. It sends the name of the table and your game version, nothing about you. **Pause** stops this too. If you have never downloaded it, nothing downloads it by itself.
 
 **Changes you queue on the site.** About every 30 seconds, while the game is closed and sending is not paused, the companion asks the site for changes you queued with buttons such as **Back up now**, **Restore** or **Update**. See [Changes you queue on the site](#changes-you-queue-on-the-site) below.
 
@@ -89,7 +91,7 @@ If you quit it, or it stopped, start it again with one of these:
 ## Updating Battlehoned
 
 1. Quit the companion from its icon. Windows does not replace a program while it runs, and the update stops with "Access is denied" otherwise.
-2. In a terminal, run `uv tool upgrade battlehoned`.
+2. In a terminal, run `uv tool install --python 3.12 --upgrade "battlehoned[tray]"`.
 3. Run `battlehoned setup` to start the companion again.
 
 ## The sync commands

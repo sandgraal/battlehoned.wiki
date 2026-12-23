@@ -36,7 +36,7 @@ Your files hold these as numbers. `names fetch` downloads the tables that name t
 
 ## Network access
 
-A download happens only when a command asks for it, and it sends only the table name and the game version. See [Privacy and Safety](Privacy-and-Safety). Once a table is cached, everything that needs it works offline.
+A download happens when a command asks for it. There is one exception: if you have downloaded the item data before and you send a character's reports to the site, the companion gets what is missing after an update of the game or of Battlehoned, while the game is closed. Every download sends only the table name and the game version. See [Privacy and Safety](Privacy-and-Safety). Once a table is cached, everything that needs it works offline.
 
 ## What uses it
 

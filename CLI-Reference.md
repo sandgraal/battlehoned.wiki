@@ -948,7 +948,7 @@ One character's spellbook as the battlehoned addon recorded it: each spell with 
 
 Usage: `battlehoned char upgrades [OPTIONS]`
 
-For one character, each equipment slot's worn item beside the best items it could wear in a battleground level bracket, scored with stat weights you can edit, and the gap between them. Without --character, the character whose saved file was written last. The game tables of your game version are downloaded once from wago.tools; nothing else is fetched. Each item links to Wowhead, and the bracket to ForeverTwinking's planner. Reads only.
+The best next pieces of gear for one character in a battleground level bracket: at most five, each with where it comes from and what it adds, scored with stat weights you can edit. --all lists every equipment slot's worn item beside the best items it could wear. Without --character, the character whose saved file was written last. The game tables of your game version are downloaded once from wago.tools; nothing else is fetched. Each item links to Wowhead, and the bracket to ForeverTwinking's planner. Reads only.
 
 **`--json` output:** `CharTwinkReport`.
 
@@ -960,7 +960,8 @@ For one character, each equipment slot's worn item beside the best items it coul
 | `--flavor` | text | none | The flavor folder to use, as `battlehoned install show` lists it. Default: $BATTLEHONED\_FLAVOR; implied when the install has only one. |
 | `--bracket` | integer | none | The bracket's top level (19, 29, 39, 49 or 59 unless your upgrades.toml says otherwise); default: the first at or above the character's level. |
 | `--weights` | text | none | The weight set to score with, such as affliction; default: the class's first. |
-| `--top` | integer, 1 to 20 | `5` | How many candidates to list per slot. |
+| `--top` | integer, 1 to 20 | `5` | How many candidates to keep per slot (--all and --json list them). |
+| `--all` | flag | off | Every slot with every candidate, not only the best next steps. |
 | `--cached-only` | flag | off | Download nothing: use only the game tables already kept for this game version, and say which are missing (exit 3). What battlehoned sync runs. |
 | `--json` | flag | off | Print JSON instead of text. |
 | `--notes` | flag | off | Also print the standing notes: what the figures mean and what battlehoned cannot tell. Without it, one line after the answer counts them. |
@@ -1106,9 +1107,11 @@ The note you keep for one of your characters, from battlehoned's own data folder
 
 ## battlehoned companion
 
-Watch the combat logs of the characters opted into match sync and send each match: a provisional summary soon after its log changes, the final one when the log has been quiet. Same scopes, log and pause as `battlehoned sync`; outgoing requests to the site only, no listening port. Stop it with Control-C. The first packet must have been shown once by `battlehoned sync`.
+Watch the combat logs of the characters opted into match sync and send each match: a provisional summary soon after its log changes, the final one when the log has been quiet. Same scopes, log and pause as `battlehoned sync`; outgoing requests to the site (and, after a game update, to wago.tools), no listening port. Stop it with Control-C. The first packet must have been shown once by `battlehoned sync`.
 
 It also applies the plans you queue on the site (Apply on my PC) as soon as the game is closed, without asking: the button you pressed there is your yes. Each one runs as `battlehoned sync apply` runs it, through the write gate with a snapshot first, so `battlehoned undo` reverses it; it is printed, and the site is told it was applied or refused. While the game runs, or sending is paused, plans wait on the site, for up to 24 hours. --account and --flavor choose where plans apply, as for `battlehoned sync apply`; --flavor also limits the logs watched to one game folder.
+
+After a game update it downloads the item data again from wago.tools and builds the gear upgrades, if you have downloaded it before; only while the game is not running. It also fetches a table of it that is missing.
 
 It does not start at login unless you run `battlehoned companion login on`. With a command after it, run that command.
 
@@ -2707,7 +2710,7 @@ List the characters opted into sync and their scopes, or, with --character and -
 
 Usage: `battlehoned sync setup [OPTIONS] [[LINE]]`
 
-Log this computer in, choose the characters to sync and send the first batch, asking in plain words at each step. With the setup line from My account on the site, it first names the site and asks: nothing is sent to it or saved until you say yes, and then its address and publishable key are kept. Unless this computer is already logged in to the site (a line given on the command line is always used), it asks for the line, hidden: paste it there. It lists your characters, asks once whether to send their gear, talents, reports and match summaries to your account, then shows a short summary of what would be sent (a longer list is one answer away, and `battlehoned sync --dry-run --json` prints everything that would be sent) and asks again before anything leaves this computer. The crew book is never part of it. Run it again later to add new characters. Nothing is written into your game folder.
+Log this computer in, choose the characters to sync and send the first batch, asking in plain words at each step. With the setup line from My account on the site, it first names the site and asks: nothing is sent to it or saved until you say yes, and then its address and publishable key are kept. Unless this computer is already logged in to the site (a line given on the command line is always used), it asks for the line, hidden: paste it there. It lists your characters, asks once whether to send their gear, talents, reports and match summaries to the account this computer is logged in to (the one that made the setup line, when you give one), then shows a short summary of what would be sent (a longer list is one answer away, and `battlehoned sync --dry-run --json` prints everything that would be sent) and asks again before anything leaves this computer. The crew book is never part of it. Run it again later to add new characters. Nothing is written into your game folder.
 
 | Argument | Type | Default | Help |
 |---|---|---|---|
