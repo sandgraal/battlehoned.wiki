@@ -1,55 +1,49 @@
 # Game Data
 
-The game's database tables (classes, races, customization options, talent trees, items, spells…) are what turn raw ids in your files into meaning. wowlab downloads them from [wago.tools](https://wago.tools), a community-run site that publishes the tables for every build, and caches them on your machine.
+Battlehoned downloads the game's own data tables so it can turn the ids in your files into names. They come from [wago.tools](https://wago.tools), a community-run site, and are kept on your computer.
 
 ## Commands
 
 ```bash
-wowlab db2 builds                       # each product wago.tools lists, with how many versions
-wowlab db2 builds --product <code>      # only one product
-wowlab db2 fetch ChrClasses             # download one table for your flavor's version
-wowlab db2 head ChrClasses -n 5         # the first rows as CSV (fetched first if needed)
-wowlab db2 head ChrClasses --build <full version>   # a different version
+battlehoned db2 builds                       # each product wago.tools lists, with its versions
+battlehoned db2 builds --product <code>      # only one product
+battlehoned db2 fetch ChrClasses             # download one table for your flavor's version
+battlehoned db2 head ChrClasses -n 5         # the first rows as CSV (fetched first if needed)
+battlehoned db2 head ChrClasses --build <full version>
 ```
 
-Table names are the game's (`ChrClasses`, `ChrRaces`, …). `--build` takes the **full four-part version string** (for example `1.60.1.70058`). The default is the version of your discovered flavor; if `.build.info` gives that flavor no version, pass `--build`.
+Table names are the game's own (`ChrClasses`, `ChrRaces`). `--build` takes the full four-part version, for example `1.60.1.70058`. By default Battlehoned uses your flavor's version. If `.build.info` gives no version for a game folder (a beta can leave one behind), Battlehoned says so and asks for `--build`.
 
-When `.build.info` gives no version for a game folder (a folder a beta left behind, say), `db2` says why in words and asks for `--build`.
-
-If wago.tools does not list the version, wowlab says the build is not published. If it lists the version but not the table, wowlab says the table is not published for that build. Nothing is cached either way.
+If wago.tools does not list the version or the table, Battlehoned says so and saves nothing.
 
 ## How the cache works
 
-- **Keyed by exact version, never overwritten.** A cached table for one version is never replaced by another's, and a table already on disk is never downloaded again.
-- **No partial files.** A download goes to a temporary name and gets its final name only when it is complete, so an interrupted download leaves no table behind.
-- **Why the full version, not the build number.** The last component alone is not unique across products, so anything wowlab keys by build uses the whole string.
-- **The list of products and versions is the exception.** It is not a table: wowlab keeps it for an hour, then asks wago.tools again.
-- **It lives in your user data folder**, under `wowlab/gamedata`, never in your install. wowlab refuses a cache folder that is, or links to, a place inside an install. See [Getting Started](Getting-Started#where-wowlab-keeps-its-files).
+- A table is kept per exact version. A table already on disk is never downloaded again or replaced.
+- A download gets its final name only when it is complete, so an interrupted one leaves nothing behind.
+- The list of products and versions is the exception. Battlehoned keeps it for an hour, then asks again.
+- It all lives in your user data folder, under `battlehoned/gamedata`, never in your game folder. See [Start Here](Start-Here).
 
 ## Names for races, classes, specs and professions
 
 ```bash
-wowlab names fetch                 # every installed game version
-wowlab names fetch --flavor <folder>
+battlehoned names fetch                 # every installed game version
+battlehoned names fetch --flavor <folder>
 ```
 
-Your files hold races, classes, specs and professions as numbers. `names fetch` downloads the four tables that name them, for each installed game version, so wowlab shows "Undead Warlock" and "Tailoring" instead. It fetches only the tables not already cached, one request each, and never replaces a table already there. When wago.tools has no such table for your version, it also downloads the list of versions to say why.
+Your files hold these as numbers. `names fetch` downloads the tables that name them, so Battlehoned can show "Undead Warlock" and "Tailoring". It fetches only what is missing. A game folder with no version is skipped while another folder has one.
 
-A game folder with no version (one a beta left behind) is passed over and does not fail the run while another folder has a version; in `--json` its `status` is `no_version`.
-
-`wowlab doctor` and `wowlab char list --summary` name the command when names are missing. Until the tables are here, races and professions show as numbers and the class by its English name.
+`battlehoned doctor` tells you when names are missing.
 
 ## Network access
 
-A download happens only when a command asks for it, and sends only the table's name and the game version. See [What leaves your machine](Safety-and-Guarantees#what-leaves-your-machine). Once a table is cached, everything that needs it works offline.
+A download happens only when a command asks for it, and it sends only the table name and the game version. See [Privacy and Safety](Privacy-and-Safety). Once a table is cached, everything that needs it works offline.
 
-wago.tools is community-run, so the test suite replays recorded responses and never calls it live.
-## What it powers today
+## What uses it
 
-- **Names** of races, classes, specs and professions in `wowlab char list --summary` and `wowlab char gear`.
-- **[Customization Looks](Customization-Looks)** — races, options and choices come straight from these tables.
-- **`wowlab doctor --check-builds`**, which checks whether wago.tools lists each game version.
-- **[Twink gaps](Character#twink-gaps)** and **[Gear for sims](Character#gear-for-sims)**: the item and talent tables, with the rows of your game's own [hotfix cache](Character#your-games-hotfix-cache) laid over them when the cache is of the same game version. The cache holds rows the server sent your game, which wago.tools' tables lack; wowlab only reads it.
-- **[Talents](Character#talents)**: talent plans and the calculator address.
-- **[Lookup](Lookup)**: item and zone names.
-- **The open world**: the `Map` table tells it from dungeons, raids and battlegrounds for `wowlab crew scan-log` and `wowlab live recap` ([Crew](Crew#the-open-world-by-the-games-map-table)).
+- Names in `battlehoned char list --summary` and `battlehoned char gear`.
+- [Customization Looks](Customization-Looks): races, options and choices.
+- `battlehoned doctor --check-builds`, which asks wago.tools whether it lists each installed version.
+- [Gear upgrades](Character#gear-upgrades) and [Gear for sims](Character#gear-for-sims).
+- [Talents](Character#talents).
+- [Lookup](Lookup): item and zone names.
+- Telling the open world from dungeons, raids and battlegrounds, for `battlehoned crew scan-log` and `battlehoned live recap` ([Crew](Crew#which-places-are-the-open-world)).

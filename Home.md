@@ -1,46 +1,42 @@
-# wowlab
+# Battlehoned
 
-wowlab is a free toolkit for World of Warcraft that runs on your own computer. It reads your game folder, never the game itself. It is an unofficial tool, not affiliated with or endorsed by Blizzard Entertainment.
+Battlehoned helps you become as powerful as you can during the whole World of Warcraft Forever adventure.
 
-The two main parts are the site and the command line:
+It does three things for you:
 
-- **The site** turns battleground summaries into match recaps, history, readiness, opponents, a coach, your characters and search. It is optional, and for now it is for a small group of invited players.
-- **The command line** (`wowlab`) explains every file in your install, takes backups, changes the game's configurable state and puts it back.
-- **The companion** (`wowlab companion`) connects the two: it sends what you opted into and applies the buttons you press on the site.
+- **It compares your gear with the best gear for your level.** The site has lists of the best gear for levels 19, 29, 39, 49 and 59. It sets each of your characters against the list for the next one up, slot by slot, and tells you what to chase next. A level 24 character is compared with the level 29 list.
+- **It helps with your keys and macros.** It shows every key and macro in one place, checks your macros for mistakes, and finds macros that are on no action bar.
+- **It backs up your game settings.** You can put them back when something breaks.
 
-Start with [Getting Started](Getting-Started), then [The Companion and the Site](Companion-and-Site). Read [Safety and Guarantees](Safety-and-Guarantees) before you let wowlab change anything.
+It is free. It works on Windows and on a Mac. You copy and paste one line and answer a few questions. Allow about 15 minutes to set up, and then a first play session.
 
-## What you can do
+## Start here
 
-| I want to | Use | Page |
-|---|---|---|
-| Check my install and whether the game is running | `wowlab doctor` | [Getting Started](Getting-Started) |
-| See every character I have played here | `wowlab char list --summary` | [Lab-Addon and Characters](Lab-Addon-and-Characters) |
-| Back up my settings and addons, and put them back | `wowlab snap create`, `wowlab undo` | [Snapshots and Undo](Snapshots-and-Undo) |
-| See my battlegrounds | `wowlab recap`, or the site | [Companion and Site](Companion-and-Site) |
-| Send matches to the site and apply its buttons | `wowlab sync setup`, `wowlab companion` | [Companion and Site](Companion-and-Site) |
-| Check, update or install addons | `wowlab addons` | [Addons](Addons) |
-| Switch between named UI setups | `wowlab profile` | [Profiles](Profiles) |
-| Copy addon settings between characters | `wowlab sv merge` | [SavedVariables and Merging](SavedVariables-and-Merging) |
-| Remember the players I met | `wowlab crew` | [Crew](Crew) |
-| Coach my key bindings from the combat log | `wowlab binds coach` | [Combat Log](Combat-Log) |
-| Find where an item drops | `wowlab lookup` | [Lookup](Lookup) |
-| See talents, gear for sims, twink gaps | `wowlab talents`, `wowlab char` | [Character](Character) |
+1. **Sign in with Battle.net** at [battlehoned.com](https://battlehoned.com). Nothing needs to be installed for this, and you already see your characters and their gear.
+2. **Set up your computer.** The site gives you one line. You paste it into a window on your computer and answer a few questions. This adds your keys, macros, backups and battlegrounds.
+3. **Play.** Your history builds up as you play.
 
-Every command is in the [Command Reference](Command-Reference) and the [CLI Reference](CLI-Reference).
+[Start here](Start-Here) walks through it, one step at a time, with what you should see after each step.
 
-## The safety promises
+## The guide, in the order you will need it
 
-- Reading never writes.
-- Every change to your install goes through one write gate: the game must be closed, a snapshot is taken first, and `wowlab undo` reverses it.
-- No Lua is ever run.
-- Nothing is uploaded unless you opt in.
-- No memory reading, injection, packet tampering or input automation, and nothing under `Data/` or in the program files.
+| Page | What it covers |
+|---|---|
+| [Start here](Start-Here) | Sign in, set up your computer (Windows), and what to expect. On a Mac, [Set up on a Mac](Set-Up-on-a-Mac) |
+| [Your gear](Your-Gear) | Your characters, your gear, and how it compares with the best for your level |
+| [Your keys and macros](Your-Keys-and-Macros) | Every key and macro in one place, with checks |
+| [Backups](Backups) | Back up your settings and put them back |
+| [Your first battleground](Your-First-Battleground) | What to do before, during and after a match, and how to read the recap |
+| [The rest of the site](The-Rest-of-the-Site) | Every other page, in a few words each |
+| [The addon in the game](The-Addon-in-Game) | What the addon does, its settings page and its commands |
+| [The companion app](The-Companion-App) | The program that runs in the background on your computer |
+| [Something is not working](Something-Is-Not-Working) | Organised by what you see on the screen |
+| [Privacy and safety](Privacy-and-Safety) | What is sent, who sees it, and what Battlehoned will not do |
+| [Removing everything](Removing-Everything) | How to take Battlehoned off your computer and out of the site |
 
-## Platforms
+## Other pages
 
-macOS is supported. Windows is paused: the test suite no longer runs there, and nobody has run the first-run flow on a real Windows install. Linux is untested. wowlab is built and tested on WoW Forever on macOS; other game versions have had less testing.
-
----
-
-*World of Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertainment, Inc. wowlab is an independent project. No game assets or Blizzard code are distributed with it.*
+- [FAQ](FAQ): quick questions.
+- [Glossary](Glossary): the words.
+- [From the old version](From-the-Old-Version): only if you used this under its old name, wowlab.
+- [For people who like the terminal](For-the-Terminal): everything Battlehoned does can also be run by typing commands.

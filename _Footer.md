@@ -1,0 +1,1 @@
+Unofficial. Battlehoned is independent and is not made, endorsed or supported by Blizzard Entertainment. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Game data from Blizzard Entertainment.
