@@ -31,7 +31,7 @@ The menu has these entries:
 
 **The game's data, by itself.** Gear upgrades need the game's item data. The talent tree and profession names on the site need talent data and names. If you have downloaded the item data before and you send a character's **Reports**, the companion fetches what is missing from wago.tools: after the game or Battlehoned updates, for instance. It does this only while the game is closed. The request names the table and your game version, nothing about you. **Pause** stops this too. If you have never downloaded the item data, nothing downloads it by itself.
 
-- The first time it fetches talent data this way, it says once: "Also downloading talent data and names, so the site can show them".
+- If setup never asked you about talent data, the companion says once, the first time it fetches it: "Also downloading talent data and names, so the site can show them".
 - If any version of the game is open, it says "The missing game data is downloaded once every version of the game is closed." and gets it then.
 - If a download fails, it tries again after an hour.
 - `battlehoned sync`, when you run it yourself, fetches the same things, even with the game open.

@@ -17,7 +17,7 @@ From top to bottom:
 - **Macros** lists your macros, with what each does and on which action slot it sits. It marks macros that are on no action bar, checks your macros for common mistakes, and suggests **Macros you could add**.
 - **Everything the key coach found** is closed until you open it.
 
-**Print a cheat sheet** gives a printable page of your keys, to keep by your keyboard. It includes the game's default keys.
+**Print a cheat sheet** gives a printable page of your spell, macro, item and action bar keys, to keep by your keyboard. To add movement and menu keys, press **Show movement and menu keys too** on that page.
 
 The method behind each part is in a closed **How this works** under it.
 
@@ -30,7 +30,7 @@ The page reads two things: your saved key bindings file, and every key the game 
 | "Not in the saved file; the game held it when you last played." | Often one of the game's default keys. |
 | **≠** and "differs" | The file and the game do not say the same. The key's details show both. |
 | **↻** and "updated" | A change you sent from the site was applied after you last played. |
-| "off" | The key is turned off. It does nothing in the game, so it is free to use. |
+| "off" | The saved file turns this key off. With no ≠ or ↻ beside it, it does nothing in the game and is free to use. With one, open the key to see what the game held. |
 | "not in the saved file" | Neither one holds anything on this key that the page knows of. |
 
 After you unbind a key, the game may put its default back.
