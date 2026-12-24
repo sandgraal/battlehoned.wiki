@@ -66,7 +66,7 @@ The page follows your request by itself. You do not need to reload it.
 | "Not done: your computer did not apply it." or **Not applied** | It could not be made. The companion on that computer says why. You can press again. |
 | **Check again** | The page stopped looking after 15 minutes. Press it to look again. |
 
-After it has made a change, the companion sends the new lists at once, so reload the page to see them. The page may still say that its lists may not show the change yet, and tell you to choose **Sync now**. You need that only if the lists are still old after a few minutes.
+After it has made a change, the companion sends the new lists at once, so reload the page to see them. If they are still old after a few minutes, close the game and choose **Sync now**.
 
 ## Pause and quit
 

@@ -40,9 +40,9 @@ The site could not get your list from Blizzard just now. Reload in a minute.
 **A character shows a portrait, level, class and gear, and a button "Set up your computer", but no keys or history.**
 That is all Blizzard gives. Keys, talents, readiness and your match history come from your computer. Finish [setup](Start-Here#step-2-set-up-your-computer), then log in on that character once, log out and close the game. Run the setup line again if you added the character later.
 
-## A panel says "Not synced yet"
+## A panel says "Not sent yet"
 
-**"Your computer has not sent … yet"**, or **"Not synced yet"**
+**"Your computer has not sent … yet"**, or **"Not sent yet"**
 The page names what is missing, for example this character's keys. It means only that it has not arrived, not that you have none. In order:
 
 1. **Log out of the game, or type `/reload`,** so the game saves the character.
@@ -55,7 +55,7 @@ The page names what is missing, for example this character's keys. It means only
 **"This could not be read. Update Battlehoned on your computer, and it shows again after the next send."**
 Update it ([Updating Battlehoned](The-Companion-App#updating-battlehoned)).
 
-**"Some of this character could not be read. Update battlehoned on your computer and sync again."**
+**"Some of this character could not be read. Update Battlehoned on your computer, and it shows again after the next send."**
 Your computer sent a report the site does not understand, usually because the program is out of date. Update it ([Updating Battlehoned](The-Companion-App#updating-battlehoned)), then run `battlehoned sync`.
 
 ## Setup stops or shows red text

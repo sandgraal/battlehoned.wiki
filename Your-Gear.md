@@ -27,7 +27,7 @@ The game saves a character's details only when you log out or type `/reload`. So
 
 The companion (the small program that runs in the background, which setup installs) sends your gear and talents by itself, once you have closed the game and the saved file has stopped changing. That is a minute or so after you quit. You do not need to type anything. If a panel has nothing yet, it says in one sentence what your computer has not sent, for example "Your computer has not sent this character's gear yet". Usually one logout and a closed game brings it.
 
-**Last sent** on a page is when your computer last sent that part. A part that has not changed is not sent again, so an old time is normal. [Something is not working](Something-Is-Not-Working#a-panel-says-not-synced-yet) goes through the other causes.
+**Last sent** on a page is when your computer last sent that part. A part that has not changed is not sent again, so an old time is normal. [Something is not working](Something-Is-Not-Working#a-panel-says-not-sent-yet) goes through the other causes.
 
 ## My characters
 

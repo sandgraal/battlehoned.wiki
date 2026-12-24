@@ -11,7 +11,7 @@ The game saves keys and macros when you log out or type `/reload`. The page show
 From top to bottom:
 
 - **Your keys** draws your keyboard. Hold Shift, Ctrl or Alt on your keyboard to see that layer. Click a key to see what it does and to change it.
-- **Fix these first** lists the worst problems. For example, a spell you cast a lot, on a key that is hard to reach.
+- **Fix first** lists the worst problems. For example, a spell you cast a lot, on a key that is hard to reach.
 - **Interrupts and defensives** shows whether your answers to danger sit on keys you can reach.
 - **Your changes** holds the edits you have not applied yet.
 - **Macros** lists your macros, with what each does and on which action slot it sits. It marks macros that are on no action bar, checks your macros for common mistakes, and suggests **Macros you could add**.
@@ -35,7 +35,7 @@ The page reads two things: your saved key bindings file, and every key the game 
 
 After you unbind a key, the game may put its default back.
 
-### What Fix these first leaves out
+### What "Fix first" leaves out
 
 The checks compare your keys with what you actually cast in your combat logs. That is why they get better after you have played a few matches.
 
