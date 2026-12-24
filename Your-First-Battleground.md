@@ -23,28 +23,30 @@ If you do not see that line, the log may already have been on. Then you see `Bat
 
 The addon turns the log on in battlegrounds, arenas, dungeons, raids and the open world. You do not need to type `/combatlog`. If you type it while the addon has the log on, you turn the log off. The one exception: if the addon says "this game gives addons no combat-log switch", type it once yourself.
 
-While the log grows, the companion sends a first, provisional summary within about a minute, and again about every 15 seconds while the match goes on.
+While the log grows, the companion sends a first summary within about a minute, and again about every 15 seconds while the match goes on.
 
 ## After the match
 
 1. Leave the battleground. The game writes the combat log in bursts, so the last part of the match may only reach the file a little after it ends.
 2. Open the site and press **Matches** in the top bar.
 
-**You should see:** **Your last battleground** at the top, then **All history**. The row for the match shows the result, the map, the length of the match and your damage. While it says **Provisional**, the game has not finished writing the match to disk, so the figures may still change. When the log has been quiet for 45 seconds the companion sends the whole match and the row changes to **Final**. That usually takes a minute or two after you leave.
+**You should see:** the list of your battlegrounds, newest first. The row for the match shows the result and the map, then a line such as "Levels 20-29 · 19:02 long · 48,210 damage · 6 killing blows · 2 deaths", and when it was.
+
+A row marked **Still being saved** means "The game has not finished saving this match, so these figures may still change." When the log has been quiet for 45 seconds the companion sends the whole match, and the mark goes away. That usually takes a minute or two after you leave. A finished match has no mark.
 
 The tab **Last battleground** under **Matches** jumps straight to the newest one.
 
-If the **Matches** page says you have no battlegrounds, the character you are looking at has not sent any. Pick the character you played from the picker at the top right.
+If the page says your computer has not sent a battleground for this character, pick the character you played from the picker at the top right. If that is the one, see [If no recap appears](#if-no-recap-appears).
 
 ## Reading the recap
 
 Press a row to open the match. It has these parts:
 
-- **Your figures:** **Damage**, **Healing**, **Killing blows** and **Deaths**. A smaller line shows what is usual for you on that battleground.
+- **Your figures:** **Damage**, **Healing**, **Killing blows** and **Deaths**. Under each, "usual here" shows what is usual for you on that battleground.
 - **How you died:** each death, and who killed you and with what.
 - **Who you fought:** each opponent, with **You killed** and **Killed you**. On a shared recap this becomes **Against each class**, with counts only.
 
-Your history builds up from here. The **Season & opponents** tab shows your season so far, how you do against each enemy class, and your record against each opponent. Only you see the opponents' names. A match counts in these totals once it is **Final**, not before.
+Your history builds up from here. The **Season & opponents** tab shows your season so far, how you do against each enemy class, and your record against each opponent. Only you see the opponents' names. A match counts in these totals once it is finished, not while it says **Still being saved**.
 
 ## Sharing a recap
 

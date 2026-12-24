@@ -34,7 +34,7 @@ Habits that help:
 
 - `battlehoned --help` lists the commands. `battlehoned <group> <command> --help` explains one.
 - Commands that change files show a plan and ask first. `--dry-run` shows the plan and stops. `--yes` skips the question.
-- Anything Battlehoned changes goes through one gate: the game must be closed, a backup is taken first, and `battlehoned undo` reverses it. See [Privacy and safety](Privacy-and-Safety#what-Battlehoned-will-and-will-not-do-to-your-game).
+- Anything Battlehoned changes goes through one gate: the game must be closed, a backup is taken first, and `battlehoned undo` reverses it. See [Privacy and safety](Privacy-and-Safety#what-battlehoned-will-and-will-not-do-to-your-game).
 - Exit codes: `0` ok, `1` error, `2` usage, `3` refused by the write gate.
 - Your saved character data is written by the game only at logout or `/reload`, so Battlehoned shows the previous session.
 

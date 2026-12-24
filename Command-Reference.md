@@ -73,13 +73,13 @@ See [The Companion App](The-Companion-App).
 | `battlehoned setup [LINE]` | The whole setup, with plain questions: find the game, put the addon in it, connect this computer with the site's setup line, choose characters and send the first batch, then start the companion now and at login. Safe to run again: it goes on from where it stopped. | **Via gate** (the addon) |
 | `battlehoned sync setup [LINE]` | Only the connecting steps of `setup`: log this computer in with the setup line, choose characters and send the first batch, asking at each step. | No |
 | `battlehoned move [--dry-run] [--game-only] [--data-only]` | Only for people who used the old version, wowlab: carry its data, addon records and start at login over to the new name, once. Shows the plan and asks first. See [From the old version](From-the-Old-Version). | **Via gate** |
-| `battlehoned sync` | Send what is new for the characters you opted in. `--show` prints everything that would be sent and asks; `--dry-run` sends nothing. | No |
+| `battlehoned sync` | Send what is new for the characters you opted in. `--show` prints everything that would be sent and asks; `--dry-run` sends nothing. It can also [download missing game data](Game-Data#network-access). | No |
 | `battlehoned sync scopes` | Which characters send what; `--character` with `--on` or `--off` changes it. | No; own data |
 | `battlehoned sync apply` | Apply the plans you queued on the site, now. | **Via gate** |
 | `battlehoned sync config` · `sync login` · `sync logout` | Set the site, trade an invite code for a token, or forget the token. | Own data |
 | `battlehoned sync log` · `sync pause` · `sync resume` | What was sent; stop and start sending. | Own data |
 | `battlehoned sync requests on\|off` | Answer reads you ask for on the site (off by default). | Own data |
-| `battlehoned companion [--tray]` | Watch the combat log, send each match, apply the site's plans. | **Via gate**, when a plan changes the game folder |
+| `battlehoned companion [--tray]` | Watch the combat log, send each match, apply the site's plans, and [download missing game data](Game-Data#network-access) while the game is closed. | **Via gate**, when a plan changes the game folder |
 | `battlehoned companion login on` · `login off` · `login show` | Start at login. | No |
 
 ## Snapshots and undo

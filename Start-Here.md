@@ -24,9 +24,9 @@ You do not need to know anything about terminals. A terminal is a window where y
 1. Open [battlehoned.com](https://battlehoned.com) and press **Sign in with Battle.net**. The link at the top right, **Sign in**, does the same.
 2. Battle.net asks you to approve the sign-in. Approve it. It sends you back to the site.
 
-**You should see:** the page **My account**, with the line "Signed in with Battle.net." Under **Characters Blizzard listed** are the characters Blizzard says you have.
+**You should see:** the page **My characters**, with the line "Signed in with Battle.net." Each character Blizzard says you have shows its portrait, level, class and gear. This works with nothing installed on your computer, because the information comes from Blizzard.
 
-Open **Characters & gear** in the top bar. Each character shows its portrait, level, class and gear. This works with nothing installed on your computer, because the information comes from Blizzard.
+You stay signed in on that browser for 30 days. From now on the home page, [battlehoned.com](https://battlehoned.com), opens on your own things ([the home page](#the-home-page-when-you-are-signed-in)).
 
 **If sign-in fails,** the page says why in one line. Find the line in [Something is not working](Something-Is-Not-Working#signing-in).
 
@@ -38,7 +38,7 @@ You do this once. It adds your keys, macros, backups and battleground recaps.
 
 ### 2a. Open the setup page
 
-1. On the site, press **My account** at the top right. It is where you signed in.
+1. On the site, press **My account** at the top right.
 2. Scroll to **Set up your computer**. It lists the steps. They are the same as the ones below.
 3. Under **Your computer**, choose **Windows PowerShell**. The page picks one for you; change it if it guessed wrong.
 
@@ -88,7 +88,7 @@ Right after the addon is installed, the program has nothing to send: it records 
 | 3 of 4 | "Connect this computer to battlehoned.com?" | Press Enter. | Above it the program says: "Use only a line you made yourself, on your own My account page. A line from someone else would connect this computer to their account." You made this one yourself. If it says the address "is not the official site", press Enter (that means **no**), and make a new line on battlehoned.com. |
 | 3 of 4 | "Characters found:" with each character "not played with the Battlehoned addon yet" | Read it. | Normal. If it says "No character was found yet", see below. |
 | 3 of 4 | "Send these characters' gear, talents, reports and match summaries to the account that made this setup line?" | Press Enter. | This chooses which characters to send. Nothing is sent yet. |
-| 3 of 4 | "Download it now?" (only if you have never downloaded the game's item data on this computer) | Press Enter. | It downloads the game's item data, so the site can show the gear you are missing. After a game update, the companion gets the new data by itself. It can take a few minutes. |
+| 3 of 4 | "Download it now?" (only if you have never downloaded the game's item data on this computer) | Press Enter. | It downloads the game's data from wago.tools: items, talents, and the names of classes and professions. The site needs it to show your talents, your professions and the gear you still miss. It takes about 18 MB for each game version and can take a few minutes. wago.tools is sent the game version, nothing about you. After a game update, the companion gets the new data by itself. |
 | 3 of 4 | "Nothing is ready to send yet: … still to play" | Read it. | Normal. |
 | 3 of 4 | "Look at an example of what would be sent first?" | Press Enter. | Type `y` only if you want to read an example with made-up values. |
 | 3 of 4 | **"Allow battlehoned to send these to battlehoned.com once you have played?"** | **Type `y` and press Enter.** | Enter means no here. Without your yes the companion has nothing to do. |
@@ -138,7 +138,19 @@ You can type `battlehoned setup` again whenever you like. It checks each part an
 7. Wait a minute or two. The companion sends your gear, talents and reports once the game is closed and its saved file has stopped changing.
 8. Reload the site.
 
-**You should see:** your character with its exact gear, **Gear for level** choices, and your keys and macros. The page says "Not synced yet." for anything that has not arrived. The game writes a character's details only when you log out or type `/reload`, so the site always shows the character as it was at your last logout, not this second.
+**You should see:** your character with its exact gear, and your keys and macros. For anything that has not arrived, the page says so in one sentence that starts "Your computer has not sent", for example "Your computer has not sent this character's gear yet". The game writes a character's details only when you log out or type `/reload`, so the site always shows the character as it was at your last logout, not this second.
+
+### The home page when you are signed in
+
+[battlehoned.com](https://battlehoned.com) opens on the character you played last:
+
+- how ready its gear is, and the first three things to do next;
+- **Last match**;
+- **Last backup**, with a **Back up now** button;
+- **Keys and macros**: the first thing to fix, or "Nothing to fix first.";
+- your other characters. **Switch character** puts another one at the top.
+
+A part with nothing to show says what it needs. Until your computer has sent a character, the page shows the characters Blizzard lists and one button, **Set up your computer**.
 
 Where to go next:
 

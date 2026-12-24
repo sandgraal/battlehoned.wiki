@@ -37,9 +37,9 @@ To see what a character sends, or change it, run `battlehoned sync scopes` in a 
 
 ### What else uses the internet
 
-Only `battlehoned sync` and the companion upload anything. The program makes a few other requests. All but one happen only when you run a command or press a button. The exception is the game's item data, which the companion keeps current by itself:
+Only `battlehoned sync` and the companion upload anything. The program makes a few other requests. All but one happen only when you run a command or press a button. The exception is the game's data, which the companion keeps current by itself:
 
-- **wago.tools** (a public site of game data): setup asks before it downloads the game's item data. Once you have downloaded it, and while a character's **Reports** are sent, the companion or `battlehoned sync` gets what is missing after an update of the game or of Battlehoned. `battlehoned sync pause` stops that too. Each request names the table and your game version. Nothing personal goes.
+- **wago.tools** (a public site of game data): setup asks before it downloads the game's data (items, talents, and the names of classes and professions). Once you have downloaded the item data, and while a character's **Reports** are sent, the companion or `battlehoned sync` gets what is missing: the item tables, the item pictures' list, and, from version 0.8.2, the talent and name tables. The companion does it only while the game is closed. `battlehoned sync pause` stops that too. Each request holds the table's name, your game version, and that Battlehoned is asking. Nothing about you goes.
 - **GitHub:** only when you ask to check or update addons. It names the addon's project.
 - **Your browser** loads item pictures from Wowhead's icon site and Blizzard's picture site when a page shows them. Like any page, those sites see your address.
 
@@ -50,6 +50,20 @@ Only `battlehoned sync` and the companion upload anything. The program makes a f
 - Information about your characters from Blizzard, kept for at most 30 days. Each value shows when it was fetched.
 
 The site sets no tracking cookies, and has no analytics or advertising. Its host keeps ordinary server logs. The site is free. It has no paid features.
+
+## Staying signed in
+
+When you sign in, you stay signed in on that browser for 30 days. Then you sign in again. Using the site does not make the 30 days longer.
+
+The site uses these cookies for it. Scripts on a page cannot read the first two.
+
+| Cookie | What it is for |
+|---|---|
+| `__Host-wl_access` | Shows the site it is you. |
+| `__Host-wl_refresh` | Renews it while you use the site. |
+| `wl_bnet_oauth` | Lasts ten minutes at most, while you sign in at Battle.net. |
+
+**Sign out**, on **My account**, ends the sign-in at once and removes the first two. If signing out does not work, the page says so and offers **Remove from this browser anyway**. The site then could not end the sign-in elsewhere; it ends by itself within 30 days. On a computer that other people use, press **Sign out** when you are done.
 
 ## Who can see it
 

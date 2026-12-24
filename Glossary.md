@@ -40,7 +40,7 @@ The words you meet in this wiki and on the site, in plain terms.
 
 **Write gate.** The one path Battlehoned uses to change your game files. It checks that the game is closed, takes a backup first, and lets you undo. See [Privacy and safety](Privacy-and-Safety).
 
-**Recap.** A summary of one battleground or arena, built from the combat log. A recap is **Provisional** while the game is still writing the match, and **Final** once the log has been quiet for 45 seconds. See [Your first battleground](Your-First-Battleground).
+**Recap.** A summary of one battleground or arena, built from the combat log. A recap says **Still being saved** while the game is still writing the match. Once the log has been quiet for 45 seconds it is finished, and the mark goes away. See [Your first battleground](Your-First-Battleground).
 
 **Crew book.** The record the addon keeps of the players you grouped with: your matches against them, and your own ratings and notes. It is off until you turn it on. See [Crew](Crew).
 

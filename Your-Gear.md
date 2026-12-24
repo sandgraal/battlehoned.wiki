@@ -25,7 +25,9 @@ There are two sources. They fill in at different times.
 
 The game saves a character's details only when you log out or type `/reload`. So the site shows the character as it was at your last logout or `/reload`, not this second. The foot of the character page says so.
 
-The companion (the small program that runs in the background, which setup installs) sends your gear and talents by itself, once you have closed the game and the saved file has stopped changing. That is a minute or so after you quit. You do not need to type anything. If a panel has nothing yet, it says **Not synced yet.** and what it is waiting for. Usually that is one logout and a closed game. [Something is not working](Something-Is-Not-Working#a-panel-says-not-synced-yet) goes through the other causes.
+The companion (the small program that runs in the background, which setup installs) sends your gear and talents by itself, once you have closed the game and the saved file has stopped changing. That is a minute or so after you quit. You do not need to type anything. If a panel has nothing yet, it says in one sentence what your computer has not sent, for example "Your computer has not sent this character's gear yet". Usually one logout and a closed game brings it.
+
+**Last sent** on a page is when your computer last sent that part. A part that has not changed is not sent again, so an old time is normal. [Something is not working](Something-Is-Not-Working#a-panel-says-not-synced-yet) goes through the other causes.
 
 ## My characters
 
@@ -33,19 +35,21 @@ The companion (the small program that runs in the background, which setup instal
 
 Every character Blizzard lists is a card with its portrait, level, class and gear, even before anything is installed on your computer. Press a card to see more.
 
-A character your computer has sent also shows its realm and region, class, race and spec, **Item level**, and what changed since the save before: level, item level and gear. Press the name to open the character.
+The cards come first. A character your computer has sent also shows its realm and region, class, race and spec, **Item level**, and what changed since the save before: level, item level and gear. Press the name to open the character.
 
-A character your computer has not sent yet shows what Blizzard knows, and the button **Set up your computer**. Setting up, then logging in on that character once and closing the game, fixes it. [Start here](Start-Here) shows how.
+A character your computer has not sent yet shows what Blizzard knows. While no character has come from your computer, the button **Set up your computer** is below the cards. Setting up, then logging in on a character once and closing the game, fills it in. [Start here](Start-Here) shows how.
 
 ## Gear
 
-The **Gear** tab shows a doll of the character with each slot. The link **Plan gear upgrades** opens the plan.
+The **Gear** tab shows a doll of the character with each slot, with links to other sites above it. **Your character in 3D** is a closed section below the gear. The link **Plan gear upgrades** opens the plan.
 
 1. Under **Gear for level**, pick the level you are building for. It starts at the next one up for your character.
 2. Press a slot on the doll to see suggestions for it. An item is marked **Worn** or **Best listed**.
 3. Tick **Only what I can wear at my level now** to hide the items you cannot wear yet.
 4. **Aim for**, **Get it from** and **Slots** re-order the few best items listed for each slot.
 5. **Every slot as a list** shows the same thing as a table. **How the scores are worked out** explains the score.
+
+A row that says **Not counted** is left out of the total, because another choice for your hands adds more. So the rows add up to the total.
 
 Each item links to Wowhead. The links open in your own browser, only when you click them.
 
@@ -59,11 +63,32 @@ The answer prints in that window, not on the site. This is the only time you nee
 
 ## Readiness
 
-The **Readiness** tab says how ready your gear is for the level it is compared with, for example "60% ready against the best gear for level 29." Under it:
+The **Readiness** tab says how ready your gear is for the level it is compared with. The answer comes first, from top to bottom:
 
-- **Do next** lists the upgrades in order: what you can wear now first, then by how much each adds. It says where each item comes from, what level or quest it needs, and whether another player can sell it to you.
-- Each slot shows the item you wear next to the best one listed.
-- **Plan the gear for level 29 on ForeverTwinking** opens that site's planner. ForeverTwinking is another site and is not part of Battlehoned.
+1. The percentage, for example "60% ready for level 39", and one line on what it counts, such as "Compared on 12 of 17 slots".
+2. **Level 39 planner (outside site)**, or the level your character is compared with. It opens ForeverTwinking, which is another site and not part of Battlehoned.
+3. **Do next**: the first three steps, and what your percentage would be after them. The rest are folded under them.
+4. The slots: first those with an upgrade, then **At its best**, then **Not compared**, with each reason once.
+5. **How this works**, closed until you open it.
+
+### How the next steps are chosen
+
+- **A weapon first.** With nothing in your main hand, a weapon you can wear now is the first step.
+- Then what you can wear now.
+- Among those, what you can go and get: a place is known for it, or it can be traded.
+- Then by how much it adds.
+
+About your hands: a two-handed weapon, a one-handed weapon with a new off hand, and a one-handed weapon with the off hand you have are weighed against each other, and the best one is the step.
+
+About items you can wear only one of: the same one is never suggested for both rings, both trinkets or both hands. An item you can have twice is one step, "get two of" it. Where the game data cannot tell, the step adds "if the game lets you wear two".
+
+### Where an item comes from
+
+With the QuestieDB addon in your game, a step says where the item comes from, when that is known. When it is not known and the item can be traded, it says "No vendor, drop or quest is known for it. It can be traded, so try the auction house". Otherwise it says "Where it comes from is not known".
+
+### Green items with "of the Bear" and the like
+
+The public game data has no row for many of these. Battlehoned then scores the one you wear from its random suffix, and the slot says **Scored from its suffix**. It does this only when your level is known and not above the level you compare for.
 
 The percentage is the share of the best items' score that your worn items already hold, in the slots that can be compared. It is a guide, not a promise.
 
@@ -72,6 +97,8 @@ You can also look at a character that is not yours. Open **Search**, choose **A 
 ## Talents
 
 The **Talents** tab shows your trees as the game saved them. The loadout string has a **Copy** button, so you can paste it back in the game. **Save this plan** keeps a plan in Battlehoned's own folder on your computer. It never changes the game.
+
+The trees need the game's talent data on your computer. The companion [downloads it by itself](The-Companion-App#what-it-sends-and-when) if you said yes to the download at setup. Until it has arrived, the page says "Points spent: unknown" and what to do.
 
 ## SimulationCraft
 

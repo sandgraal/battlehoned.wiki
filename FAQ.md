@@ -30,11 +30,14 @@ Run `battlehoned move` once. See [From the old version](From-the-Old-Version).
 **Which gear list is my character compared with?**
 The list for the next of levels 19, 29, 39, 49 and 59. A level 24 character is compared with the level 29 list, and a level 60 character with the level 59 list. See [Your gear](Your-Gear).
 
-**Why does my recap say Provisional?**
-The game writes the combat log in bursts. **Provisional** means the match is not completely written yet, so the figures may change. When the log has been quiet for 45 seconds, the companion sends the whole match and the recap becomes **Final**. See [Your first battleground](Your-First-Battleground).
+**Why does my match say Still being saved?**
+The game writes the combat log in bursts. **Still being saved** means the game has not finished writing the match, so the figures may change. When the log has been quiet for 45 seconds, the companion sends the whole match and the mark goes away. See [Your first battleground](Your-First-Battleground).
 
 **Why is my gear out of date on the site?**
 The game saves your character only when you log out or type `/reload`, and the companion sends it once the game is closed. Log out, close the game, wait a minute, and reload the site. See [Your gear](Your-Gear#where-the-information-comes-from).
+
+**How long do I stay signed in on the site?**
+30 days on that browser, or until you press **Sign out**. See [Privacy and safety](Privacy-and-Safety#staying-signed-in).
 
 **Do I have to type `/combatlog`?**
 No. The addon turns the combat log on in the open world and in every instance. If you do type it while the addon has the log on, you turn the log off. The one exception: if the addon says "this game gives addons no combat-log switch", type it once yourself.

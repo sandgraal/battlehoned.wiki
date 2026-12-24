@@ -61,7 +61,7 @@ battlehoned talents list                 # saved plans
 battlehoned talents trees                # the build's talent trees
 ```
 
-`talents char --fetch` downloads the talent tables once if Battlehoned lacks them. Plans are saved in Battlehoned's data folder. Nothing here changes the game. You apply a plan in the game's talent window.
+`talents char --fetch` downloads the talent tables once if Battlehoned lacks them. If you have downloaded the item data and send a character's reports, the companion [fetches them by itself](The-Companion-App#what-it-sends-and-when). Plans are saved in Battlehoned's data folder. Nothing here changes the game. You apply a plan in the game's talent window.
 
 ## Gear for sims
 
@@ -82,13 +82,16 @@ battlehoned char upgrades --all                  # every slot, with every item i
 battlehoned char upgrades --weights affliction --top 10 --all
 ```
 
-For one character and one battleground bracket, this lists at most five best next steps: the slot, the item, where it comes from, your score now and with it, and the level it needs. What you can wear now and know where to get comes first. `--all` prints every slot, with the worn item beside the best ones. It only reads.
+For one character and one battleground bracket, this lists at most five best next steps: the slot, the item, where it comes from, your score now and with it, and the level it needs. A weapon you can wear now comes first when your main hand is empty. Then comes what you can wear now; among those, what you can go and get (a place is known, or it can be traded); then by score gained. `--notes` prints this order. `--all` prints every slot, with the worn item beside the best ones. It only reads.
 
 - **Scores.** Items are scored with stat weights per class. `--weights` picks another set. An `upgrades.toml` in Battlehoned's config folder can replace any value, brackets included. Each item links to Wowhead.
-- **Downloads.** The first run for a game version downloads that version's item tables from wago.tools, once. `--cached-only` downloads nothing. If you send a character's reports to the site, the companion gets the new tables by itself after an update, while the game is closed. Otherwise the next run of this command does.
-- **Two-handed weapons and trinkets.** A two-handed weapon is compared with your main hand and off hand together, and while you wear one an off hand is not offered as a gain. If the trinket you wear has no stat the score counts, no other trinket is called an upgrade over it.
+- **Downloads.** The first run for a game version downloads that version's item tables from wago.tools, once. `--cached-only` downloads nothing. If you send a character's reports to the site, the companion and `battlehoned sync` get the new tables by themselves after an update, with the talent data and names (the companion only while the game is closed). Otherwise the next run of this command does.
+- **Both hands.** A two-handed weapon, a one-hander with a new off hand and a one-hander with the off hand you have are weighed against each other, and the best one wins. `--all` says beside the hands which choice counts and why. While you wear a two-hander, an off hand is not offered as a gain.
+- **One of a kind.** The same unique item is never suggested for both rings, both trinkets or both hands. Two of an item you can have twice is one step.
+- **Random suffixes.** A green item you wear with a suffix such as "of the Bear", which the public game data lacks, is scored from the suffix alone, when your level is known and not above the level you compare for. The slot says so.
+- **Trinkets.** If the trinket you wear has no stat the score counts, no other trinket is called an upgrade over it.
 - **Items the tables lack.** The server sends many items to your game itself, so Battlehoned also reads your game's hotfix cache (`Cache/ADB/<language>/DBCache.bin`), read only. Each item says where its stats came from. An item in neither place is never a candidate.
-- **Where to get it.** If the QuestieDB addon is installed, each item has a `from:` line saying where it comes from. Without it, one line says why that is not known. With it, an item is left out when the only known ways to get it are quests or vendors for other races or the other side. [Lookup](Lookup) gives the full list for one item.
+- **Where to get it.** If the QuestieDB addon is installed, each item has a `from:` line saying where it comes from. Without it, one line says why that is not known. Where no vendor, drop or quest is known for an item that can be traded, it says to try the auction house. With it, an item is left out when the only known ways to get it are quests or vendors for other races or the other side. [Lookup](Lookup) gives the full list for one item.
 
 ## Your character as a 3D model
 

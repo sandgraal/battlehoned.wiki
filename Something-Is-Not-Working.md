@@ -23,8 +23,11 @@ Battle.net is slow or down. Wait, then try again.
 **"Battle.net did not tell us who you are. Try again."** and **"The site could not finish signing you in. Try again later."**
 The sign-in did not finish. Try again. If it keeps failing for a day, tell the person who sent you the link.
 
-**"Your sign-in expired, so nothing was queued."** (or "...nothing was removed.")
-Your session ended. Reload the page and sign in again. The button you pressed did nothing.
+**"You are signed out, so nothing was queued."** (or "...nothing was removed.")
+Your sign-in ended: it lasts 30 days, or you signed out. Reload the page, and sign in again if it asks. The button you pressed did nothing.
+
+**"Signing out did not work, so you are still signed in."**
+Try again in a minute. **Remove from this browser anyway** forgets the sign-in on this browser.
 
 ## No characters on the site
 
@@ -39,14 +42,18 @@ That is all Blizzard gives. Keys, talents, readiness and your match history come
 
 ## A panel says "Not synced yet"
 
-**"Not synced yet."**
-The panel is waiting for your computer. In order:
+**"Your computer has not sent … yet"**, or **"Not synced yet"**
+The page names what is missing, for example this character's keys. It means only that it has not arrived, not that you have none. In order:
 
 1. **Log out of the game, or type `/reload`,** so the game saves the character.
 2. **Close the game.** The companion sends gear, talents and reports only while the game is closed, about 20 seconds after the saved file stops changing.
 3. **Is the companion running and not paused?** Look at its icon. See [The icon is missing](#the-icon-is-missing).
-4. **Is the character switched on to send?** Run `battlehoned sync scopes` in a terminal. The character must have **gear_talents** and **reports** on. Turn one on with `battlehoned sync scopes --character Name --on reports`.
-5. **Was it sent?** `battlehoned sync log` lists every send.
+4. **Is it the talent tree or profession names?** They also need game data that the companion downloads after you said yes to it at setup. See [Your gear](Your-Gear#talents).
+5. **Is the character switched on to send?** Run `battlehoned sync scopes` in a terminal. The character must have **gear_talents** and **reports** on. Turn one on with `battlehoned sync scopes --character Name --on reports`.
+6. **Was it sent?** `battlehoned sync log` lists every send.
+
+**"This could not be read. Update Battlehoned on your computer, and it shows again after the next send."**
+Update it ([Updating Battlehoned](The-Companion-App#updating-battlehoned)).
 
 **"Some of this character could not be read. Update battlehoned on your computer and sync again."**
 Your computer sent a report the site does not understand, usually because the program is out of date. Update it ([Updating Battlehoned](The-Companion-App#updating-battlehoned)), then run `battlehoned sync`.
@@ -89,14 +96,14 @@ If the question said "is not the official site", Enter (no) was the right answer
 
 ## No recap appears
 
-**"No match has synced yet. A recap appears here soon after the companion sends it."** or **No matches yet.**
+**"Your computer has not sent a battleground for this character yet"**, or **"No matches yet."**
 Go down this list. Stop at the first thing that is wrong.
 
 1. **Is the companion running?** Look for its icon. If it is missing, see [The icon is missing](#the-icon-is-missing).
 2. **Is it paused?** Open the icon's menu. If it says **Resume**, choose it.
 3. **Did the log turn on?** On entering the battleground, your chat window should say `Battlehoned: combat log on (entered a battleground).` If you see no `Battlehoned:` line, the addon may not be loaded. See [The addon is not in the game](#the-addon-is-not-in-the-game). If you see `Battlehoned: this game gives addons no combat-log switch...`, type `/combatlog` yourself before the match. The game answers that combat is being logged. Do not type it twice: it switches the log on and off.
 4. **Is the character sending matches?** Run `battlehoned sync scopes` in a terminal. The character must have **matches** on. To turn it on: `battlehoned sync scopes --character Name --on matches`.
-5. **Did the match finish?** A row marked **Provisional** is waiting for the game to finish writing the match. Leave the battleground and give it a minute or two. If it stays provisional for a long time, choose **Sync now** from the icon's menu.
+5. **Did the match finish?** A row marked **Still being saved** is waiting for the game to finish writing the match. Leave the battleground and give it a minute or two. If the mark stays for a long time, choose **Sync now** from the icon's menu.
 6. **Can the program see the match at all?** Run `battlehoned recap` in a terminal. It lists your battlegrounds from the combat log on your computer, and sends nothing. If it lists nothing, the game did not write a log. Check step 3.
 7. **Was it sent?** `battlehoned sync log` lists every send.
 
@@ -146,11 +153,14 @@ uv tool install --python 3.12 "battlehoned[tray]"
 
 You pressed **Back up now**, **Restore**, **Update** or **Apply on my PC**, and nothing changed on your computer.
 
-- **"Waiting for your computer":** it is queued. The game must be closed and the companion running and not paused. The companion looks for new changes about every 30 seconds.
+- **"Waiting for your computer"**, or **Queued** on the button: it is queued. The game must be closed and the companion running and not paused. The companion looks for new changes about every 30 seconds.
 - **"Expired before your computer took it":** it waited more than 24 hours. Press the button again.
-- **"You have 20 plans waiting. Let your computer apply them first (close the game, start the companion), or delete some.":** close the game, and make sure the companion is running.
+- **"Not done: your computer did not apply it."** The companion on that computer says why. You can press again.
+- **"You have 20 plans waiting. Let your computer apply them first (close the game, start the app), or delete some.":** close the game, and make sure the companion is running.
 - **"Follow "Set up your computer" on My account first, then press again.":** this computer is not connected. Finish [setup](Start-Here#step-2-set-up-your-computer).
-- **"The plan could not be queued. Nothing was changed; try again, or use the command instead.":** try again, or use the command shown under the button.
+- **"That could not be sent to your computer. Nothing was changed; try again.":** try again, or use the command under **In a terminal**.
+
+**The change was made, but the page still shows the old list.** The companion sends the new lists right after it makes a change, so reload the page. If they are still old, close the game and choose **Sync now** from the icon's menu.
 
 In a terminal, a change that needs the game closed says: `battlehoned: the game client is running; close it and try again`. Close the game, then run it again. If it says `could not tell whether the client is running`, Battlehoned treats that as running. Close the game and try again.
 

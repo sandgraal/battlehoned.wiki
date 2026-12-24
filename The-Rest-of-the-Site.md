@@ -4,6 +4,10 @@ The first four entries in the top bar are what Battlehoned is for: **Characters 
 
 Only you can see the pages about your characters. "The companion" is the small program that runs in the background on your computer.
 
+## The home page
+
+Signed in, [battlehoned.com](https://battlehoned.com) opens on the character you played last: gear readiness, your last match, your last backup, your keys and your other characters. See [Start here](Start-Here#the-home-page-when-you-are-signed-in). The menu opens that character too.
+
 ## What is frozen
 
 These work, and they are bug-fix only for now. The owner will pick the next work after two tests with real players. Nothing was removed.
@@ -21,7 +25,7 @@ These work, and they are bug-fix only for now. The owner will pick the next work
 | **Search** (top bar, or press `/`) | Look up a character or an item. It asks Blizzard, not your computer. |
 | **Characters & gear**, **My characters**, **Gear**, **Readiness**, **Talents**, **SimulationCraft** | See [Your gear](Your-Gear). |
 | **Keybinds & macros** | See [Your keys and macros](Your-Keys-and-Macros). |
-| **Backups**, **Your backups**, **Desired state** | See [Backups](Backups). **Desired state** keeps one character's settings as a file and shows what differs from the game. |
+| **Backups**, **Your backups**, **Settings check** | See [Backups](Backups). **Settings check** keeps one character's settings as a file and shows what differs from the game. |
 | **Matches**, **Last battleground**, **Season & opponents**, **Timeline** | See [Your first battleground](Your-First-Battleground). **Timeline** shows a character's saves over time, and a time machine that reads the character as it was on any save. |
 | **More**, **Addons** (**Installed**, **Share strings**, **Merge settings**) | Below. |
 | **More**, **Looks**, **Practice** | Frozen. |
@@ -30,10 +34,13 @@ These work, and they are bug-fix only for now. The owner will pick the next work
 | **More**, **Commands** | Every `battlehoned` command. Pick one, fill it in, and copy the line into a terminal. The page runs nothing. |
 | **More**, **Explorer** | What each file in your game folder is. The site asks your own computer. It never reads your folder itself. |
 | **More**, **Privacy** | The site's own privacy page. See also [Privacy and safety](Privacy-and-Safety). |
+| **The story** (at the foot of each page) | Sandgraal is the site's voice, a warlock who says a short line here and there; [his story](https://battlehoned.com/sandgraal) has its own page. |
 
 ## Sync and setup
 
-**More**, then **Sync and setup**. It shows:
+**More**, then **Sync and setup**. To connect another computer, open **My account**: once a connected computer has sent something, the steps are folded under **Set up another computer**.
+
+**Sync and setup** shows:
 
 - **Your computers.** Each computer you connected. Press **Remove**, then **Yes, remove it**, and a computer can send nothing more. What it sent stays on the site. You can connect ten at most.
 - **What your computers sent.** Each send, by time and count, never the content.

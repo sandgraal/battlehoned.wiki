@@ -2,7 +2,7 @@
 
 The companion is the part of Battlehoned that runs quietly on your computer while you play. It watches your combat log, sends a short summary of each match, sends your gear, talents and reports after you close the game, and makes the changes you queue with the site's buttons. This page shows how to control it.
 
-It has no window. It is an icon. It only makes outgoing requests: to the site you set up, to wago.tools for the game's item data, and to GitHub when it makes an addon install or update that you queued on the site. Nothing on your computer listens for the site.
+It has no window. It is an icon. It only makes outgoing requests: to the site you set up, to wago.tools for the game's data (items, talents and names), and to GitHub when it makes an addon install or update that you queued on the site. Nothing on your computer listens for the site.
 
 ## The icon
 
@@ -25,11 +25,16 @@ The menu has these entries:
 
 ## What it sends, and when
 
-**Match summaries, while you play.** While your combat log grows, the companion sends a provisional summary of the match about every 15 seconds. When the log has been quiet for 45 seconds, it sends the final one, and the site marks the recap **Final**.
+**Match summaries, while you play.** While your combat log grows, the companion sends a provisional summary of the match about every 15 seconds. Until the match is finished, the site marks it **Still being saved**. When the log has been quiet for 45 seconds, the companion sends the final summary and the mark goes away.
 
 **Gear, talents, reports and everything else you chose, after the game closes.** The game saves your characters when you log out or `/reload`. The companion waits until the game is closed and the saved file has stopped changing for about 20 seconds, then sends what is new. It also does this when it starts. It never builds these while the game is running. You do not need to type anything.
 
-**Item data, after an update.** Gear upgrades need the game's item data. If you have downloaded it before and you send a character's **Reports**, the companion fetches what is missing after the game or Battlehoned updates, from wago.tools, while the game is closed. It sends the name of the table and your game version, nothing about you. **Pause** stops this too. If you have never downloaded it, nothing downloads it by itself.
+**The game's data, by itself.** Gear upgrades need the game's item data. The talent tree and profession names on the site need talent data and names. If you have downloaded the item data before and you send a character's **Reports**, the companion fetches what is missing from wago.tools: after the game or Battlehoned updates, for instance. It does this only while the game is closed. The request names the table and your game version, nothing about you. **Pause** stops this too. If you have never downloaded the item data, nothing downloads it by itself.
+
+- The first time it fetches talent data this way, it says once: "Also downloading talent data and names, so the site can show them".
+- If any version of the game is open, it says "The missing game data is downloaded once every version of the game is closed." and gets it then.
+- If a download fails, it tries again after an hour.
+- `battlehoned sync`, when you run it yourself, fetches the same things, even with the game open.
 
 **Changes you queue on the site.** About every 30 seconds, while the game is closed and sending is not paused, the companion asks the site for changes you queued with buttons such as **Back up now**, **Restore** or **Update**. See [Changes you queue on the site](#changes-you-queue-on-the-site) below.
 
@@ -39,15 +44,29 @@ If the site cannot be reached, the companion tries again after a minute, then wa
 
 ## Changes you queue on the site
 
-The site never writes to your computer. A button on the site **queues** a change. The companion picks it up and makes it, but only when the game is closed. Before it changes your game folder, Battlehoned takes a backup, so **Undo the last change** or `battlehoned undo` reverses it.
+The site never writes to your computer. A button on the site **queues** a change: it asks your computer to make it. The companion picks it up and makes it, but only when the game is closed. Before it changes your game folder, Battlehoned takes a backup, so **Undo the last change** or `battlehoned undo` reverses it.
 
 Pressing a button is your yes. The companion does not ask again.
 
 - A queued change waits for up to 24 hours. After that the site says **Expired before your computer took it**.
 - You can queue 20 at a time.
-- While the game is running, or while sending is paused, a change waits. The site shows **Waiting for your computer**. Close the game and make sure the companion is running.
-- When it is done, the site shows **Applied**. If it could not, it says **Not applied**.
-- Every button also shows the terminal command that does the same, if you would rather run it yourself.
+- While the game is running, or while sending is paused, a change waits. Close the game and make sure the companion is running.
+- The command that does the same in a terminal is in a closed box called **In a terminal**, if you would rather run it yourself.
+
+### What the site shows while it waits
+
+The page follows your request by itself. You do not need to reload it.
+
+| You see | What it means |
+|---|---|
+| **Queued** on the button you pressed | Your computer has not finished yet. The button works again when it has. |
+| "Waiting for the app on your computer." or **Waiting for your computer** | The companion has not taken it yet. Close the game, and start the companion if it is not running. |
+| **Being applied on your computer** | It is being made now. |
+| "Done: applied on your computer." or **Applied** | It is made. |
+| "Not done: your computer did not apply it." or **Not applied** | It could not be made. The companion on that computer says why. You can press again. |
+| **Check again** | The page stopped looking after 15 minutes. Press it to look again. |
+
+After it has made a change, the companion sends the new lists at once, so reload the page to see them. The page may still say that its lists may not show the change yet, and tell you to choose **Sync now**. You need that only if the lists are still old after a few minutes.
 
 ## Pause and quit
 

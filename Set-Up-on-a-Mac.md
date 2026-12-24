@@ -31,6 +31,8 @@ Red text is not always a failure: wait for the new prompt. If it stops with a me
 
 The questions and what to do are the same as on Windows: see [Start here, 2d](Start-Here#2d-answer-its-questions). Press Return at every question, except **"Allow battlehoned to send these … once you have played?"** (or, if you have played with the addon, **"Send this to battlehoned.com?"**): there type `y` and press Return.
 
+One question is "Download it now?": press Return to say yes. It downloads the game's data (items, talents, and the names of classes and professions), about 18 MB for each game version, so the site can show your talents, professions and the gear you still miss. wago.tools, where it comes from, is sent the game version, nothing about you.
+
 If it asks for the game folder, open the folder that holds `.build.info` in Finder, drag the folder's icon (from the top of the window) into the Terminal window and press Return.
 
 ## 5. Find the icon
