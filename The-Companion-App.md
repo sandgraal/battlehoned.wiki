@@ -29,6 +29,8 @@ The menu has these entries:
 
 **Gear, talents, reports and everything else you chose, after the game closes.** The game saves your characters when you log out or `/reload`. The companion waits until the game is closed and the saved file has stopped changing for about 20 seconds, then sends what is new. It also does this when it starts. It never builds these while the game is running. You do not need to type anything.
 
+When it starts and nothing has changed since it last sent your reports, it does not build them again, apart from the health check and any report that did not get through. After you play, after an update of the game or of Battlehoned, or after a week, it builds them all again, which can take a minute. Before v0.8.4 it built them all at every start.
+
 **The game's data, by itself.** Gear upgrades need the game's item data. The talent tree and profession names on the site need talent data and names. If you have downloaded the item data before and you send a character's **Reports**, the companion fetches what is missing from wago.tools: after the game or Battlehoned updates, for instance. It does this only while the game is closed. The request names the table and your game version, nothing about you. **Pause** stops this too. If you have never downloaded the item data, nothing downloads it by itself.
 
 - If setup never asked you about talent data, the companion says once, the first time it fetches it: "Also downloading talent data and names, so the site can show them".
