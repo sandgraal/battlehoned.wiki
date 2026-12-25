@@ -73,7 +73,7 @@ After it has made a change, the companion sends the new lists at once, so reload
 - **To pause:** open the icon's menu and choose **Pause**. Nothing is sent, and queued changes wait.
 - **To resume:** open the menu and choose **Resume**.
 - **From a terminal:** `battlehoned sync pause` and `battlehoned sync resume` do the same. The icon and the commands agree.
-- **To quit:** open the menu and choose **Quit**. If you started it in a terminal, press Control and C in that window.
+- **To quit:** open the menu and choose **Quit**. The menu then says **Quitting after this step**: the companion finishes what it is on, such as a backup, and closes. The icon goes away when it has stopped. If you started it in a terminal, you can press Control and C in that window instead. Before v0.8.3 the menu did not change, and stopping could take a few minutes.
 
 Pausing does not delete anything and does not log you out.
 
@@ -109,9 +109,9 @@ If you quit it, or it stopped, start it again with one of these:
 
 ## Updating Battlehoned
 
-1. Quit the companion from its icon. Windows does not replace a program while it runs, and the update stops with "Access is denied" otherwise.
+1. Quit the companion from its icon, and wait until the icon is gone. Windows does not replace a program while it runs, and the update stops with "Access is denied" otherwise.
 2. In a terminal, run `uv tool install --python 3.12 --upgrade "battlehoned[tray]"`.
-3. Run `battlehoned setup` to start the companion again.
+3. Run `battlehoned setup` to start the companion again. If it says the companion is still quitting, or already running, the old one has not stopped yet: wait and run it again.
 
 ## The sync commands
 
